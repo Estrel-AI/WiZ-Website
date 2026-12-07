@@ -57,35 +57,67 @@ const EMPTY_FORM: FormState = {
   artefactsId: "",
 };
 
-function stripHtmlToLines(value: string) {
-  return value
+// JSON content type for structured storage
+type UseCaseContent = {
+  title: string;
+  format: "paragraph" | "list";
+  value?: string;
+  items?: string[];
+};
+
+// Parse JSON content from API, with fallback to legacy HTML
+function parseContent(rawContent: string | null | undefined): UseCaseContent | null {
+  if (!rawContent) return null;
+
+  try {
+    // Try to parse as JSON first
+    const parsed = JSON.parse(rawContent) as UseCaseContent;
+    if (parsed.format && (parsed.value || parsed.items)) {
+      return parsed;
+    }
+  } catch {
+    // Not JSON, treat as legacy HTML
+  }
+
+  // Fallback: extract from legacy HTML
+  const text = rawContent
     .replace(/<li>/gi, "")
     .replace(/<\/li>/gi, "\n")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<\/p>/gi, "\n")
     .replace(/<[^>]+>/g, "")
-    .split("\n")
-    .map((item) => item.trim())
-    .filter(Boolean)
-    .join("\n");
-}
+    .trim();
 
-function listToLines(items: string[]) {
-  return items.map((item) => item.trim()).filter(Boolean).join("\n");
-}
-
-function linesToList(value: string) {
-  const items = value.split("\n").map((item) => item.trim()).filter(Boolean);
-  return items.length ? items : [""];
-}
-
-function listToHtml(value: string) {
-  const items = value.split("\n").map((item) => item.trim()).filter(Boolean);
-  if (!items.length) {
-    return "";
+  if (rawContent.includes("<li>")) {
+    const items = text.split("\n").map((item) => item.trim()).filter(Boolean);
+    return { title: "", format: "list", items };
   }
 
-  return `<ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+  return { title: "", format: "paragraph", value: text };
+}
+
+// Convert items array to JSON content string
+function itemsToJsonContent(items: string[], typeLabel: string): string {
+  const filtered = items.map((item) => item.trim()).filter(Boolean);
+  if (!filtered.length) return "";
+
+  return JSON.stringify({
+    title: typeLabel,
+    format: "list",
+    items: filtered,
+  });
+}
+
+// Convert paragraph text to JSON content string
+function paragraphToJsonContent(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+
+  return JSON.stringify({
+    title: "Impact Summary",
+    format: "paragraph",
+    value: trimmed,
+  });
 }
 
 function findDetail(details: UseCaseDetailRow[], type: UseCaseDetailType) {
@@ -365,6 +397,12 @@ export function AdminUseCaseEditorPage({ useCaseId }: { useCaseId?: number }) {
           return;
         }
 
+        // Parse JSON content or fallback to legacy HTML
+        const impactContent = parseContent(impact?.description);
+        const challengesContent = parseContent(challenges?.description);
+        const outcomesContent = parseContent(outcomes?.description);
+        const artefactsContent = parseContent(artefacts?.description);
+
         setForm({
           ...EMPTY_FORM,
           id: String(result.data.useCase.id),
@@ -373,16 +411,16 @@ export function AdminUseCaseEditorPage({ useCaseId }: { useCaseId?: number }) {
           industryId: parentFunction?.parentId ? String(parentFunction.parentId) : "",
           functionId: result.data.useCase.parentId ? String(result.data.useCase.parentId) : "",
           impactId: impact ? String(impact.id) : "",
-          impactDescription: impact ? stripHtmlToLines(impact.description) : "",
+          impactDescription: impactContent?.value ?? "",
           challengesId: challenges ? String(challenges.id) : "",
           outcomesId: outcomes ? String(outcomes.id) : "",
           artefactsId: artefacts ? String(artefacts.id) : "",
         });
         setImpactFilePath(impact?.filePath ?? "");
         setUseCaseListFields({
-          challenges: linesToList(challenges ? stripHtmlToLines(challenges.description) : ""),
-          outcomes: linesToList(outcomes ? stripHtmlToLines(outcomes.description) : ""),
-          artefacts: linesToList(artefacts ? stripHtmlToLines(artefacts.description) : ""),
+          challenges: challengesContent?.items?.length ? challengesContent.items : [""],
+          outcomes: outcomesContent?.items?.length ? outcomesContent.items : [""],
+          artefacts: artefactsContent?.items?.length ? artefactsContent.items : [""],
         });
       } catch (error) {
         showToast({
@@ -469,11 +507,28 @@ export function AdminUseCaseEditorPage({ useCaseId }: { useCaseId?: number }) {
       return;
     }
 
+    // Build JSON content for each detail type
     const usecaseDetails = [
-      { id: Number(form.impactId || 0), type: "Impact" as const, description: form.impactDescription.trim() },
-      { id: Number(form.challengesId || 0), type: "Challenges" as const, description: listToHtml(listToLines(useCaseListFields.challenges)) },
-      { id: Number(form.outcomesId || 0), type: "Outcome" as const, description: listToHtml(listToLines(useCaseListFields.outcomes)) },
-      { id: Number(form.artefactsId || 0), type: "Artifacts" as const, description: listToHtml(listToLines(useCaseListFields.artefacts)) },
+      {
+        id: Number(form.impactId || 0),
+        type: "Impact" as const,
+        description: paragraphToJsonContent(form.impactDescription)
+      },
+      {
+        id: Number(form.challengesId || 0),
+        type: "Challenges" as const,
+        description: itemsToJsonContent(useCaseListFields.challenges, "Key Challenges")
+      },
+      {
+        id: Number(form.outcomesId || 0),
+        type: "Outcome" as const,
+        description: itemsToJsonContent(useCaseListFields.outcomes, "Expected Outcomes")
+      },
+      {
+        id: Number(form.artefactsId || 0),
+        type: "Artifacts" as const,
+        description: itemsToJsonContent(useCaseListFields.artefacts, "Key Artefacts")
+      },
     ].filter((item) => item.description);
 
     setSaving(true);

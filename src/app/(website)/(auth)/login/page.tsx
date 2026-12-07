@@ -3,7 +3,7 @@
 import PolicyModalTrigger from "@/src/components/website/policy-modal-trigger";
 import SocialAuthButtons from "@/src/components/website/social-auth-buttons";
 import { RECAPTCHA_SITE_KEY } from "@/src/config/public-env";
-import { persistWebsiteLogin, getStoredWebsiteUser, findAccountType } from "@/src/features/auth/website-auth";
+import { persistWebsiteLogin, getStoredWebsiteUser, findAccountType, resolveWebsiteAccountType, getWebsiteHubType } from "@/src/features/auth/website-auth";
 import { getHubLoginUrl } from "@/src/features/auth/user-type";
 import {
   requestPasswordReset,
@@ -63,6 +63,29 @@ export default function LoginPage() {
 
   const typeParam = searchParams?.get("user_type") || searchParams?.get("type") || "";
   const isBusinessLogin = typeParam === "business";
+
+  const oauthError = searchParams?.get("oauth_error");
+  const oauthLoginEmail = searchParams?.get("oauth_email");
+  const oauthProvider = searchParams?.get("oauth_provider");
+  const oauthLogin = searchParams?.get("oauth_login") === "1";
+
+  useEffect(() => {
+    if (!oauthError) return;
+    setErrorMessage(oauthError);
+    setSuccessMessage("");
+  }, [oauthError]);
+
+  useEffect(() => {
+    if (!oauthLogin || !oauthLoginEmail) return;
+
+    const providerLabel = oauthProvider
+      ? oauthProvider.charAt(0).toUpperCase() + oauthProvider.slice(1)
+      : "your social account";
+
+    setLoginForm((previous) => ({ ...previous, username: oauthLoginEmail }));
+    setErrorMessage("");
+    setSuccessMessage(`Verified with ${providerLabel}. Enter your password to continue.`);
+  }, [oauthLogin, oauthLoginEmail, oauthProvider]);
 
   const inputClassName =
     "w-full bg-[#FFFFFF05] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3 text-white placeholder:text-gray-400 text-sm focus:outline-none focus:border-[#ab386a] transition-colors";
@@ -219,6 +242,7 @@ export default function LoginPage() {
       }
 
       persistWebsiteLogin(responseData as Record<string, unknown>, accountType);
+      await resolveWebsiteAccountType().catch(() => {});
       setView("success");
       setSuccessMessage("Login successful. You can continue to the hub now.");
     } catch (error) {
@@ -243,7 +267,10 @@ export default function LoginPage() {
     setSuccessMessage("");
 
     try {
-      const responseData = await requestPasswordReset({ email: resetEmail.trim() });
+      const responseData = await requestPasswordReset(
+        { email: resetEmail.trim() },
+        isBusinessLogin ? "business" : "developer",
+      );
 
       if (!responseData?.success) {
         throw new Error(responseData?.message || "Unable to send the password reset link.");
@@ -401,7 +428,11 @@ export default function LoginPage() {
                 {isLoggingIn ? "Logging in..." : "Login"}
               </button>
 
-              <SocialAuthButtons intent="login" variant="icons" />
+              <SocialAuthButtons
+                intent="login"
+                userType={isBusinessLogin ? "business" : "developer"}
+                variant="icons"
+              />
             </form>
           ) : null}
 

@@ -1,14 +1,23 @@
 import { useEffect, useState } from 'react';
 
+export type DefaultPlanCodes = {
+  developer: string | null;
+  business: string | null;
+};
+
 export type PlanCodesState = {
   codes: Record<string, string>;
+  defaults: DefaultPlanCodes;
   loading: boolean;
   error: string | null;
 };
 
+const emptyDefaults: DefaultPlanCodes = { developer: null, business: null };
+
 export function usePlanCodes() {
   const [state, setState] = useState<PlanCodesState>({
     codes: {},
+    defaults: emptyDefaults,
     loading: true,
     error: null,
   });
@@ -30,8 +39,13 @@ export function usePlanCodes() {
 
         if (data.success) {
           const codes = data.data?.planCodes || data.planCodes || {};
+          const rawDefaults = data.data?.defaultPlanCodes || data.defaultPlanCodes || {};
           setState({
             codes,
+            defaults: {
+              developer: rawDefaults.developer || null,
+              business: rawDefaults.business || null,
+            },
             loading: false,
             error: null,
           });

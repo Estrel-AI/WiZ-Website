@@ -1,19 +1,23 @@
 import { ok, serverError } from "@/src/lib/admin-api";
-import { listPlanCodes } from "@/src/lib/admin-plan-codes";
+import { getAllPlanCodesAsMap, getDefaultPlanCodes } from "@/src/lib/admin-plan-codes";
+import { getPlanRegistrationDefaults } from "@/src/lib/admin-plans";
 
 export async function GET() {
   try {
-    const rows = await listPlanCodes();
+    const [planCodes, planCodeDefaults, planDefaults] = await Promise.all([
+      getAllPlanCodesAsMap(),
+      getDefaultPlanCodes(),
+      getPlanRegistrationDefaults(),
+    ]);
 
-    // Convert to a key-value map for frontend consumption
-    const planCodes: Record<string, string> = {};
-    for (const row of rows) {
-      if (row.planKey && row.planCode) {
-        planCodes[row.planKey] = row.planCode;
-      }
-    }
-
-    return ok("Plan codes fetched successfully", { planCodes });
+    return ok("Plan codes fetched successfully", {
+      planCodes,
+      // Pricing-plan defaults take precedence; plan_codes defaults are the fallback.
+      defaultPlanCodes: {
+        developer: planDefaults.developer ?? planCodeDefaults.developer,
+        business: planDefaults.business ?? planCodeDefaults.business,
+      },
+    });
   } catch (error) {
     return serverError(error instanceof Error ? error.message : "Unable to load plan codes.");
   }

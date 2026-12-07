@@ -8,9 +8,19 @@ type PlanCodeDbRow = RowDataPacket & {
   plan_code: string | null;
   description: string | null;
   is_active: number | boolean;
+  is_default_developer: number | boolean | null;
+  is_default_business: number | boolean | null;
   created_at: Date | string;
   updated_at: Date | string;
 };
+
+function toBoolean(value: unknown): boolean {
+  return value === true || value === 1 || value === "1" || value === "true";
+}
+
+function toIso(value: Date | string) {
+  return value instanceof Date ? value.toISOString() : new Date(value).toISOString();
+}
 
 export async function GET(request: Request) {
   const unauthorized = await assertAdmin();
@@ -20,7 +30,7 @@ export async function GET(request: Request) {
 
   try {
     const rows = await queryRows<PlanCodeDbRow>(
-      `SELECT id, plan_key, plan_code, description, is_active, created_at, updated_at
+      `SELECT id, plan_key, plan_code, description, is_active, is_default_developer, is_default_business, created_at, updated_at
        FROM plan_codes
        ORDER BY plan_key ASC`,
       []
@@ -32,8 +42,10 @@ export async function GET(request: Request) {
       planCode: row.plan_code,
       description: row.description,
       isActive: Boolean(row.is_active),
-      createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : new Date(row.created_at).toISOString(),
-      updatedAt: row.updated_at instanceof Date ? row.updated_at.toISOString() : new Date(row.updated_at).toISOString(),
+      isDefaultDeveloper: Boolean(row.is_default_developer),
+      isDefaultBusiness: Boolean(row.is_default_business),
+      createdAt: toIso(row.created_at),
+      updatedAt: toIso(row.updated_at),
     }));
 
     return ok("Plan codes fetched successfully", { result, count: result.length });
@@ -50,11 +62,16 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
-    const { id, planKey, planCode, description, isActive } = body;
+    const { id, planKey, planCode, description } = body;
 
     if (!planKey || !planCode) {
       return badRequest("Both planKey and planCode are required.");
     }
+
+    const isActive = toBoolean(body.isActive);
+    // Inactive codes can never be a registration default.
+    const isDefaultDeveloper = isActive && toBoolean(body.isDefaultDeveloper);
+    const isDefaultBusiness = isActive && toBoolean(body.isDefaultBusiness);
 
     const { getMysqlPool } = await import("@/src/lib/mysql");
     const connection = await getMysqlPool().getConnection();
@@ -62,28 +79,63 @@ export async function POST(request: Request) {
     try {
       await connection.beginTransaction();
 
-      if (id && Number(id) > 0) {
-        // Update existing
+      const rowId = id && Number(id) > 0 ? Number(id) : 0;
+
+      // At most one default per account type: clear every other row first.
+      if (isDefaultDeveloper) {
         await connection.execute<ResultSetHeader>(
           `UPDATE plan_codes
-           SET plan_key = ?, plan_code = ?, description = ?, is_active = ?, updated_at = CURRENT_TIMESTAMP
-           WHERE id = ?`,
-          [planKey.trim(), planCode.trim(), description?.trim() || null, isActive ? 1 : 0, Number(id)]
+           SET is_default_developer = 0, updated_at = CURRENT_TIMESTAMP
+           WHERE is_default_developer = 1 AND id <> ?`,
+          [rowId]
         );
-
-        await connection.commit();
-        return ok("Plan code updated successfully", { id: Number(id), action: "updated" });
-      } else {
-        // Create new
-        const [result] = await connection.execute<ResultSetHeader>(
-          `INSERT INTO plan_codes (plan_key, plan_code, description, is_active, created_at, updated_at)
-           VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)`,
-          [planKey.trim(), planCode.trim(), description?.trim() || null, isActive ? 1 : 0]
-        );
-
-        await connection.commit();
-        return ok("Plan code created successfully", { id: Number(result.insertId), action: "created" });
       }
+      if (isDefaultBusiness) {
+        await connection.execute<ResultSetHeader>(
+          `UPDATE plan_codes
+           SET is_default_business = 0, updated_at = CURRENT_TIMESTAMP
+           WHERE is_default_business = 1 AND id <> ?`,
+          [rowId]
+        );
+      }
+
+      if (rowId > 0) {
+        await connection.execute<ResultSetHeader>(
+          `UPDATE plan_codes
+           SET plan_key = ?, plan_code = ?, description = ?, is_active = ?,
+               is_default_developer = ?, is_default_business = ?, updated_at = CURRENT_TIMESTAMP
+           WHERE id = ?`,
+          [
+            planKey.trim(),
+            planCode.trim(),
+            description?.trim() || null,
+            isActive ? 1 : 0,
+            isDefaultDeveloper ? 1 : 0,
+            isDefaultBusiness ? 1 : 0,
+            rowId,
+          ]
+        );
+
+        await connection.commit();
+        return ok("Plan code updated successfully", { id: rowId, action: "updated" });
+      }
+
+      const [result] = await connection.execute<ResultSetHeader>(
+        `INSERT INTO plan_codes
+           (plan_key, plan_code, description, is_active, is_default_developer, is_default_business, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)`,
+        [
+          planKey.trim(),
+          planCode.trim(),
+          description?.trim() || null,
+          isActive ? 1 : 0,
+          isDefaultDeveloper ? 1 : 0,
+          isDefaultBusiness ? 1 : 0,
+        ]
+      );
+
+      await connection.commit();
+      return ok("Plan code created successfully", { id: Number(result.insertId), action: "created" });
     } catch (error) {
       await connection.rollback();
       throw error;

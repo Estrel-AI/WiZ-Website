@@ -14,10 +14,13 @@ type ProviderConfig = {
   scope: string;
 };
 
+export type OAuthUserType = "developer" | "business";
+
 type OAuthStatePayload = {
   provider: OAuthProvider;
   state: string;
   intent: string;
+  userType?: OAuthUserType;
   iat?: number;
   exp?: number;
 };
@@ -156,11 +159,16 @@ export function getOAuthStateCookieName(provider: OAuthProvider) {
   return `${OAUTH_STATE_COOKIE_PREFIX}${provider}`;
 }
 
-export function createOAuthStateToken(provider: OAuthProvider, intent: string) {
+export function createOAuthStateToken(
+  provider: OAuthProvider,
+  intent: string,
+  userType?: OAuthUserType,
+) {
   const issuedAt = Math.floor(Date.now() / 1000);
   const payload: OAuthStatePayload = {
     provider,
     intent,
+    ...(userType ? { userType } : {}),
     state: randomBytes(24).toString("hex"),
     iat: issuedAt,
     exp: issuedAt + 60 * 10,

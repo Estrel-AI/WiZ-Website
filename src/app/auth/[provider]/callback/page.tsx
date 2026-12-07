@@ -86,7 +86,7 @@ export default function OAuthCallbackPage() {
 
           {state === "loading" ? (
             <div className="mt-6 rounded-xl border border-white/10 bg-white/5 px-4 py-6 text-sm text-gray-300">
-              Verifying your email and preparing signup...
+              Verifying your email and preparing your account...
             </div>
           ) : null}
 

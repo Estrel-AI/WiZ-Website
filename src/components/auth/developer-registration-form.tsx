@@ -2,9 +2,10 @@
 
 import PolicyModalTrigger from "@/src/components/website/policy-modal-trigger";
 import SocialAuthButtons from "@/src/components/website/social-auth-buttons";
-import { RECAPTCHA_SITE_KEY } from "@/src/config/public-env";
+import { RECAPTCHA_SITE_KEY, DEVELOPER_FREE_PLAN_CODE } from "@/src/config/public-env";
 import { DEVELOPER_LOGIN_URL } from "@/src/features/auth/website-auth";
-import { requestSignupOtp, verifyOtp, submitSignup } from "@/src/services/website-auth-service";
+import { usePlanCodes } from "@/src/hooks/use-plan-codes";
+import { requestSignupOtp, verifyOtp, submitSignup, checkUserExists } from "@/src/services/website-auth-service";
 import { CheckCircle2, CircleAlert, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -90,6 +91,7 @@ export default function DeveloperRegistrationForm({
   onStepChange,
 }: DeveloperRegistrationFormProps) {
   const searchParams = useSearchParams();
+  const { defaults: planDefaults } = usePlanCodes();
   const [step, setStep] = useState<RegisterStep>("email");
   const [email, setEmail] = useState(initialEmail);
   const [otp, setOtp] = useState("");
@@ -267,6 +269,14 @@ export default function DeveloperRegistrationForm({
     setSuccessMessage("");
 
     try {
+      // Check if user already exists before sending OTP
+      const userExists = await checkUserExists(email.trim(), "developer");
+      if (userExists) {
+        setFieldErrors({ email: "This email is already registered. Please log in instead." });
+        setLoading(null);
+        return;
+      }
+
       await requestSignupOtp({ email: email.trim() });
       window.onOtpSent?.();
 
@@ -371,7 +381,7 @@ export default function DeveloperRegistrationForm({
         username: formData.username,
         email: email.trim(),
         password: formData.password,
-        plan: "starter",
+        plan: "free_trial",
         recaptcha_token: recaptchaToken,
         otp: otp.trim() ? otp.trim() : undefined,
         login_type: isOAuthSignup ? "social" : undefined,
@@ -410,12 +420,14 @@ export default function DeveloperRegistrationForm({
     } catch (error) {
       const errStr = getErrorMessage(error);
       window.onOtpFailed?.("OTP_VERIFY_OR_SIGNUP_FAILED", errStr);
-      const field = mapApiErrorField(errStr);
-      if (field === "otp" && step !== "otp") {
-        setErrorMessage(errStr);
-      } else if (field) {
+      const apiError = error as { field?: string; status?: number };
+      const field = (apiError.field ? mapApiErrorField(apiError.field) : null) ?? mapApiErrorField(errStr);
+
+      if (field) {
         setFieldErrors({ [field]: errStr });
-      } else {
+      }
+      // Only fall back to the top-level banner when no field could be highlighted.
+      if (!field || (field === "otp" && step !== "otp")) {
         setErrorMessage(errStr);
       }
       setRecaptchaToken("");
@@ -501,7 +513,7 @@ export default function DeveloperRegistrationForm({
             {loading === "otp" ? "Sending OTP..." : "Send OTP"}
           </button>
 
-          <SocialAuthButtons intent="signup" variant="icons" />
+          <SocialAuthButtons intent="signup" userType="developer" variant="icons" />
 
           <p className="text-center text-sm text-gray-400 pt-1">
             Already have an account?{" "}
@@ -763,7 +775,7 @@ export default function DeveloperRegistrationForm({
               href={DEVELOPER_LOGIN_URL}
               className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-all text-center"
             >
-              Go to Dashboard
+               WiiZ Application
             </a>
             {onClose && (
               <button

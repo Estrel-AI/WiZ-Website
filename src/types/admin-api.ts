@@ -117,13 +117,21 @@ export type PlanListPayload = {
   hide?: boolean | null;
 };
 
+export type PricingCardType = "developer" | "business" | "enterprise_custom";
+
 export type PlanUpsertPayload = {
   id?: number;
+  cardType?: PricingCardType;
   planCode?: string | null;
+  monthlyPlanCode?: string | null;
+  annualPlanCode?: string | null;
+  displayOrder?: number;
   shortDescription?: string | null;
-  highlightedFeatures?: string | null;
-  features?: string | null;
+  highlightedFeatures?: string[] | null;
+  features?: string[] | null;
   show: boolean;
+  isDeveloper?: boolean;
+  isBusiness?: boolean;
 };
 
 export type PlanVisibilityPayload = {
@@ -132,12 +140,18 @@ export type PlanVisibilityPayload = {
 
 export type PlanRow = {
   id: number;
+  cardType: PricingCardType;
+  monthlyPlanCode: string | null;
+  annualPlanCode: string | null;
+  displayOrder: number;
   planCode: string | null;
   shortDescription: string | null;
-  highlightedFeatures: string | null;
-  features: string | null;
+  highlightedFeatures: string[];
+  features: string[];
   show: boolean;
   isActive: boolean;
+  isDeveloper: boolean;
+  isBusiness: boolean;
   createdAt: string;
   updatedAt: string;
 };

@@ -569,6 +569,49 @@ export default function ContactPage() {
               <a
                 data-aos="fade-left"
                 data-aos-duration="700"
+                href="https://www.google.com/maps/search/?api=1&query=108+West+13th+Street%2C+Wilmington%2C+New+Castle%2C+19801%2C+DE%2C+USA"
+                target="_blank"
+                rel="noreferrer"
+                className="flex gap-5 mb-8"
+              >
+                <div className="flex-shrink-0 w-8 md:w-12 h-8 md:h-12 bg-white/10 border border-white/10 rounded-xl flex items-center justify-center text-gray-200">
+                  <svg
+                    className="md:w-5 md:h-5 w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 className="text-xs font-semibold text-secondary uppercase tracking-wider mb-1 md:mb-2">
+                    USA Headquarters
+                  </h4>
+                  <p className="text-gray-300 hover:text-white text-sm leading-relaxed">
+                    108, West 13th Street,
+                    <br />
+                    Wilmington, New Castle
+                    <br />
+                    19801, DE, USA
+                  </p>
+                </div>
+              </a>
+
+              <a
+                data-aos="fade-left"
+                data-aos-duration="700"
                 href="https://maps.app.goo.gl/dvGYut9Ycdge3S6E8"
                 target="_blank"
                 rel="noreferrer"

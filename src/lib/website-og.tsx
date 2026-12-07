@@ -17,13 +17,13 @@ type WebsiteOgConfig = {
 };
 
 export const websiteOgImages = {
-  about: { url: "/images/og-tag/icon-light.png", width: 1812, height: 897 },
-  blog: { url: "/images/og-tag/icon-light.png", width: 1813, height: 901 },
-  contact: { url: "/images/og-tag/icon-light.png", width: 1819, height: 907 },
-  home: { url: "/images/og-tag/icon-light.png", width: 1893, height: 903 },
-  partner: { url: "/images/og-tag/icon-light.png", width: 1759, height: 901 },
-  pricing: { url: "/images/og-tag/icon-light.png", width: 1792, height: 906 },
-  usecase: { url: "/images/og-tag/icon-light.png", width: 1893, height: 903 },
+  about: { url: "/images/og-tag/icon-light.png", width: 1200, height: 630 },
+  blog: { url: "/images/og-tag/icon-light.png", width: 1200, height: 630 },
+  contact: { url: "/images/og-tag/icon-light.png", width: 1200, height: 630 },
+  home: { url: "/images/og-tag/icon-light.png", width: 1200, height: 630 },
+  partner: { url: "/images/og-tag/icon-light.png", width: 1200, height: 630 },
+  pricing: { url: "/images/og-tag/icon-light.png", width: 1200, height: 630 },
+  usecase: { url: "/images/og-tag/icon-light.png", width: 1200, height: 630 },
 } as const;
 
 const absoluteUrl = (path: string) => new URL(path, `${FRONTEND_BASE_URL}/`).toString();
@@ -37,7 +37,6 @@ export function WebsiteOgTags({
 }: WebsiteOgConfig) {
   const pageUrl = absoluteUrl(path);
   const imageUrl = absoluteUrl(image.url);
-  const logoUrl = absoluteUrl("/api/assets/dummy_image/new-logo.png");
   const plainTitle = typeof title === "string" ? title : title.absolute;
 
   return (
@@ -67,14 +66,13 @@ export function WebsiteOgTags({
       </>
     ) : (
       <>
-        <meta property="og:image" content={logoUrl} />
-        <meta property="og:image:secure_url" content={logoUrl} />
-        {/* Update this to "image/png" or "image/jpeg" based on your actual logoUrl file type */}
-        <meta property="og:image:type" content="image/png" /> 
+        <meta property="og:image" content={absoluteUrl("/images/og-tag/icon-light.png")} />
+        <meta property="og:image:secure_url" content={absoluteUrl("/images/og-tag/icon-light.png")} />
+        <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="WiiZ Logo" />
-        <meta name="twitter:image" content={logoUrl} />
+        <meta name="twitter:image" content={absoluteUrl("/images/og-tag/icon-light.png")} />
       </>
     )}
 
@@ -118,19 +116,13 @@ export function buildWebsiteMetadata({
           height: image.height,
           alt: plainTitle,
         },
-        {
-          url: absoluteUrl("/api/assets/dummy_image/new-logo.png"),
-          width: 1200,
-          height: 630,
-          alt: "WiiZ Logo",
-        },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: plainTitle,
       description,
-      images: [absoluteUrl(image.url), absoluteUrl("/api/assets/dummy_image/new-logo.png")],
+      images: [absoluteUrl(image.url)],
     },
   };
 }

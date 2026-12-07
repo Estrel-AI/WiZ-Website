@@ -62,6 +62,7 @@ export async function POST(request: NextRequest) {
     customer_email: user.email,
     plan_code: selectedCode,
     redirect_url: redirectUrl,
+    onerror_url: redirectUrl,
   });
 
   return NextResponse.json({

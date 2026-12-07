@@ -10,7 +10,7 @@ export async function POST() {
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ plan_code: "" }),
+      body: JSON.stringify({}),
     });
 
     const data = await response.json();

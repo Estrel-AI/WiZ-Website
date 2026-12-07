@@ -1,7 +1,8 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { ChangeEvent, FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { X, Zap } from "lucide-react";
+import { X, Zap, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import {
   AUTH_API_BASE_URL,
@@ -30,6 +31,7 @@ import {
   persistWebsiteLogin,
 } from "@/src/features/auth/website-auth";
 import { requestPasswordReset, submitSignin, submitBusinessSignin } from "@/src/services/website-auth-service";
+import { parsePlanFeatures } from "@/src/lib/plan-features";
 import type { ApiResponse, ListData, PlanRow } from "@/src/types/admin-api";
 import DeveloperRegistrationForm from "@/src/components/auth/developer-registration-form";
 import BusinessRegistrationForm from "@/src/components/auth/business-registration-form";
@@ -107,16 +109,6 @@ declare global {
 
 function SkeletonBlock({ className }: { className: string }) {
   return <div className={`animate-pulse rounded-full bg-white/10 ${className}`} />;
-}
-
-function decodeHtmlEntities(value: string) {
-  return value
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'");
 }
 
 function parseApiPrice(value: number | string | null | undefined): number | null {
@@ -209,36 +201,6 @@ function getPlanComparePrice(plan: ApiPlan | null | undefined) {
   return parseApiPrice(plan?.actual_cost);
 }
 
-function extractFeatureItems(value: string | null | undefined) {
-  const source = value?.trim() ?? "";
-
-  if (!source) {
-    return [];
-  }
-
-  const liMatches = Array.from(source.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi))
-    .map((match) =>
-      decodeHtmlEntities(match[1])
-        .replace(/<br\s*\/?>/gi, "\n")
-        .replace(/<[^>]+>/g, " ")
-        .replace(/\s+/g, " ")
-        .trim(),
-    )
-    .filter(Boolean);
-
-  if (liMatches.length) {
-    return liMatches;
-  }
-
-  return decodeHtmlEntities(source)
-    .replace(/<\/(p|div|h[1-6])>/gi, "\n")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<[^>]+>/g, " ")
-    .split("\n")
-    .map((item) => item.replace(/\s+/g, " ").trim())
-    .filter(Boolean);
-}
-
 function FeatureList({ items }: { items: string[] }) {
   if (!items.length) {
     return null;
@@ -246,8 +208,8 @@ function FeatureList({ items }: { items: string[] }) {
 
   return (
     <ul className="space-y-1 md:space-y-2 text-sm text-gray-300 flex-1">
-      {items.map((item) => (
-        <li key={item} className="flex items-start gap-3">
+      {items.map((item, i) => (
+        <li key={`${item}-${i}`} className="flex items-start gap-3">
           <svg
             className="w-5 h-5 text-[#50D890] shrink-0 mt-0.5"
             fill="none"
@@ -476,7 +438,13 @@ export default function PricingPage() {
     username: "",
     password: "",
   });
+  const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState("");
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const error = searchParams.get("error");
+    if (error) setLoginError(decodeURIComponent(error));
+  }, [searchParams]);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
   const [resetError, setResetError] = useState("");
@@ -822,27 +790,79 @@ export default function PricingPage() {
 
     const previousOverflow = document.body.style.overflow;
 
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeLoginModal();
+      }
+    };
+
     document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleEscape);
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleEscape);
     };
   }, [loginModalOpen]);
 
+  // CMS rows first — these are the source of truth for which plan code each
+  // card publishes, so prices and checkout always agree.
+  const planContentByCode = useMemo(
+    () => {
+      const map = new Map<string, PlanRow>();
+      for (const row of planContentRows) {
+        const keys = [row.planCode, row.monthlyPlanCode, row.annualPlanCode].filter(
+          (value): value is string => Boolean(value?.trim()),
+        );
+        for (const raw of keys) {
+          const key = raw.trim().toUpperCase();
+          map.set(key, row);
+          // Also index without env suffix for cross-environment matching
+          const baseKey = stripEnvSuffix(key);
+          if (baseKey !== key) {
+            map.set(baseKey, row);
+          }
+        }
+      }
+      return map;
+    },
+    [planContentRows],
+  );
+
+  const developerPlanRow = useMemo(() => {
+    return planContentRows.find((row) => row.cardType === "developer" && row.show) ?? planContentRows.find((row) => row.isDeveloper && row.show) ?? null;
+  }, [planContentRows]);
+
+  const businessPlanRow = useMemo(() => {
+    return planContentRows.find((row) => row.cardType === "business" && row.show) ?? planContentRows.find((row) => row.isBusiness && row.show) ?? null;
+  }, [planContentRows]);
+
+  const enterprisePlanRow = useMemo(() => {
+    return planContentRows.find((row) => row.cardType === "enterprise_custom" && row.show) ?? null;
+  }, [planContentRows]);
+
+  // Prefer the plan code bound on the CMS developer card, then fall back to
+  // the env/plan_codes defaults so pricing still renders before CMS loads.
   const starterMonthlyPlan = useMemo(
-    () =>
-      plansData?.plans.find(
-        (plan) => normalizePlanCode(plan.plan_code) === normalizePlanCode(planCode('STARTER_MONTHLY')),
-      ) ?? null,
-    [plansData, planCodesLoading, dynamicPlanCodes],
+    () => {
+      const wanted = developerPlanRow?.monthlyPlanCode || developerPlanRow?.planCode || planCode('STARTER_MONTHLY');
+      if (!wanted) return null;
+      return plansData?.plans.find(
+        (plan) => normalizePlanCode(plan.plan_code) === normalizePlanCode(wanted),
+      ) ?? null;
+    },
+    [plansData, developerPlanRow, planCodesLoading, dynamicPlanCodes],
   );
 
   const starterAnnualPlan = useMemo(
-    () =>
-      plansData?.plans.find(
-        (plan) => normalizePlanCode(plan.plan_code) === normalizePlanCode(planCode('STARTER_ANNUAL')),
-      ) ?? null,
-    [plansData, planCodesLoading, dynamicPlanCodes],
+    () => {
+      const wanted = developerPlanRow?.annualPlanCode || planCode('STARTER_ANNUAL');
+      if (!wanted) return null;
+      return plansData?.plans.find(
+        (plan) => normalizePlanCode(plan.plan_code) === normalizePlanCode(wanted),
+      ) ?? null;
+    },
+    [plansData, developerPlanRow, planCodesLoading, dynamicPlanCodes],
   );
 
   const freeTrialPlan = useMemo(
@@ -896,20 +916,33 @@ export default function PricingPage() {
     [plansData],
   );
 
+  // Prefer the plan code bound on the CMS business card, then fall back to the
+  // execution/env defaults so the card still renders before CMS loads.
   const selectedBusinessMonthlyPlan = useMemo(
-    () =>
-      plansData?.plans.find(
-        (plan) => normalizePlanCode(plan.plan_code) === normalizePlanCode(planCode(selectedExecution.id === '50k' ? 'BUSINESS_ENTRY_MONTHLY' : 'BUSINESS_STANDARD_MONTHLY')),
-      ) ?? null,
-    [plansData, selectedExecution, planCodesLoading, dynamicPlanCodes],
+    () => {
+      const wanted =
+        businessPlanRow?.monthlyPlanCode ||
+        businessPlanRow?.planCode ||
+        planCode(selectedExecution.id === '50k' ? 'BUSINESS_ENTRY_MONTHLY' : 'BUSINESS_STANDARD_MONTHLY');
+      if (!wanted) return null;
+      return plansData?.plans.find(
+        (plan) => normalizePlanCode(plan.plan_code) === normalizePlanCode(wanted),
+      ) ?? null;
+    },
+    [plansData, businessPlanRow, selectedExecution, planCodesLoading, dynamicPlanCodes],
   );
 
   const selectedBusinessAnnualPlan = useMemo(
-    () =>
-      plansData?.plans.find(
-        (plan) => normalizePlanCode(plan.plan_code) === normalizePlanCode(planCode(selectedExecution.id === '50k' ? 'BUSINESS_ENTRY_ANNUAL' : 'BUSINESS_STANDARD_ANNUAL')),
-      ) ?? null,
-    [plansData, selectedExecution, planCodesLoading, dynamicPlanCodes],
+    () => {
+      const wanted =
+        businessPlanRow?.annualPlanCode ||
+        planCode(selectedExecution.id === '50k' ? 'BUSINESS_ENTRY_ANNUAL' : 'BUSINESS_STANDARD_ANNUAL');
+      if (!wanted) return null;
+      return plansData?.plans.find(
+        (plan) => normalizePlanCode(plan.plan_code) === normalizePlanCode(wanted),
+      ) ?? null;
+    },
+    [plansData, businessPlanRow, selectedExecution, planCodesLoading, dynamicPlanCodes],
   );
 
   const selectedBusinessMonthlyComparePrice = useMemo(
@@ -922,42 +955,6 @@ export default function PricingPage() {
     [selectedBusinessAnnualPlan],
   );
 
-  const planContentByCode = useMemo(
-    () => {
-      const map = new Map<string, PlanRow>();
-      for (const row of planContentRows) {
-        if (row.planCode?.trim()) {
-          const key = row.planCode.trim().toUpperCase();
-          map.set(key, row);
-          // Also index without env suffix for cross-environment matching
-          const baseKey = stripEnvSuffix(key);
-          if (baseKey !== key) {
-            map.set(baseKey, row);
-          }
-        }
-      }
-      return map;
-    },
-    [planContentRows],
-  );
-
-  const starterPlanContent = useMemo(
-    () => {
-      const monthly = planCode('STARTER_MONTHLY');
-      const annual = planCode('STARTER_ANNUAL');
-      const keys = billingPeriod === "annually" ? [annual, monthly] : [monthly, annual];
-      for (const k of keys) {
-        if (!k) continue;
-        const exact = planContentByCode.get(k.trim().toUpperCase()) ?? null;
-        if (exact) return exact;
-        const base = planContentByCode.get(stripEnvSuffix(k.trim().toUpperCase())) ?? null;
-        if (base) return base;
-      }
-      return null;
-    },
-    [billingPeriod, planContentByCode, planCodesLoading, dynamicPlanCodes],
-  );
-
   const freeTrialPlanContent = useMemo(() => {
     const k = planCode('FREE_TRIAL');
     if (!k) return null;
@@ -965,59 +962,76 @@ export default function PricingPage() {
   }, [planContentByCode, planCodesLoading, dynamicPlanCodes]);
 
   const selectedBusinessPlanContent = useMemo(() => {
-    const monthly = selectedExecution.monthlyPlanCode;
-    const annual = selectedExecution.annualPlanCode;
-    const keys = billingPeriod === "annually" ? [annual, monthly] : [monthly, annual];
-    for (const k of keys) {
-      if (!k) continue;
-      const exact = planContentByCode.get(k.trim().toUpperCase()) ?? null;
-      if (exact) return exact;
-      const base = planContentByCode.get(stripEnvSuffix(k.trim().toUpperCase())) ?? null;
-      if (base) return base;
-    }
-    return null;
-  }, [billingPeriod, planContentByCode, selectedExecution]);
+    return businessPlanRow;
+  }, [businessPlanRow]);
+
+  // Each card is conditional on its row, so the row itself is the content
+  // source. A plan-code lookup can never work for enterprise cards — they are
+  // not bound to a plan code (they render "Custom"), which left the CMS
+  // description and features blank on the public page.
+  const starterPlanContent = useMemo(() => {
+    return developerPlanRow;
+  }, [developerPlanRow]);
 
   const enterprisePlanContent = useMemo(() => {
-    const k = planCode('ENTERPRISE_ANNUAL') || ENTERPRISE_ANNUAL_PLAN_CODE;
-    if (!k) return null;
-    return planContentByCode.get(k.trim().toUpperCase()) ?? planContentByCode.get(stripEnvSuffix(k.trim().toUpperCase())) ?? null;
-  }, [planContentByCode, planCodesLoading, dynamicPlanCodes]);
+    return enterprisePlanRow;
+  }, [enterprisePlanRow]);
 
   const starterHighlightedFeatures = useMemo(() => {
-    return extractFeatureItems(starterPlanContent?.highlightedFeatures);
+    return parsePlanFeatures(starterPlanContent?.highlightedFeatures);
   }, [starterPlanContent]);
 
   const starterPlanFeatures = useMemo(() => {
-    return extractFeatureItems(starterPlanContent?.features);
+    return parsePlanFeatures(starterPlanContent?.features);
   }, [starterPlanContent]);
 
   const businessHighlightedFeatures = useMemo(() => {
-    return extractFeatureItems(selectedBusinessPlanContent?.highlightedFeatures);
+    return parsePlanFeatures(selectedBusinessPlanContent?.highlightedFeatures);
   }, [selectedBusinessPlanContent]);
 
   const businessPlanFeatures = useMemo(() => {
-    return extractFeatureItems(selectedBusinessPlanContent?.features);
+    return parsePlanFeatures(selectedBusinessPlanContent?.features);
   }, [selectedBusinessPlanContent]);
 
   const freeTrialHighlightedFeatures = useMemo(() => {
-    return extractFeatureItems(freeTrialPlanContent?.highlightedFeatures);
+    return parsePlanFeatures(freeTrialPlanContent?.highlightedFeatures);
   }, [freeTrialPlanContent]);
 
   const freeTrialPlanFeatures = useMemo(() => {
-    return extractFeatureItems(freeTrialPlanContent?.features);
+    return parsePlanFeatures(freeTrialPlanContent?.features);
   }, [freeTrialPlanContent]);
 
   const enterpriseHighlightedFeatures = useMemo(() => {
-    return extractFeatureItems(enterprisePlanContent?.highlightedFeatures);
+    return parsePlanFeatures(enterprisePlanContent?.highlightedFeatures);
   }, [enterprisePlanContent]);
 
   const enterprisePlanFeatures = useMemo(() => {
-    return extractFeatureItems(enterprisePlanContent?.features);
+    return parsePlanFeatures(enterprisePlanContent?.features);
   }, [enterprisePlanContent]);
 
   const selectedStarterPlanCode =
     billingPeriod === "annually" ? planCode('STARTER_ANNUAL') : planCode('STARTER_MONTHLY');
+
+  // Single source of truth for what the checkout URL will carry.
+  // Priority: CMS binding for the selected period -> env/plan_codes fallback.
+  const selectedDeveloperPlanCode = useMemo(() => {
+    const cmsMonthly = developerPlanRow?.monthlyPlanCode || developerPlanRow?.planCode;
+    const cmsAnnual = developerPlanRow?.annualPlanCode;
+    return (
+      (billingPeriod === "annually" ? cmsAnnual : cmsMonthly) ||
+      (billingPeriod === "annually" ? planCode('STARTER_ANNUAL') : planCode('STARTER_MONTHLY')) ||
+      selectedStarterPlanCode
+    );
+  }, [developerPlanRow, billingPeriod, planCode, selectedStarterPlanCode]);
+
+  const selectedBusinessPlanCode = useMemo(() => {
+    const cmsMonthly = businessPlanRow?.monthlyPlanCode || businessPlanRow?.planCode;
+    const cmsAnnual = businessPlanRow?.annualPlanCode;
+    return (
+      (billingPeriod === "annually" ? cmsAnnual : cmsMonthly) ||
+      (billingPeriod === "annually" ? selectedExecution.annualPlanCode : selectedExecution.monthlyPlanCode)
+    );
+  }, [businessPlanRow, billingPeriod, selectedExecution]);
 
   const selectedStarterPlan =
     billingPeriod === "annually" ? starterAnnualPlan : starterMonthlyPlan;
@@ -1198,7 +1212,18 @@ export default function PricingPage() {
     setResetSuccessMessage("");
 
     try {
-      const responseData = await requestPasswordReset({ email: resetEmail.trim() });
+      const storedAccountType = findAccountType(getStoredWebsiteUser());
+      const businessResetIntent =
+        pendingRegistrationType === "business" ||
+        pendingCheckoutTarget?.kind === "business" ||
+        (storedAccountType
+          ? storedAccountType === "business"
+          : Boolean(getStoredWebsiteUser()?.org_id));
+
+      const responseData = await requestPasswordReset(
+        { email: resetEmail.trim() },
+        businessResetIntent ? "business" : "developer",
+      );
 
       if (!responseData?.success) {
         throw new Error(responseData?.message || "Unable to send the password reset link.");
@@ -1272,19 +1297,24 @@ export default function PricingPage() {
       }
 
       const params = new URLSearchParams({
-        zoho_customer_id: zohoCustomerId,
-        customer_name: customerName,
-        customer_email: customerEmail,
-        plan_code: target.code,
-        redirect_url: getCheckoutRedirectUrl(target.kind),
-      });
+         zoho_customer_id: zohoCustomerId,
+         customer_name: customerName,
+         customer_email: customerEmail,
+         plan_code: target.code,
+         redirect_url: getCheckoutRedirectUrl(target.kind),
+         onerror_url: window.location.href,
+       });
 
-      console.log(`${buildPublicApiUrl(PAYMENTS_API_BASE_URL, "/payments/checkOut")}?${params.toString()}`)
+      const checkoutUrl = `${buildPublicApiUrl(PAYMENTS_API_BASE_URL, "/payments/checkOut")}?${params.toString()}`;
+
+      // Open DevTools > Console to see exactly which plan code is sent.
+      console.info(
+        `[checkout] kind=${target.kind} period=${billingPeriod} plan_code=${target.code}`,
+        checkoutUrl,
+      );
 
       setPendingCheckoutTarget(null);
-      window.location.assign(
-        `${buildPublicApiUrl(PAYMENTS_API_BASE_URL, "/payments/checkOut")}?${params.toString()}`,
-      );
+      window.location.assign(checkoutUrl);
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Unable to start checkout.";
@@ -1302,7 +1332,7 @@ export default function PricingPage() {
   const handlePurchasePlan = () => {
     const target: CheckoutTarget = {
       type: "plan",
-      code: selectedStarterPlanCode,
+      code: selectedDeveloperPlanCode,
       kind: "developer",
     };
 
@@ -1319,7 +1349,7 @@ export default function PricingPage() {
   const handlePurchaseBusinessPlan = () => {
     const target: CheckoutTarget = {
       type: "plan",
-      code: billingPeriod === "annually" ? selectedExecution.annualPlanCode : selectedExecution.monthlyPlanCode,
+      code: selectedBusinessPlanCode,
       kind: "business",
     };
 
@@ -1366,6 +1396,25 @@ export default function PricingPage() {
               Explore and Adopt, we will support you as you grow on the Agentic AI Journey
             </p>
 
+            {loginError ? (
+              <div className="mb-4 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                <span className="flex-1">{loginError}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoginError("");
+                    const url = new URL(window.location.href);
+                    url.searchParams.delete("error");
+                    window.history.replaceState({}, "", url.toString());
+                  }}
+                  className="text-red-200 hover:text-white"
+                  aria-label="Close"
+                >
+                  ×
+                </button>
+              </div>
+            ) : null}
+
             <div className="inline-flex items-center mt-4 md:mt-8 bg-[#1E0A14] border border-white/10 rounded-full p-1 shadow-lg transition-all" >
               <button
                 onClick={() => setBillingPeriod("monthly")}
@@ -1410,7 +1459,8 @@ export default function PricingPage() {
           </div>
 
           <div className="flex flex-wrap justify-center gap-6 md:px-4">
-            {/* Starter Plan */}
+            {/* Starter Plan - only show if developer plan is visible in CMS */}
+          {developerPlanRow ? (
             <div
               key={`${billingPeriod}-starter`}
               style={getPlanCardAnimationStyle()}
@@ -1445,12 +1495,12 @@ export default function PricingPage() {
                 </p>
               ) : null}
               <p className="text-gray-400 text-sm leading-relaxed mb-3 md:mb-6 min-h-[3rem]">
-                {starterPlanContent?.shortDescription?.trim() || ""}
+                {developerPlanRow.shortDescription?.trim() || ""}
               </p>
               <div className="flex flex-col sm:flex-row gap-3 w-full">
                 <button
                   type="button"
-                  onClick={() => openRegistrationModal("developer", 1, "Starter Plan")}
+                  onClick={() => openRegistrationModal("developer", developerPlanRow.id, developerPlanRow.planCode || "Developer Plan")}
                   className="flex-1 py-2.5 md:py-3.5 px-4 rounded-full border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm transition-all text-center"
                 >
                   Free Trial
@@ -1459,6 +1509,7 @@ export default function PricingPage() {
                   type="button"
                   onClick={handlePurchasePlan}
                   disabled={isStartingCheckout}
+                  data-plan-code={selectedDeveloperPlanCode}
                   className="flex-1 py-2.5 md:py-3.5 px-4 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(216,69,142,0.3)] text-center disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isStartingCheckout ? "Redirecting..." : "Purchase Plan"}
@@ -1468,8 +1519,8 @@ export default function PricingPage() {
               {starterHighlightedFeatures.length > 0 || starterPlanFeatures.length > 0 ? (
                 <>
                   <div className="w-full h-px bg-white/10 my-3"></div>
-                  {starterHighlightedFeatures.map((item) => (
-                    <p key={item} className="text-secondary mb-1 flex text-sm md:text-base gap-2">
+                  {starterHighlightedFeatures.map((item, i) => (
+                    <p key={`${item}-${i}`} className="text-secondary mb-1 flex text-sm md:text-base gap-2">
                       <span className="flex-shrink-0">
                         <Zap size={16} />
                       </span>
@@ -1488,8 +1539,10 @@ export default function PricingPage() {
                 </>
               ) : null}
             </div>
+          ) : null}
 
-            {/* Business Plan */}
+            {/* Business Plan - only show if business plan is visible in CMS */}
+            {businessPlanRow ? (
             <div
               key={`${billingPeriod}-business`}
               style={getPlanCardAnimationStyle()}
@@ -1540,28 +1593,21 @@ export default function PricingPage() {
                 >
                   Free Trial
                 </button>
-                {/* TODO: Re-enable once business self-serve checkout goes live.
                 <button
                   type="button"
                   onClick={() => handlePurchaseBusinessPlan()}
                   disabled={isStartingCheckout}
+                  data-plan-code={selectedBusinessPlanCode}
                   className="w-full sm:w-[calc(50%-6px)] py-2.5 md:py-3.5 px-4 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(216,69,142,0.3)] text-center disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isStartingCheckout ? "Redirecting..." : "Purchase Plan"}
                 </button>
-                */}
-                <Link
-                  href="/contact"
-                  className="w-full sm:w-[calc(50%-6px)] py-2.5 md:py-3.5 px-4 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(216,69,142,0.3)] text-center"
-                >
-                  Contact Sales
-                </Link>
               </div>
               {businessHighlightedFeatures.length > 0 || businessPlanFeatures.length > 0 ? (
                 <>
                   <div className="w-full h-px bg-white/10 my-3"></div>
-                  {businessHighlightedFeatures.map((item) => (
-                    <p key={item} className="text-secondary mb-1 flex text-sm md:text-base gap-2">
+                  {businessHighlightedFeatures.map((item, i) => (
+                    <p key={`${item}-${i}`} className="text-secondary mb-1 flex text-sm md:text-base gap-2">
                       <span className="flex-shrink-0">
                         <Zap size={16} />
                       </span>
@@ -1580,8 +1626,10 @@ export default function PricingPage() {
                 </>
               ) : null}
             </div>
+            ) : null}
 
-            {/* Enterprise Plan */}
+            {/* Enterprise Plan - only show if enterprise plan is visible in CMS */}
+            {enterprisePlanRow ? (
             <div
               key={`${billingPeriod}-enterprise`}
               style={getPlanCardAnimationStyle()}
@@ -1617,8 +1665,8 @@ export default function PricingPage() {
               {enterpriseHighlightedFeatures.length > 0 || enterprisePlanFeatures.length > 0 ? (
                 <>
                   <div className="w-full h-px bg-white/10 my-3"></div>
-                  {enterpriseHighlightedFeatures.map((item) => (
-                    <p key={item} className="text-secondary mb-1 flex text-sm md:text-base gap-2">
+                  {enterpriseHighlightedFeatures.map((item, i) => (
+                    <p key={`${item}-${i}`} className="text-secondary mb-1 flex text-sm md:text-base gap-2">
                       <span className="flex-shrink-0">
                         <Zap size={16} />
                       </span>
@@ -1637,6 +1685,7 @@ export default function PricingPage() {
                 </>
               ) : null}
             </div>
+            ) : null}
           </div>
         </div>
       </section>
@@ -1804,7 +1853,6 @@ export default function PricingPage() {
       {loginModalOpen ? (
         <div
           className="fixed inset-0 z-[120] flex items-center justify-center bg-black/75 px-4 py-6"
-          onClick={closeLoginModal}
         >
           <div
             role="dialog"
@@ -1915,16 +1963,25 @@ export default function PricingPage() {
                     />
                   </div>
 
-                  <div>
-                    <label className="mb-2 block text-sm text-gray-300">
-                      Password <span className="text-white">*</span>
-                    </label>
+                  <label className="mb-2 block text-sm text-gray-300">
+                    Password <span className="text-white">*</span>
+                  </label>
+                  <div className="relative">
                     <input
-                      type="password"
+                      type={showPassword ? "text" : "password"}
                       value={loginForm.password}
                       onChange={handleLoginChange("password")}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-gray-500 focus:border-[#ab386a] focus:outline-none"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-gray-500 focus:border-[#ab386a] focus:outline-none pr-12"
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((previous) => !previous)}
+                      className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-black hover:text-gray-800 transition-colors"
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      title={showPassword ? "Hide password" : "Show password"}
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
                   </div>
 
                   <div>
