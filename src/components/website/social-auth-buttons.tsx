@@ -4,6 +4,9 @@ type SocialAuthButtonsProps = {
   intent: "login" | "signup";
   variant?: "full" | "icons";
   userType?: "developer" | "business";
+  accountType?: "developer" | "business";
+  planId?: number;
+  planName?: string;
 };
 
 const providers = [
@@ -81,9 +84,28 @@ export default function SocialAuthButtons({
   intent,
   variant = "full",
   userType,
+  accountType,
+  planId,
+  planName,
 }: SocialAuthButtonsProps) {
-  const authUrl = (providerId: string) =>
-    `/api/auth/${providerId}?intent=${intent}${userType ? `&user_type=${userType}` : ""}`;
+  const authUrl = (providerId: string) => {
+    const params = new URLSearchParams({ intent });
+    const resolvedUserType = userType ?? accountType;
+
+    if (resolvedUserType) {
+      params.set("user_type", resolvedUserType);
+    }
+
+    if (planId) {
+      params.set("plan_id", String(planId));
+    }
+
+    if (planName) {
+      params.set("plan_name", planName);
+    }
+
+    return `/api/auth/${providerId}?${params.toString()}`;
+  };
 
   if (variant === "icons") {
     return (

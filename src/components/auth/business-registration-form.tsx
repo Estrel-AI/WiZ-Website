@@ -5,7 +5,7 @@ import SocialAuthButtons from "@/src/components/website/social-auth-buttons";
 import { RECAPTCHA_SITE_KEY, BUSINESS_FREE_PLAN_CODE } from "@/src/config/public-env";
 import { BUSINESS_LOGIN_URL } from "@/src/features/auth/website-auth";
 import { usePlanCodes } from "@/src/hooks/use-plan-codes";
-import { generateBusinessOtp, verifyBusinessOtp, submitBusinessSignup, checkUserExists } from "@/src/services/auth.service";
+import { checkBusinessUserRegistered, generateBusinessOtp, verifyBusinessOtp, submitBusinessSignup, checkUserExists } from "@/src/services/auth.service";
 import { CheckCircle2, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -133,6 +133,7 @@ export default function BusinessRegistrationForm({
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [resendCountdown, setResendCountdown] = useState(0);
+  const [oauthVerifiedToken, setOauthVerifiedToken] = useState("");
   const [recaptchaToken, setRecaptchaToken] = useState("");
   const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
   const recaptchaContainerRef = useRef<HTMLDivElement | null>(null);
@@ -153,6 +154,7 @@ export default function BusinessRegistrationForm({
     const oauthLastName = searchParams.get("oauth_last_name");
     const oauthUsername = searchParams.get("oauth_username");
     const oauthVerified = searchParams.get("oauth_verified");
+    const oauthVerifiedToken = searchParams.get("oauth_verified_token") ?? "";
 
     if (oauthError) {
       setErrorMessage(oauthError);
@@ -162,6 +164,7 @@ export default function BusinessRegistrationForm({
     }
 
     if (oauthStep === "details" && oauthEmail && oauthVerified === "1") {
+      setOauthVerifiedToken(oauthVerifiedToken);
       setEmail(oauthEmail);
       setOtp("");
       setErrorMessage("");
@@ -296,7 +299,15 @@ export default function BusinessRegistrationForm({
 
     try {
       // Check if user already exists before sending OTP
-      const userExists = await checkUserExists(email.trim(), "business");
+      let userExists = false;
+
+      try {
+        userExists = await checkUserExists(email.trim(), "business");
+      } catch {
+        const legacyResult = await checkBusinessUserRegistered(email.trim()).catch(() => null);
+        userExists = legacyResult === true;
+      }
+
       if (userExists) {
         setFieldErrors({ email: "This email is already registered. Please log in instead." });
         setLoading(null);
@@ -414,7 +425,7 @@ export default function BusinessRegistrationForm({
     } else if (trimmed.password !== trimmed.confirm_password) {
       errors.confirm_password = "Password and Confirm Password do not match.";
     }
-    if (!isOAuthSignup && !otp.trim()) {
+    if (!otp.trim() && !oauthVerifiedToken) {
       errors.otp = "OTP is required before signup.";
     }
     if (!recaptchaToken) {
@@ -450,6 +461,7 @@ export default function BusinessRegistrationForm({
         contact_number: trimmed.contact_number,
         plan: "free_trial",
         otp: otp.trim() ? otp.trim() : undefined,
+        ...(oauthVerifiedToken ? { email_verified_token: oauthVerifiedToken } : {}),
         login_type: isOAuthSignup ? "social" : undefined,
       });
 
@@ -651,7 +663,7 @@ export default function BusinessRegistrationForm({
             {loading === "otp" ? "Sending OTP..." : "Send OTP"}
           </button>
 
-          <SocialAuthButtons intent="signup" userType="business" variant="icons" />
+          <SocialAuthButtons intent="signup" userType="business" variant="icons" planId={planId} planName={planName} />
 
           <p className="text-center text-sm text-gray-400 pt-1">
             Already have an account?{" "}
