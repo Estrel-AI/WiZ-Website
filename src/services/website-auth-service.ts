@@ -1,4 +1,4 @@
-import { buildPublicApiUrl, AUTH_API_BASE_URL } from "@/src/config/public-env";
+import { buildPublicApiUrl, AUTH_API_BASE_URL, BUSINESS_AUTH_API_BASE_URL } from "@/src/config/public-env";
 import type {
   AuthApiPayload,
   GenerateOtpRequest,
@@ -51,11 +51,34 @@ function extractApiErrorMessage(responseData: AuthApiPayload | null): string | n
   return null;
 }
 
+export type AuthApiError = Error & {
+  field?: string;
+  status?: number;
+  detail?: unknown[];
+};
+
+async function handleAuthResponse<T extends AuthApiPayload>(response: Response): Promise<T> {
+  const responseData = await parseJsonResponse<T>(response);
+
+  if (!response.ok) {
+    const error = new Error(
+      extractApiErrorMessage(responseData) || "The request could not be completed.",
+    ) as AuthApiError;
+    error.field = typeof responseData?.field === "string" ? responseData.field : undefined;
+    error.status = response.status;
+    error.detail = Array.isArray(responseData?.detail) ? responseData.detail : undefined;
+    throw error;
+  }
+
+  return (responseData ?? {}) as T;
+}
+
 async function postAuthEndpoint<T extends AuthApiPayload>(
   path: string,
   payload: Record<string, unknown>,
+  baseUrl: string = AUTH_API_BASE_URL,
 ): Promise<T> {
-  const response = await fetch(buildPublicApiUrl(AUTH_API_BASE_URL, path), {
+  const response = await fetch(buildPublicApiUrl(baseUrl, path), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -64,13 +87,7 @@ async function postAuthEndpoint<T extends AuthApiPayload>(
     body: JSON.stringify(payload),
   });
 
-  const responseData = await parseJsonResponse<T>(response);
-
-  if (!response.ok) {
-    throw new Error(extractApiErrorMessage(responseData) || "The request could not be completed.");
-  }
-
-  return (responseData ?? {}) as T;
+  return handleAuthResponse<T>(response);
 }
 
 export function requestSignupOtp(payload: GenerateOtpRequest) {
@@ -92,8 +109,12 @@ export function submitSignin(payload: SigninRequest) {
   return postAuthEndpoint("signin", payload);
 }
 
-export function requestPasswordReset(payload: PasswordResetRequest) {
-  return postAuthEndpoint("password-reset/request", payload);
+export function requestPasswordReset(
+  payload: PasswordResetRequest,
+  userType: "developer" | "business" = "developer",
+) {
+  const baseUrl = userType === "business" ? BUSINESS_AUTH_API_BASE_URL : AUTH_API_BASE_URL;
+  return postAuthEndpoint("password-reset/request", payload, baseUrl);
 }
 
 export async function checkUserRegistered(email: string) {
@@ -118,4 +139,26 @@ export async function checkUserRegistered(email: string) {
       responseData?.data?.registered ??
       responseData?.data?.exists,
   );
+}
+
+export type CheckUserExistsResponse = {
+  exists: boolean;
+  message?: string;
+  [key: string]: unknown;
+};
+
+export async function checkUserExists(email: string, userType: "developer" | "business" = "developer"): Promise<boolean> {
+  const baseUrl = userType === "business" ? BUSINESS_AUTH_API_BASE_URL : AUTH_API_BASE_URL;
+  const query = new URLSearchParams({ email }).toString();
+  const response = await fetch(buildPublicApiUrl(baseUrl, `/check_user_exists?${query}`), {
+    method: "GET",
+  });
+
+  const responseData = await parseJsonResponse<CheckUserExistsResponse>(response);
+
+  if (!response.ok) {
+    throw new Error(responseData?.message || "Unable to check if user exists.");
+  }
+
+  return Boolean(responseData?.exists);
 }

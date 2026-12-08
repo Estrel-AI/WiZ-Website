@@ -1,20 +1,25 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import {
-  sanitizeNullablePlainText,
-  sanitizeNullableRichHtml,
-  sanitizePlainText,
-} from "@/src/lib/input-sanitization";
+import { sanitizeNullablePlainText, sanitizePlainText } from "@/src/lib/input-sanitization";
 import { getMysqlPool, queryRows } from "@/src/lib/mysql";
-import type { ListData, PlanListPayload, PlanRow, PlanUpsertPayload } from "@/src/types/admin-api";
+import { parsePlanFeatures, serializePlanFeatures } from "@/src/lib/plan-features";
+import type { ListData, PlanListPayload, PlanRow, PlanUpsertPayload, PricingCardType } from "@/src/types/admin-api";
 
 type PlanDbRow = RowDataPacket & {
   id: number;
+  card_type: PricingCardType | null;
+  monthly_plan_code: string | null;
+  annual_plan_code: string | null;
+  display_order: number | null;
   plan_code: string | null;
   short_description: string | null;
-  highlighted_features: string | null;
-  features: string | null;
+  // JSON array of strings. A native MySQL JSON column arrives already parsed;
+  // LONGTEXT/MariaDB arrives as a string; legacy rows may still be HTML.
+  highlighted_features: string | string[] | null;
+  features: string | string[] | null;
   hide: number | boolean;
   is_active: number | boolean;
+  is_developer: number | boolean;
+  is_business: number | boolean;
   created_at: Date | string;
   updated_at: Date | string;
 };
@@ -26,12 +31,18 @@ function toIso(value: Date | string) {
 function mapPlanRow(row: PlanDbRow): PlanRow {
   return {
     id: row.id,
+    cardType: (row.card_type as PricingCardType) || (row.is_business ? "business" : "developer"),
+    monthlyPlanCode: row.monthly_plan_code ? sanitizePlainText(row.monthly_plan_code) : row.plan_code ? sanitizePlainText(row.plan_code) : null,
+    annualPlanCode: row.annual_plan_code ? sanitizePlainText(row.annual_plan_code) : null,
+    displayOrder: typeof row.display_order === "number" ? row.display_order : 0,
     planCode: row.plan_code ? sanitizePlainText(row.plan_code) : null,
     shortDescription: sanitizeNullablePlainText(row.short_description),
-    highlightedFeatures: sanitizeNullableRichHtml(row.highlighted_features),
-    features: sanitizeNullableRichHtml(row.features),
+    highlightedFeatures: parsePlanFeatures(row.highlighted_features),
+    features: parsePlanFeatures(row.features),
     show: !Boolean(row.hide),
     isActive: Boolean(row.is_active),
+    isDeveloper: Boolean(row.is_developer),
+    isBusiness: Boolean(row.is_business),
     createdAt: toIso(row.created_at),
     updatedAt: toIso(row.updated_at),
   };
@@ -40,6 +51,23 @@ function mapPlanRow(row: PlanDbRow): PlanRow {
 function normalizePlanCode(value: string | null | undefined) {
   const planCode = value?.trim() ?? "";
   return planCode || null;
+}
+
+export async function getPlanRegistrationDefaults(): Promise<{ developer: string | null; business: string | null }> {
+  const rows = await queryRows<PlanDbRow>(
+    `SELECT plan_code, is_developer, is_business
+     FROM plans
+     WHERE is_active = 1 AND (is_developer = 1 OR is_business = 1)`,
+    [],
+  );
+
+  const defaults = { developer: null as string | null, business: null as string | null };
+  for (const row of rows) {
+    if (!row.plan_code) continue;
+    if (row.is_developer && !defaults.developer) defaults.developer = row.plan_code;
+    if (row.is_business && !defaults.business) defaults.business = row.plan_code;
+  }
+  return defaults;
 }
 
 export async function listPlans(payload: PlanListPayload): Promise<ListData<PlanRow>> {
@@ -54,17 +82,20 @@ export async function listPlans(payload: PlanListPayload): Promise<ListData<Plan
   const search = payload.search?.trim();
   if (search) {
     const like = `%${search}%`;
-    conditions.push("(plan_code LIKE ? OR short_description LIKE ? OR highlighted_features LIKE ? OR features LIKE ?)");
+    // CAST keeps LIKE working when the feature columns are a native JSON type.
+    conditions.push(
+      "(plan_code LIKE ? OR short_description LIKE ? OR CAST(highlighted_features AS CHAR) LIKE ? OR CAST(features AS CHAR) LIKE ?)",
+    );
     params.push(like, like, like, like);
   }
 
   const whereSql = conditions.join(" AND ");
 
   const rows = await queryRows<PlanDbRow>(
-    `SELECT id, plan_code, short_description, highlighted_features, features, hide, is_active, created_at, updated_at
+    `SELECT id, card_type, monthly_plan_code, annual_plan_code, display_order, plan_code, short_description, highlighted_features, features, hide, is_active, is_developer, is_business, created_at, updated_at
      FROM plans
      WHERE ${whereSql}
-     ORDER BY created_at DESC`,
+     ORDER BY display_order ASC, created_at DESC`,
     params,
   );
 
@@ -76,7 +107,7 @@ export async function listPlans(payload: PlanListPayload): Promise<ListData<Plan
 
 export async function getPlanById(id: number) {
   const rows = await queryRows<PlanDbRow>(
-    `SELECT id, plan_code, short_description, highlighted_features, features, hide, is_active, created_at, updated_at
+    `SELECT id, card_type, monthly_plan_code, annual_plan_code, display_order, plan_code, short_description, highlighted_features, features, hide, is_active, is_developer, is_business, created_at, updated_at
      FROM plans
      WHERE id = ? AND is_active = 1`,
     [id],
@@ -92,12 +123,47 @@ export async function upsertPlan(payload: PlanUpsertPayload) {
   try {
     await connection.beginTransaction();
 
-    const planCode = normalizePlanCode(payload.planCode);
+    const cardType = payload.cardType || (payload.isBusiness ? "business" : "developer");
+    const monthlyPlanCode = normalizePlanCode(payload.monthlyPlanCode ?? payload.planCode);
+    const annualPlanCode = normalizePlanCode(payload.annualPlanCode);
+    const displayOrder = typeof payload.displayOrder === "number" ? payload.displayOrder : 0;
     const shortDescription = sanitizeNullablePlainText(payload.shortDescription);
-    const highlightedFeatures = sanitizeNullableRichHtml(payload.highlightedFeatures);
-    const features = sanitizeNullableRichHtml(payload.features);
+    const highlightedFeatures = serializePlanFeatures(payload.highlightedFeatures);
+    const features = serializePlanFeatures(payload.features);
     const hide = payload.show ? 0 : 1;
+    const isDeveloper = payload.isDeveloper === true || cardType === "developer";
+    const isBusiness = payload.isBusiness === true || cardType === "business";
     const requestedId = Number(payload.id ?? 0);
+    const planCode = monthlyPlanCode || annualPlanCode || "";
+
+    // Duplicate checks only compare ACTIVE plans. Soft-deleted cards
+    // (is_active = 0) keep their plan_code and must not block a new save.
+    // Cards without a plan code (e.g. enterprise_custom) are exempt.
+    if (planCode) {
+      const [duplicateRows] = await connection.query<PlanDbRow[]>(
+        `SELECT id FROM plans WHERE plan_code = ? AND id <> ? AND is_active = 1`,
+        [planCode, requestedId],
+      );
+
+      if (duplicateRows[0]) {
+        throw new Error("This plan code is already used by an active plan.");
+      }
+    }
+
+    if (isDeveloper) {
+      await connection.execute<ResultSetHeader>(
+        `UPDATE plans SET is_developer = 0, updated_at = CURRENT_TIMESTAMP
+         WHERE is_developer = 1 AND id <> ? AND is_active = 1`,
+        [requestedId],
+      );
+    }
+    if (isBusiness) {
+      await connection.execute<ResultSetHeader>(
+        `UPDATE plans SET is_business = 0, updated_at = CURRENT_TIMESTAMP
+         WHERE is_business = 1 AND id <> ? AND is_active = 1`,
+        [requestedId],
+      );
+    }
 
     if (requestedId > 0) {
       const [existingRows] = await connection.query<PlanDbRow[]>(
@@ -109,43 +175,22 @@ export async function upsertPlan(payload: PlanUpsertPayload) {
         throw new Error("Plan not found.");
       }
 
-      if (planCode !== null) {
-        const [duplicateRows] = await connection.query<Array<RowDataPacket & { id: number }>>(
-          `SELECT id FROM plans WHERE plan_code = ? AND id <> ? AND is_active = 1`,
-          [planCode, requestedId],
-        );
-
-        if (duplicateRows[0]) {
-          throw new Error("Plan code must be unique.");
-        }
-      }
-
       await connection.execute<ResultSetHeader>(
         `UPDATE plans
-         SET plan_code = ?, short_description = ?, highlighted_features = ?, features = ?, hide = ?, updated_at = CURRENT_TIMESTAMP
+         SET card_type = ?, monthly_plan_code = ?, annual_plan_code = ?, display_order = ?, plan_code = ?, short_description = ?, highlighted_features = ?, features = ?, hide = ?,
+             is_developer = ?, is_business = ?, updated_at = CURRENT_TIMESTAMP
          WHERE id = ?`,
-        [planCode, shortDescription, highlightedFeatures, features, hide, requestedId],
+        [cardType, monthlyPlanCode, annualPlanCode, displayOrder, planCode, shortDescription, highlightedFeatures, features, hide, isDeveloper ? 1 : 0, isBusiness ? 1 : 0, requestedId],
       );
 
       await connection.commit();
       return { id: requestedId, action: "updated" as const };
     }
 
-    if (planCode !== null) {
-      const [duplicateRows] = await connection.query<Array<RowDataPacket & { id: number }>>(
-        `SELECT id FROM plans WHERE plan_code = ? AND is_active = 1`,
-        [planCode],
-      );
-
-      if (duplicateRows[0]) {
-        throw new Error("Plan code must be unique.");
-      }
-    }
-
     const [result] = await connection.execute<ResultSetHeader>(
-      `INSERT INTO plans (plan_code, short_description, highlighted_features, features, hide, is_active, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)`,
-      [planCode, shortDescription, highlightedFeatures, features, hide],
+      `INSERT INTO plans (card_type, monthly_plan_code, annual_plan_code, display_order, plan_code, short_description, highlighted_features, features, hide, is_active, is_developer, is_business, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)`,
+      [cardType, monthlyPlanCode, annualPlanCode, displayOrder, planCode, shortDescription, highlightedFeatures, features, hide, isDeveloper ? 1 : 0, isBusiness ? 1 : 0],
     );
 
     await connection.commit();

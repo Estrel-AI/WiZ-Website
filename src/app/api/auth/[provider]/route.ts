@@ -5,9 +5,14 @@ import {
   createOAuthStateToken,
   getOAuthStateCookieName,
   isOAuthProvider,
+  type OAuthUserType,
 } from "@/src/lib/oauth";
 
 export const runtime = "nodejs";
+
+function parseUserType(value: string | null): OAuthUserType | undefined {
+  return value === "business" || value === "developer" ? value : undefined;
+}
 
 export async function GET(
   request: NextRequest,
@@ -21,19 +26,11 @@ export async function GET(
 
   try {
     const intent = request.nextUrl.searchParams.get("intent") === "login" ? "login" : "signup";
-    const accountTypeParam = request.nextUrl.searchParams.get("account_type");
-    const accountType =
-      accountTypeParam === "business" || accountTypeParam === "developer" ? accountTypeParam : undefined;
-    const planIdParam = Number(request.nextUrl.searchParams.get("plan_id"));
-    const planNameParam = request.nextUrl.searchParams.get("plan_name")?.trim() || undefined;
-    const cookieStore = await cookies();
-    const { state, token } = createOAuthStateToken(
-      rawProvider,
-      intent,
-      accountType,
-      Number.isInteger(planIdParam) && planIdParam > 0 ? planIdParam : undefined,
-      planNameParam,
+    const userType = parseUserType(
+      request.nextUrl.searchParams.get("user_type") || request.nextUrl.searchParams.get("type"),
     );
+    const cookieStore = await cookies();
+    const { state, token } = createOAuthStateToken(rawProvider, intent, userType);
     const authorizationUrl = buildOAuthAuthorizationUrl(rawProvider, state);
 
     cookieStore.set(getOAuthStateCookieName(rawProvider), token, {

@@ -2,9 +2,10 @@
 
 import PolicyModalTrigger from "@/src/components/website/policy-modal-trigger";
 import SocialAuthButtons from "@/src/components/website/social-auth-buttons";
-import { RECAPTCHA_SITE_KEY } from "@/src/config/public-env";
+import { RECAPTCHA_SITE_KEY, BUSINESS_FREE_PLAN_CODE } from "@/src/config/public-env";
 import { BUSINESS_LOGIN_URL } from "@/src/features/auth/website-auth";
-import { checkBusinessUserRegistered, generateBusinessOtp, verifyBusinessOtp, submitBusinessSignup } from "@/src/services/auth.service";
+import { usePlanCodes } from "@/src/hooks/use-plan-codes";
+import { generateBusinessOtp, verifyBusinessOtp, submitBusinessSignup, checkUserExists } from "@/src/services/auth.service";
 import { CheckCircle2, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -74,6 +75,37 @@ function mapApiErrorField(message: string): string | null {
   return null;
 }
 
+// Backend 409 responses use API payload keys (e.g. "username", "email"),
+// while the form keeps errors under its own field keys.
+function mapApiFieldNameToFormField(field: string): string | null {
+  const apiFieldToFormField: Record<string, string> = {
+    username: "preferred_system_username",
+    preferred_system_username: "preferred_system_username",
+    email: "official_email",
+    official_email: "official_email",
+    org_name: "organisation_name",
+    organisation_name: "organisation_name",
+    org_address: "organisation_address",
+    organisation_address: "organisation_address",
+    contact_number: "contact_number",
+    contact: "contact_number",
+    phone: "contact_number",
+    tax_id: "tax_id",
+    tax: "tax_id",
+    otp: "otp",
+    password: "password",
+    confirm_password: "confirm_password",
+    captcha: "captcha",
+    recaptcha: "captcha",
+    first_name: "first_name",
+    last_name: "last_name",
+  };
+
+  return apiFieldToFormField[field.trim().toLowerCase()] ?? null;
+}
+
+
+
 export default function BusinessRegistrationForm({
   planId = 2,
   planName = "Business Plan",
@@ -85,6 +117,7 @@ export default function BusinessRegistrationForm({
 }: BusinessRegistrationFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { defaults: planDefaults } = usePlanCodes();
   const [step, setStep] = useState<RegisterStep>("email");
   const [email, setEmail] = useState(initialEmail);
   const [otp, setOtp] = useState("");
@@ -100,7 +133,6 @@ export default function BusinessRegistrationForm({
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [resendCountdown, setResendCountdown] = useState(0);
-  const [oauthVerifiedToken, setOauthVerifiedToken] = useState("");
   const [recaptchaToken, setRecaptchaToken] = useState("");
   const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
   const recaptchaContainerRef = useRef<HTMLDivElement | null>(null);
@@ -121,7 +153,6 @@ export default function BusinessRegistrationForm({
     const oauthLastName = searchParams.get("oauth_last_name");
     const oauthUsername = searchParams.get("oauth_username");
     const oauthVerified = searchParams.get("oauth_verified");
-    const oauthVerifiedToken = searchParams.get("oauth_verified_token") ?? "";
 
     if (oauthError) {
       setErrorMessage(oauthError);
@@ -131,7 +162,6 @@ export default function BusinessRegistrationForm({
     }
 
     if (oauthStep === "details" && oauthEmail && oauthVerified === "1") {
-      setOauthVerifiedToken(oauthVerifiedToken);
       setEmail(oauthEmail);
       setOtp("");
       setErrorMessage("");
@@ -141,7 +171,7 @@ export default function BusinessRegistrationForm({
         official_email: oauthEmail,
         first_name: oauthFirstName ?? previous.first_name,
         last_name: oauthLastName ?? previous.last_name,
-        preferred_system_username: oauthUsername ?? oauthEmail,
+        preferred_system_username: previous.preferred_system_username || oauthUsername || oauthEmail,
       }));
       setStep("details");
     }
@@ -265,10 +295,11 @@ export default function BusinessRegistrationForm({
     setSuccessMessage("");
 
     try {
-      const isRegistered = await checkBusinessUserRegistered(email.trim());
-
-      if (isRegistered) {
+      // Check if user already exists before sending OTP
+      const userExists = await checkUserExists(email.trim(), "business");
+      if (userExists) {
         setFieldErrors({ email: "This email is already registered. Please log in instead." });
+        setLoading(null);
         return;
       }
 
@@ -341,6 +372,8 @@ export default function BusinessRegistrationForm({
 
   const handleBusinessSignup = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const isOAuthSignup =
+      searchParams?.get("oauth_verified") === "1" && Boolean(searchParams?.get("oauth_provider"));
     const trimmed = Object.fromEntries(
       Object.entries(formData).map(([key, value]) => [key, value.trim()]),
     ) as BusinessFormData;
@@ -358,6 +391,9 @@ export default function BusinessRegistrationForm({
       errors.official_email = "Official Email ID is required.";
     } else if (!emailPattern.test(officialEmail)) {
       errors.official_email = "Please enter a valid official email address.";
+    }
+    if (!trimmed.preferred_system_username) {
+      errors.preferred_system_username = "Preferred System Username is required.";
     }
     if (!trimmed.contact_number) {
       errors.contact_number = "Contact Number is required.";
@@ -378,7 +414,7 @@ export default function BusinessRegistrationForm({
     } else if (trimmed.password !== trimmed.confirm_password) {
       errors.confirm_password = "Password and Confirm Password do not match.";
     }
-    if (!otp.trim() && !oauthVerifiedToken) {
+    if (!isOAuthSignup && !otp.trim()) {
       errors.otp = "OTP is required before signup.";
     }
     if (!recaptchaToken) {
@@ -403,7 +439,7 @@ export default function BusinessRegistrationForm({
 
     try {
       const response = await submitBusinessSignup({
-        username: officialEmail,
+        username: trimmed.preferred_system_username || officialEmail,
         password: trimmed.password,
         email: officialEmail,
         first_name: trimmed.first_name,
@@ -413,8 +449,8 @@ export default function BusinessRegistrationForm({
         tax_id: trimmed.tax_id,
         contact_number: trimmed.contact_number,
         plan: "free_trial",
-        otp: otp.trim(),
-        ...(oauthVerifiedToken ? { email_verified_token: oauthVerifiedToken } : {}),
+        otp: otp.trim() ? otp.trim() : undefined,
+        login_type: isOAuthSignup ? "social" : undefined,
       });
 
       setStep("success");
@@ -425,6 +461,23 @@ export default function BusinessRegistrationForm({
       setRecaptchaToken("");
       setErrorMessage("");
       setFieldErrors({});
+
+      const method = isOAuthSignup ? "social" : "email";
+      const teamId =
+        (response as { team_id?: string | number })?.team_id ??
+        ((response as { data?: { team_id?: string | number } })?.data?.team_id ?? null);
+
+      if (teamId !== null) {
+        window.trackEvent?.("signup_complete", {
+          method,
+          account_type: "business",
+          plan_id: planId,
+          plan_name: planName,
+          team_id: String(teamId),
+        });
+      } else {
+        window.onSignupComplete?.(method, "business");
+      }
 
       if (window.grecaptcha && recaptchaWidgetIdRef.current !== null) {
         window.grecaptcha.reset(recaptchaWidgetIdRef.current);
@@ -437,12 +490,42 @@ export default function BusinessRegistrationForm({
       }, 2000);
     } catch (error) {
       const errStr = getErrorMessage(error);
-      const field = mapApiErrorField(errStr);
-      if (field === "otp" && step !== "otp") {
-        setErrorMessage(errStr);
-      } else if (field) {
-        setFieldErrors({ [field]: errStr });
-      } else {
+      const apiError = error as { field?: string; status?: number; detail?: unknown[] };
+      const detailArr = apiError.detail;
+      const nextFieldErrors: Record<string, string> = {};
+
+      const mappedApiField = apiError.field ? mapApiFieldNameToFormField(apiError.field) : null;
+      if (mappedApiField) {
+        nextFieldErrors[mappedApiField] = errStr;
+      }
+
+      if (Object.keys(nextFieldErrors).length === 0 && Array.isArray(detailArr) && detailArr.length > 0) {
+        for (const item of detailArr) {
+          if (item && typeof item === "object" && "loc" in item && "msg" in item) {
+            const loc = (item as { loc?: unknown[]; msg?: string }).loc;
+            const msg = (item as { msg?: string }).msg;
+            if (Array.isArray(loc) && loc.length > 0 && msg) {
+              const apiKey = String(loc[loc.length - 1]);
+              const formKey = mapApiFieldNameToFormField(apiKey) ?? apiKey;
+              nextFieldErrors[formKey] = msg;
+            }
+          }
+        }
+      }
+
+      if (Object.keys(nextFieldErrors).length === 0) {
+        const field = mapApiErrorField(errStr);
+        if (field) {
+          nextFieldErrors[field] = errStr;
+        }
+      }
+
+      if (Object.keys(nextFieldErrors).length > 0) {
+        setFieldErrors(nextFieldErrors);
+      }
+
+      // Only fall back to the top-level banner when no field could be highlighted.
+      if (Object.keys(nextFieldErrors).length === 0 || (nextFieldErrors.otp && step !== "otp")) {
         setErrorMessage(errStr);
       }
       setRecaptchaToken("");
@@ -479,7 +562,6 @@ export default function BusinessRegistrationForm({
         setShowConfirmPassword((previous) => !previous);
       }
     };
-    const isReadOnlyUsername = name === "preferred_system_username";
     const isReadOnlyEmail = name === "official_email" && Boolean(email);
 
     return (
@@ -494,9 +576,9 @@ export default function BusinessRegistrationForm({
             value={name === "official_email" ? email || formData[name] : formData[name]}
             onChange={(event) => updateField(name, event.target.value)}
             placeholder={label}
-            readOnly={isReadOnlyUsername || isReadOnlyEmail}
-            aria-readonly={isReadOnlyUsername || isReadOnlyEmail}
-            className={`${inputClassName} ${isPasswordField || isReadOnlyUsername ? "pr-12" : ""} ${isReadOnlyUsername || isReadOnlyEmail ? "opacity-80 cursor-not-allowed" : ""}`}
+            readOnly={isReadOnlyEmail}
+            aria-readonly={isReadOnlyEmail}
+            className={`${inputClassName} ${isPasswordField ? "pr-12" : ""} ${isReadOnlyEmail ? "opacity-80 cursor-not-allowed" : ""}`}
           />
           {isPasswordField ? (
             <button
@@ -569,7 +651,7 @@ export default function BusinessRegistrationForm({
             {loading === "otp" ? "Sending OTP..." : "Send OTP"}
           </button>
 
-          <SocialAuthButtons intent="signup" variant="icons" accountType="business" planId={planId} planName={planName} />
+          <SocialAuthButtons intent="signup" userType="business" variant="icons" />
 
           <p className="text-center text-sm text-gray-400 pt-1">
             Already have an account?{" "}

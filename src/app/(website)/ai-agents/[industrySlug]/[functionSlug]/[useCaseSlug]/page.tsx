@@ -81,7 +81,7 @@ export default async function UseCaseDetailPage({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
             {useCase.challenges.items.map((item, index) => (
-              <div key={item} className="rounded-2xl border border-gray-200 bg-gray-50 p-5 sm:p-6 dark:border-[#3a2640] dark:bg-[#1c1222]">
+              <div key={`${item}-${index}`} className="rounded-2xl border border-gray-200 bg-gray-50 p-5 sm:p-6 dark:border-[#3a2640] dark:bg-[#1c1222]">
                 <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 bg-gray-100 text-black dark:border-[#3a2640] dark:bg-[#2a1b33] dark:text-secondary">{index + 1}</div>
                 <p className="text-md text-gray-600 dark:text-slate-300 leading-relaxed">{item}</p>
               </div>
@@ -101,8 +101,8 @@ export default async function UseCaseDetailPage({
               <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white tracking-tight shrink-0">{useCase.artefacts.title}</h2>
               <div className="h-px flex-1 bg-gray-200 dark:bg-[#3a2640]"></div>
             </div>
-            {useCase.artefacts.items.map((item) => (
-              <div key={item} className="rounded-r-xl border-y border-r border-gray-200 border-l-4 border-l-secondary bg-gray-50 p-4 sm:p-5 dark:border-y-[#3a2640] dark:border-r-[#3a2640] dark:bg-[#1c1222]">
+{useCase.artefacts.items.map((item, index) => (
+                <div key={`${item}-${index}`} className="rounded-r-xl border-y border-r border-gray-200 border-l-4 border-l-secondary bg-gray-50 p-4 sm:p-5 dark:border-y-[#3a2640] dark:border-r-[#3a2640] dark:bg-[#1c1222]">
                 <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-1.5">{item}</h4>
                 <p className="text-md text-gray-500 dark:text-slate-400 leading-relaxed">Editable from the admin use-case detail editor.</p>
               </div>
@@ -115,14 +115,14 @@ export default async function UseCaseDetailPage({
               <div className="h-px flex-1 bg-gray-200 dark:bg-[#3a2640]"></div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-              {useCase.outcomes.items.map((item) => (
-                <div key={item} className="p-5 md:p-6 rounded-2xl border border-gray-200 dark:border-[#3a2640] bg-gray-50 dark:bg-[#FFFFFF0D]">
+              {useCase.outcomes.items.map((item, index) => (
+                <div key={`${item}-${index}`} className="p-5 md:p-6 rounded-2xl border border-gray-200 dark:border-[#3a2640] bg-gray-50 dark:bg-[#FFFFFF0D]">
                   <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Outcome</h3>
                   <p className="text-md text-gray-600 dark:text-slate-300">{item}</p>
                 </div>
               ))}
-              {useCase.detail.items.map((item) => (
-                <div key={item} className="p-5 md:p-6 rounded-2xl border border-gray-200 dark:border-[#3a2640] bg-gray-50 dark:bg-[#FFFFFF0D]">
+              {useCase.detail.items.map((item, index) => (
+                <div key={`${item}-${index}`} className="p-5 md:p-6 rounded-2xl border border-gray-200 dark:border-[#3a2640] bg-gray-50 dark:bg-[#FFFFFF0D]">
                   <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Detail</h3>
                   <p className="text-md text-gray-600 dark:text-slate-300">{item}</p>
                 </div>

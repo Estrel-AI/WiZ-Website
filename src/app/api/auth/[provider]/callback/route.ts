@@ -1,16 +1,33 @@
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import {
-  createEmailVerifiedToken,
   getOAuthProfileFromCode,
   getOAuthStateCookieName,
   isOAuthProvider,
   verifyOAuthStateToken,
 } from "@/src/lib/oauth";
 import { AUTH_API_BASE_URL, BUSINESS_AUTH_API_BASE_URL, buildPublicApiUrl } from "@/src/config/public-env";
-import type { UserRegisteredResponse } from "@/src/types/auth";
 
 export const runtime = "nodejs";
+
+type OAuthIntent = "login" | "signup";
+
+async function checkUserExists(email: string, userType: "developer" | "business" = "developer"): Promise<boolean> {
+  const baseUrl = userType === "business" ? BUSINESS_AUTH_API_BASE_URL : AUTH_API_BASE_URL;
+  const query = new URLSearchParams({ email }).toString();
+  const response = await fetch(buildPublicApiUrl(baseUrl, `/check_user_exists?${query}`), {
+    method: "GET",
+    cache: "no-store",
+  });
+
+  const responseData = (await response.json().catch(() => null)) as { exists?: boolean; message?: string } | null;
+
+  if (!response.ok) {
+    throw new Error(responseData?.message || "Unable to check if user exists.");
+  }
+
+  return Boolean(responseData?.exists);
+}
 
 function clearCookie(response: NextResponse, name: string) {
   response.cookies.set(name, "", {
@@ -22,55 +39,14 @@ function clearCookie(response: NextResponse, name: string) {
   });
 }
 
-async function checkUserRegistered(email: string) {
-  const query = new URLSearchParams({ email }).toString();
-  const response = await fetch(buildPublicApiUrl(AUTH_API_BASE_URL, `/user_registered?${query}`), {
-    method: "GET",
-    cache: "no-store",
-  });
-  const responseData = (await response.json().catch(() => null)) as UserRegisteredResponse | null;
+function buildTargetUrl(request: NextRequest, intent: OAuthIntent, userType?: string) {
+  const url = new URL(intent === "login" ? "/login" : "/register", request.url);
 
-  if (!response.ok) {
-    throw new Error(responseData?.message || "Unable to verify whether this email is already registered.");
+  if (userType) {
+    url.searchParams.set("user_type", userType);
   }
 
-  if (responseData?.status === "conflict" || responseData?.data?.status === "conflict") {
-    return true;
-  }
-
-  return Boolean(
-    responseData?.registered ??
-      responseData?.exists ??
-      responseData?.data?.registered ??
-      responseData?.data?.exists,
-  );
-}
-
-async function checkBusinessUserRegistered(email: string) {
-  const query = new URLSearchParams({ email }).toString();
-  const response = await fetch(buildPublicApiUrl(BUSINESS_AUTH_API_BASE_URL, `/user_registered?${query}`), {
-    method: "GET",
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    // The business backend does not expose a registration-check endpoint yet;
-    // treat the result as unknown instead of blocking the signup flow.
-    return false;
-  }
-
-  const responseData = (await response.json().catch(() => null)) as UserRegisteredResponse | null;
-
-  if (responseData?.status === "conflict" || responseData?.data?.status === "conflict") {
-    return true;
-  }
-
-  return Boolean(
-    responseData?.registered ??
-      responseData?.exists ??
-      responseData?.data?.registered ??
-      responseData?.data?.exists,
-  );
+  return url;
 }
 
 export async function GET(
@@ -108,68 +84,56 @@ export async function GET(
     ? verifyOAuthStateToken(signedStateToken, rawProvider, state)
     : null;
 
-  if (!statePayload) {
+  if (!signedStateToken || !statePayload) {
     return NextResponse.json(
       { success: false, message: "Your OAuth session is invalid or has expired. Please try again." },
       { status: 400 },
     );
   }
 
+  const oauthUserType = statePayload.userType;
+  const oauthIntent: OAuthIntent = statePayload.intent === "login" ? "login" : "signup";
+
   try {
     const profile = await getOAuthProfileFromCode(rawProvider, code);
-    const registerUrl = new URL("/register", request.url);
-
-    if (statePayload.accountType === "business") {
-      registerUrl.searchParams.set("user_type", "business");
-    }
-
-    if (statePayload.planId) {
-      registerUrl.searchParams.set("plan_id", String(statePayload.planId));
-    }
-
-    if (statePayload.planName) {
-      registerUrl.searchParams.set("plan_name", statePayload.planName);
-    }
+    const targetUrl = buildTargetUrl(request, oauthIntent, oauthUserType);
 
     if (!profile.email) {
-      registerUrl.searchParams.set("oauth_error", `We could not get your ${rawProvider} email address.`);
+      targetUrl.searchParams.set("oauth_error", `We could not get your ${rawProvider} email address.`);
       const response = NextResponse.json({
         success: true,
-        redirect_to: `${registerUrl.pathname}${registerUrl.search}`,
+        redirect_to: `${targetUrl.pathname}${targetUrl.search}`,
       });
       clearCookie(response, stateCookieName);
       return response;
     }
 
     const email = profile.email.trim().toLowerCase();
-    // Each account type checks its own registry: developer accounts against the
-    // developer backend, business accounts against the wbs backend.
-    const isRegistered = statePayload.accountType === "business"
-      ? await checkBusinessUserRegistered(email)
-      : await checkUserRegistered(email);
+    const isRegistered = await checkUserExists(email, oauthUserType as "developer" | "business");
 
-    if (isRegistered) {
-      registerUrl.searchParams.set("oauth_error", "This email is already registered. Please log in instead.");
+    if (oauthIntent === "login" && isRegistered === true) {
+      // No social-signin endpoint exists on the auth API, so a session cannot be
+      // issued from the OAuth profile. Return to the password form with the
+      // verified email prefilled instead of looping through registration.
+      targetUrl.searchParams.set("oauth_login", "1");
+      targetUrl.searchParams.set("oauth_email", email);
+      targetUrl.searchParams.set("oauth_provider", rawProvider);
+    } else if (oauthIntent === "signup" && isRegistered === true) {
+      targetUrl.searchParams.set("oauth_error", "This email is already registered. Please log in instead.");
     } else {
-      registerUrl.searchParams.set("oauth_step", "details");
-      registerUrl.searchParams.set("oauth_email", email);
-      registerUrl.searchParams.set("oauth_first_name", profile.firstName);
-      registerUrl.searchParams.set("oauth_last_name", profile.lastName);
-      registerUrl.searchParams.set("oauth_username", email);
-      registerUrl.searchParams.set("oauth_verified", "1");
-      registerUrl.searchParams.set("oauth_provider", rawProvider);
-
-      if (statePayload.accountType === "business") {
-        registerUrl.searchParams.set(
-          "oauth_verified_token",
-          createEmailVerifiedToken(email, rawProvider),
-        );
-      }
+      // New account, or a business account (no lookup): use the prefilled form.
+      targetUrl.searchParams.set("oauth_step", "details");
+      targetUrl.searchParams.set("oauth_email", email);
+      targetUrl.searchParams.set("oauth_first_name", profile.firstName);
+      targetUrl.searchParams.set("oauth_last_name", profile.lastName);
+      targetUrl.searchParams.set("oauth_username", email);
+      targetUrl.searchParams.set("oauth_verified", "1");
+      targetUrl.searchParams.set("oauth_provider", rawProvider);
     }
 
     const response = NextResponse.json({
       success: true,
-      redirect_to: `${registerUrl.pathname}${registerUrl.search}`,
+      redirect_to: `${targetUrl.pathname}${targetUrl.search}`,
     });
     clearCookie(response, stateCookieName);
     return response;
@@ -177,20 +141,17 @@ export async function GET(
     const message =
       error instanceof Error ? error.message : "Unable to complete OAuth authentication.";
 
-    const registerUrl = new URL("/register", request.url);
+    const targetUrl = buildTargetUrl(request, oauthIntent, oauthUserType);
+    targetUrl.searchParams.set("oauth_error", message);
 
-    if (statePayload.accountType === "business") {
-      registerUrl.searchParams.set("user_type", "business");
-    }
-
-    registerUrl.searchParams.set("oauth_error", message);
-
-    return NextResponse.json(
+    const response = NextResponse.json(
       {
         success: true,
-        redirect_to: `${registerUrl.pathname}${registerUrl.search}`,
+        redirect_to: `${targetUrl.pathname}${targetUrl.search}`,
       },
       { status: 200 },
     );
+    clearCookie(response, stateCookieName);
+    return response;
   }
 }

@@ -14,13 +14,13 @@ type ProviderConfig = {
   scope: string;
 };
 
+export type OAuthUserType = "developer" | "business";
+
 type OAuthStatePayload = {
   provider: OAuthProvider;
   state: string;
   intent: string;
-  accountType?: string;
-  planId?: number;
-  planName?: string;
+  userType?: OAuthUserType;
   iat?: number;
   exp?: number;
 };
@@ -162,29 +162,17 @@ export function getOAuthStateCookieName(provider: OAuthProvider) {
 export function createOAuthStateToken(
   provider: OAuthProvider,
   intent: string,
-  accountType?: string,
-  planId?: number,
-  planName?: string,
-) {  const issuedAt = Math.floor(Date.now() / 1000);
+  userType?: OAuthUserType,
+) {
+  const issuedAt = Math.floor(Date.now() / 1000);
   const payload: OAuthStatePayload = {
     provider,
     intent,
+    ...(userType ? { userType } : {}),
     state: randomBytes(24).toString("hex"),
     iat: issuedAt,
     exp: issuedAt + 60 * 10,
   };
-
-  if (accountType) {
-    payload.accountType = accountType;
-  }
-
-  if (planId) {
-    payload.planId = planId;
-  }
-
-  if (planName) {
-    payload.planName = planName;
-  }
 
   return {
     state: payload.state,
@@ -200,18 +188,6 @@ export function verifyOAuthStateToken(token: string, provider: OAuthProvider, st
   }
 
   return payload;
-}
-
-export function createEmailVerifiedToken(email: string, provider: string) {
-  const issuedAt = Math.floor(Date.now() / 1000);
-
-  return signPayload({
-    purpose: "business_email_verified",
-    email,
-    provider,
-    iat: issuedAt,
-    exp: issuedAt + 60 * 15,
-  });
 }
 
 export function buildOAuthAuthorizationUrl(provider: OAuthProvider, state: string) {

@@ -23,8 +23,8 @@ export type BusinessSignupPayload = {
   tax_id: string;
   contact_number: string;
   plan: string;
-  otp: string;
-  email_verified_token?: string;
+  otp?: string;
+  login_type?: "social";
 };
 
 export type AuthApiResponse = {

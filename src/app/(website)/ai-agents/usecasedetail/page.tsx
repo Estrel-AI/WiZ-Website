@@ -14,6 +14,42 @@ type UseCaseDetailResponse = {
 
 type CollapsibleSectionKey = "challenges" | "outcomes" | "artifacts";
 
+// UseCaseContent type for JSON structured storage
+type UseCaseContent = {
+  title?: string;
+  format: "paragraph" | "list";
+  value?: string;
+  items?: string[];
+};
+
+// Parse JSON content or extract from legacy HTML
+function parseUseCaseContent(description: string | null | undefined): UseCaseContent | null {
+  if (!description?.trim()) return null;
+
+  try {
+    const parsed = JSON.parse(description) as UseCaseContent;
+    if (parsed.format) return parsed;
+  } catch {
+    // Not JSON, will try to extract from HTML
+  }
+
+  // Fallback: check if it's HTML with <li> tags
+  if (description.includes("<li>")) {
+    const items = description
+      .replace(/<\/li>/gi, "\n")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/p>/gi, "\n")
+      .replace(/<[^>]+>/g, "")
+      .split("\n")
+      .map((item) => item.trim())
+      .filter(Boolean);
+    return { title: "", format: "list", items };
+  }
+
+  // Plain text fallback
+  return { title: "", format: "paragraph", value: description.trim() };
+}
+
 function CollapsibleSectionHeading({
   title,
   collapsed,
@@ -54,16 +90,36 @@ function CollapsibleSectionHeading({
   );
 }
 
-function findDetail(details: UseCaseDetailRow[], type: UseCaseDetailType) {
-  return details.find((item) => item.type === type);
+function findDetail(details: UseCaseDetailRow[], type: UseCaseDetailType): UseCaseDetailRow | null {
+  return details.find((item) => item.type === type) ?? null;
 }
 
-function extractTextItems(value: string | null | undefined) {
-  if (!value) {
-    return [];
+// Render Impact content (JSON format)
+function renderImpactContent(detail: UseCaseDetailRow | null, fallback: string) {
+  if (!detail?.description) return `<p>${fallback}</p>`;
+
+  const content = parseUseCaseContent(detail.description);
+
+  if (content?.format === "paragraph" && content.value) {
+    return `<p>${content.value}</p>`;
   }
 
-  return value
+  // Fallback to legacy HTML if needed
+  return detail.description.trim() ? detail.description : `<p>${fallback}</p>`;
+}
+
+// Get list items from detail (JSON or legacy HTML)
+function getDetailItems(detail: UseCaseDetailRow | null): string[] {
+  if (!detail?.description) return [];
+
+  const content = parseUseCaseContent(detail.description);
+
+  if (content?.format === "list" && content.items?.length) {
+    return content.items;
+  }
+
+  // Fallback: extract from legacy HTML
+  return detail.description
     .replace(/<\/li>/gi, "\n")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<\/p>/gi, "\n")
@@ -71,10 +127,6 @@ function extractTextItems(value: string | null | undefined) {
     .split("\n")
     .map((item) => item.trim())
     .filter(Boolean);
-}
-
-function renderHtml(value: string | null | undefined, fallback: string) {
-  return value?.trim() ? value : `<p>${fallback}</p>`;
 }
 
 function getImpactMediaUrl(filePath: string | null | undefined) {
@@ -166,11 +218,11 @@ export default function UseCaseDetailPage() {
   const sections = useMemo(() => {
     const details = data?.details ?? [];
     const impactDetail = findDetail(details, "Impact");
-    const challenges = extractTextItems(findDetail(details, "Challenges")?.description);
-    const artifacts = extractTextItems(findDetail(details, "Artifacts")?.description);
-    const outcomes = extractTextItems(findDetail(details, "Outcome")?.description);
-    const impactHtml = renderHtml(
-      impactDetail?.description,
+    const challenges = getDetailItems(findDetail(details, "Challenges"));
+    const artifacts = getDetailItems(findDetail(details, "Artifacts"));
+    const outcomes = getDetailItems(findDetail(details, "Outcome"));
+    const impactHtml = renderImpactContent(
+      impactDetail,
       "Impact details are not available for this use case yet.",
     );
     const impactMediaUrl = getImpactMediaUrl(impactDetail?.filePath);

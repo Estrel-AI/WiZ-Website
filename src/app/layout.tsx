@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import Script from "next/script";
 import { PolicyModalProvider } from "@/src/components/website/policy-modal-provider";
+import PaymentErrorToast from "@/src/components/website/payment-error-toast";
 import { FRONTEND_BASE_URL, GA_MEASUREMENT_ID } from "@/src/config/public-env";
 import "./globals.css";
 
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "WiiZ",
     images: [
       {
-        url: "/api/assets/logos/primary-white-logo.png",
+        url: "/api/assets/logos/primary-logo.png",
         width: 1200,
         height: 630,
         alt: "WiiZ Logo",
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WiiZ",
     description: "AI orchestration and automation",
-    images: ["/api/assets/logos/primary-white-logo.png"],
+    images: ["/api/assets/logos/primary-logo.png"],
   },
 };
 

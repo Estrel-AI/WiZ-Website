@@ -66,6 +66,14 @@ export const STARTER_ANNUAL_PLAN_CODE =
 export const FREE_TRIAL_PLAN_CODE =
   process.env.NEXT_PUBLIC_PLAN_CODE_FREE_TRIAL ?? "WIIZ_FREE_PLAN_V2_DEV";
 
+// Default plan sent on developer registration (free_trial).
+export const DEVELOPER_FREE_PLAN_CODE =
+  process.env.NEXT_PUBLIC_PLAN_CODE_DEVELOPER_FREE ?? "free_trial";
+
+// Default plan sent on business registration (free_trial).
+export const BUSINESS_FREE_PLAN_CODE =
+  process.env.NEXT_PUBLIC_PLAN_CODE_BUSINESS_FREE ?? "free_trial";
+
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
 
 export const BUSINESS_ENTRY_MONTHLY_PLAN_CODE =

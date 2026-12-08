@@ -30,7 +30,10 @@ CREATE TABLE IF NOT EXISTS use_case_details (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   hierarchy_id INT UNSIGNED NOT NULL,
   type ENUM('Impact', 'Outcome', 'Artifacts', 'Challenges') NOT NULL,
-  description LONGTEXT NOT NULL,
+  -- Structured content in JSON format (replaces HTML description for new entries)
+  content JSON NULL,                     -- JSON structure: {title?, format?, items?, value?}
+  -- Legacy field (kept for backward compatibility)
+  description LONGTEXT NOT NULL,        -- Legacy HTML content (deprecated)
   file_path VARCHAR(1024) NULL,
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -41,6 +44,7 @@ CREATE TABLE IF NOT EXISTS use_case_details (
   KEY idx_use_case_details_hierarchy_id (hierarchy_id),
   KEY idx_use_case_details_type (type),
   KEY idx_use_case_details_active (is_active),
+  KEY idx_use_case_details_type_hierarchy (type, hierarchy_id),
   CONSTRAINT fk_use_case_details_hierarchy
     FOREIGN KEY (hierarchy_id) REFERENCES industry_hierarchy(id)
     ON UPDATE CASCADE
@@ -51,8 +55,8 @@ CREATE TABLE IF NOT EXISTS plans (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   plan_code VARCHAR(120) NOT NULL,
   short_description TEXT NULL,
-  highlighted_features LONGTEXT NULL,
-  features LONGTEXT NULL,
+  highlighted_features JSON NULL,        -- JSON array of strings
+  features JSON NULL,                    -- JSON array of strings
   hide TINYINT(1) NOT NULL DEFAULT 0,
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -60,7 +64,7 @@ CREATE TABLE IF NOT EXISTS plans (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   updated_by INT UNSIGNED NULL,
   PRIMARY KEY (id),
-  UNIQUE KEY uk_plans_plan_code (plan_code),
+  KEY idx_plans_plan_code (plan_code),
   KEY idx_plans_hide (hide),
   KEY idx_plans_is_active (is_active),
   KEY idx_plans_created_by (created_by),
@@ -121,18 +125,6 @@ CREATE TABLE IF NOT EXISTS home_use_case_cards (
     FOREIGN KEY (use_case_id) REFERENCES industry_hierarchy(id)
     ON UPDATE CASCADE
     ON DELETE RESTRICT
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE IF NOT EXISTS home_use_case_header (
-  id TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  badge_text VARCHAR(20) NOT NULL,
-  heading VARCHAR(120) NOT NULL,
-  description VARCHAR(300) NOT NULL,
-  button_text VARCHAR(30) NOT NULL,
-  button_url VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS trusted_by_logos (
