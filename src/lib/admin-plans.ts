@@ -150,6 +150,17 @@ export async function upsertPlan(payload: PlanUpsertPayload) {
       }
     }
 
+    if (!hide) {
+      const [visibleDupes] = await connection.query<PlanDbRow[]>(
+        `SELECT id FROM plans WHERE card_type = ? AND hide = 0 AND id <> ? AND is_active = 1 LIMIT 1`,
+        [cardType, requestedId],
+      );
+
+      if (visibleDupes[0]) {
+        throw new Error(`Another visible ${cardType} card already exists. Hide it before showing this one.`);
+      }
+    }
+
     if (isDeveloper) {
       await connection.execute<ResultSetHeader>(
         `UPDATE plans SET is_developer = 0, updated_at = CURRENT_TIMESTAMP
@@ -215,6 +226,25 @@ export async function deletePlan(id: number) {
 }
 
 export async function updatePlanVisibility(id: number, show: boolean) {
+  if (show) {
+    const rows = await queryRows<PlanDbRow>(
+      `SELECT card_type FROM plans WHERE id = ? AND is_active = 1`,
+      [id],
+    );
+    const cardType = rows[0]?.card_type;
+
+    if (cardType) {
+      const dupes = await queryRows<PlanDbRow>(
+        `SELECT id FROM plans WHERE card_type = ? AND hide = 0 AND id <> ? AND is_active = 1 LIMIT 1`,
+        [cardType, id],
+      );
+
+      if (dupes[0]) {
+        throw new Error(`Another visible ${cardType} card already exists. Hide it before showing this one.`);
+      }
+    }
+  }
+
   const result = await getMysqlPool().execute<ResultSetHeader>(
     `UPDATE plans
      SET hide = ?, updated_at = CURRENT_TIMESTAMP

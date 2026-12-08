@@ -829,13 +829,32 @@ export default function PricingPage() {
     [planContentRows],
   );
 
+  const pickCardRow = useCallback(
+    (rows: PlanRow[]) => {
+      if (rows.length > 1 && plansData) {
+        const priced = rows.find((row) => {
+          const code = row.monthlyPlanCode || row.planCode;
+          if (!code) return false;
+          const plan = plansData.plans.find(
+            (p) => normalizePlanCode(p.plan_code) === normalizePlanCode(code),
+          );
+          const price = getPlanDisplayPrice(plan);
+          return price !== null && price > 0;
+        });
+        if (priced) return priced;
+      }
+      return rows[0] ?? null;
+    },
+    [plansData],
+  );
+
   const developerPlanRow = useMemo(() => {
-    return planContentRows.find((row) => row.cardType === "developer" && row.show) ?? planContentRows.find((row) => row.isDeveloper && row.show) ?? null;
-  }, [planContentRows]);
+    return pickCardRow(planContentRows.filter((row) => row.cardType === "developer" && row.show)) ?? pickCardRow(planContentRows.filter((row) => row.isDeveloper && row.show));
+  }, [planContentRows, pickCardRow]);
 
   const businessPlanRow = useMemo(() => {
-    return planContentRows.find((row) => row.cardType === "business" && row.show) ?? planContentRows.find((row) => row.isBusiness && row.show) ?? null;
-  }, [planContentRows]);
+    return pickCardRow(planContentRows.filter((row) => row.cardType === "business" && row.show)) ?? pickCardRow(planContentRows.filter((row) => row.isBusiness && row.show));
+  }, [planContentRows, pickCardRow]);
 
   const enterprisePlanRow = useMemo(() => {
     return planContentRows.find((row) => row.cardType === "enterprise_custom" && row.show) ?? null;
