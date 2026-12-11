@@ -306,7 +306,7 @@ export default function WebsiteFooter() {
         <div className="w-full h-[1px] bg-[#2a2a2a] mb-4 md:mb-8" aria-hidden="true" />
         <div className="flex flex-col sm:flex-row lg:grid lg:grid-cols-3 items-center justify-between text-center gap-3 pb-20 md:pb-0">
           <p className="text-[13px] sm:text-[14px] text-gray-400 tracking-wide sm:text-left">
-            &copy; 2026 WiiZ Platform Inc. All rights reserved.
+            &copy; 2026 WiiZ AI Inc. All Rights Reserved
           </p>
           <div className="hidden lg:block" aria-hidden="true" />
         </div>
