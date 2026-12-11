@@ -513,7 +513,7 @@ export default function DeveloperRegistrationForm({
             {loading === "otp" ? "Sending OTP..." : "Send OTP"}
           </button>
 
-          <SocialAuthButtons intent="signup" userType="developer" variant="icons" planId={planId} planName={planName} />
+          <SocialAuthButtons intent="signup" userType="developer" variant="icons" />
 
           <p className="text-center text-sm text-gray-400 pt-1">
             Already have an account?{" "}

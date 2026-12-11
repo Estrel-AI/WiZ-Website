@@ -113,7 +113,7 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
               <Link href="/" className="flex flex-shrink-0 items-center cursor-pointer">
                 <img src="/api/assets/logos/primary-logo.png" alt="WiZ Logo" className="lg:h-16 h-12 w-auto" />
               </Link>
-              <div className="hidden lg:flex items-center space-x-4 md:space-x-8">
+              <div className="hidden xl:flex items-center space-x-6 2xl:space-x-8 whitespace-nowrap">
                 {navLinks.map((nav) => (
                   <Link
                     key={nav.label}
@@ -190,7 +190,7 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
                   </>
                 )}
               </div>
-              <div className="lg:hidden flex items-center">
+              <div className="xl:hidden flex items-center">
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
@@ -209,7 +209,7 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
         onClick={() => setMobileMenuOpen(false)}
       />
       <div
-        className={`fixed top-0 right-0 z-[70] flex h-full w-full transform flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out sm:w-80 ${mobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`fixed top-0 right-0 z-[70] flex h-full w-full transform flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out sm:w-80 xl:hidden ${mobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between border-b border-gray-100 p-6">
           <Link

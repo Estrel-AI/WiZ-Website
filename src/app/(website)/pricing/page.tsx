@@ -1326,12 +1326,6 @@ export default function PricingPage() {
 
       const checkoutUrl = `${buildPublicApiUrl(PAYMENTS_API_BASE_URL, "/payments/checkOut")}?${params.toString()}`;
 
-      // Open DevTools > Console to see exactly which plan code is sent.
-      console.info(
-        `[checkout] kind=${target.kind} period=${billingPeriod} plan_code=${target.code}`,
-        checkoutUrl,
-      );
-
       setPendingCheckoutTarget(null);
       window.location.assign(checkoutUrl);
     } catch (error) {
@@ -1516,11 +1510,11 @@ export default function PricingPage() {
               <p className="text-gray-400 text-sm leading-relaxed mb-3 md:mb-6 min-h-[3rem]">
                 {developerPlanRow.shortDescription?.trim() || ""}
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 w-full">
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 w-full">
                 <button
                   type="button"
                   onClick={() => openRegistrationModal("developer", developerPlanRow.id, developerPlanRow.planCode || "Developer Plan")}
-                  className="flex-1 py-2.5 md:py-3.5 px-4 rounded-full border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm transition-all text-center"
+                  className="flex-1 whitespace-nowrap py-2.5 md:py-3.5 px-4 rounded-full border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm transition-all text-center"
                 >
                   Free Trial
                 </button>
@@ -1529,7 +1523,7 @@ export default function PricingPage() {
                   onClick={handlePurchasePlan}
                   disabled={isStartingCheckout}
                   data-plan-code={selectedDeveloperPlanCode}
-                  className="flex-1 py-2.5 md:py-3.5 px-4 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(216,69,142,0.3)] text-center disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex-1 whitespace-nowrap py-2.5 md:py-3.5 px-4 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(216,69,142,0.3)] text-center disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isStartingCheckout ? "Redirecting..." : "Purchase Plan"}
                 </button>
@@ -1604,11 +1598,11 @@ export default function PricingPage() {
                 {selectedBusinessPlanContent?.shortDescription?.trim() || ""}
               </p>
 
-              <div className="flex flex-wrap gap-3 w-full">
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 w-full">
                 <button
                   type="button"
                   onClick={() => openRegistrationModal("business", 2, "Business Plan")}
-                  className="w-full sm:w-[calc(50%-6px)] py-2.5 md:py-3.5 px-4 rounded-full border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm transition-all text-center"
+                  className="flex-1 whitespace-nowrap py-2.5 md:py-3.5 px-4 rounded-full border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm transition-all text-center"
                 >
                   Free Trial
                 </button>
@@ -1617,7 +1611,7 @@ export default function PricingPage() {
                   onClick={() => handlePurchaseBusinessPlan()}
                   disabled={isStartingCheckout}
                   data-plan-code={selectedBusinessPlanCode}
-                  className="w-full sm:w-[calc(50%-6px)] py-2.5 md:py-3.5 px-4 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(216,69,142,0.3)] text-center disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex-1 whitespace-nowrap py-2.5 md:py-3.5 px-4 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(216,69,142,0.3)] text-center disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isStartingCheckout ? "Redirecting..." : "Purchase Plan"}
                 </button>

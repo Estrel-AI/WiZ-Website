@@ -372,7 +372,7 @@ function PricingCardSlot({
   const annualCode = plan.annualPlanCode;
 
   return (
-    <div className="flex h-full flex-col rounded-[22px] border border-white/10 bg-[linear-gradient(180deg,#2a0f1f_0%,#341126_100%)] p-6 shadow-[0_24px_60px_rgba(20,6,16,0.45)]">
+    <div className="flex h-full flex-col rounded-[22px] border border-white/10 bg-[linear-gradient(180deg,#2a0f1f_0%,#341126_100%)] p-4 shadow-[0_24px_60px_rgba(20,6,16,0.45)]">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white/70">

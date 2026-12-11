@@ -537,7 +537,7 @@ export default function PartnerPage() {
       </section>
     ),
     BENEFITS: (
-      <section className="bg-primary relative overflow-hidden py-8 md:py-12 lg:py-24 font-sans">
+      <section className="bg-primary relative overflow-hidden py-8 md:py-12 lg:py-16 font-sans">
         <div className="absolute top-0 md:top-1/2 md:left-0 -translate-y-1/2 -translate-x-1/2 w-full lg:w-[82%] h-[60%] md:h-[60%] lg:h-[82%] bg-quaternary/40 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0" />
         <div className="absolute top-0 md:top-1/2 md:right-0 -translate-y-1/2 translate-x-1/2 w-full lg:w-[82%] h-[60%] md:h-[60%] lg:h-[82%] bg-quaternary/40 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0" />
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
@@ -597,7 +597,7 @@ export default function PartnerPage() {
     FORM: (
       <section
         ref={formSectionRef}
-        className="bg-primary relative overflow-hidden py-8 md:py-12 lg:py-24 font-sans scroll-mt-24"
+        className="bg-primary relative overflow-hidden py-8 md:py-12 lg:py-16 font-sans scroll-mt-24"
       >
         <div className="absolute top-0 md:top-1/2 md:left-0 -translate-y-1/2 -translate-x-1/2 w-full lg:w-[82%] h-[45%] md:h-[60%] lg:h-[82%] bg-quaternary/40 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0" />
         <div className="absolute top-0 md:top-1/2 md:right-0 -translate-y-1/2 translate-x-1/2 w-full lg:w-[82%] h-[45%] md:h-[60%] lg:h-[82%] bg-quaternary/40 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0" />

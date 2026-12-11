@@ -24,7 +24,6 @@ export type BusinessSignupPayload = {
   contact_number: string;
   plan: string;
   otp?: string;
-  email_verified_token?: string;
   login_type?: "social";
 };
 
@@ -33,3 +32,4 @@ export type AuthApiResponse = {
   message?: string;
   [key: string]: unknown;
 };
+

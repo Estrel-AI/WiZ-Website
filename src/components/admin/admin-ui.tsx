@@ -26,12 +26,14 @@ export function SectionHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+    <div className="mb-6 flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
       <div>
         <h2 className="text-2xl font-bold tracking-tight text-slate-950 md:text-3xl">{title}</h2>
         <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-500">{description}</p>
       </div>
-      {action}
+      {action ? (
+        <div className="flex shrink-0 justify-end self-end xl:self-auto">{action}</div>
+      ) : null}
     </div>
   );
 }
@@ -482,7 +484,7 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs",
+        "inline-flex items-center gap-1.5 rounded-full px-1.5 py-1 sm:text-[10px] text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs",
         active
           ? "border border-emerald-200/70 bg-emerald-50 text-emerald-700"
           : "border border-slate-200/70 bg-slate-100 text-slate-600",

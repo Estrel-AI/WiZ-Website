@@ -4,18 +4,22 @@ import { useEffect, useState } from "react";
 
 export const WEBSITE_CHATBOT_OPEN_EVENT = "wiiz:open-website-chatbot";
 
-const CHAT_AGENT_URL =
-  process.env.NEXT_PUBLIC_CHAT_AGENT_URL ||
-  "https://hub.wiiz.it/iframe/agent/chat/16802a64-618d-4c64-a6a5-ab4d588d8079";
-
 export default function WebsiteChatbotIframe() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleOpen = () => setIsOpen(true);
 
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data === "wiiz:close-website-chatbot") setIsOpen(false);
+    };
+
     window.addEventListener(WEBSITE_CHATBOT_OPEN_EVENT, handleOpen);
-    return () => window.removeEventListener(WEBSITE_CHATBOT_OPEN_EVENT, handleOpen);
+    window.addEventListener("message", handleMessage);
+    return () => {
+      window.removeEventListener(WEBSITE_CHATBOT_OPEN_EVENT, handleOpen);
+      window.removeEventListener("message", handleMessage);
+    };
   }, []);
 
   return (
@@ -47,7 +51,7 @@ export default function WebsiteChatbotIframe() {
 
           <div className="h-[calc(100%-61px)]">
             <iframe
-              src={CHAT_AGENT_URL}
+              src="https://test.wiiz.it/aistudio/agent/chat/16802a64-618d-4c64-a6a5-ab4d588d8079"
               width="100%"
               height="100%"
               frameBorder="0"

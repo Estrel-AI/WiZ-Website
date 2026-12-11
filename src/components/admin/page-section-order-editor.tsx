@@ -188,7 +188,7 @@ export function PageSectionOrderEditor({
         title={pageLabel}
         description={pageDescription}
         action={
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-3 self-end xl:self-auto">
             <AdminButton
               variant="secondary"
               onClick={() => void handleReset()}

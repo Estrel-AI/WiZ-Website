@@ -264,7 +264,7 @@ export default function AdminPartnerHeaderPage() {
             onClick={() => setIsModalOpen(true)}
             className="block w-full rounded-[20px] overflow-hidden"
           >
-            <div className="relative bg-gradient-to-r from-[#1C0D17] via-[#2B1123] to-[#1C0D17] px-6 py-10 md:px-12 md:py-14 font-sans">
+            <div className="relative bg-gradient-to-r from-[#1C0D17] via-[#2B1123] to-[#1C0D17] px-6 py-10 xl:px-12 xl:py-14 font-sans">
               {/* Background image layer */}
               {bgImageUrl ? (
                 <div className="absolute inset-0">

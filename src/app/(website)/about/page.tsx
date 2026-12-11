@@ -29,7 +29,7 @@ export default async function AboutPage() {
 
   const sectionsByKey: Record<string, ReactNode> = {
     VISION: (
-      <main className="bg-primary min-h-[60vh] flex items-center justify-center relative overflow-hidden px-4 py-10 md:py-20 font-sans">
+      <main className="bg-primary min-h-[60vh] flex items-center justify-center relative overflow-hidden px-4 py-10 md:py-16 font-sans">
         {/* Dynamic background image — rendered behind all other layers */}
         {visionBgImage ? (
           <div className="absolute inset-0 z-0">
@@ -76,8 +76,8 @@ export default async function AboutPage() {
       </main>
     ),
     MISSIONS: (
-      <section className="relative bg-gradient-to-r from-[#0f0e12] via-[#1a151c] to-[#1f1a21] py-8 md:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden font-sans text-white">
-        <div className="container mx-auto flex flex-col md:flex-row items-center gap-4 md:p-6 md:gap-12 lg:gap-20 relative z-10">
+      <section className="relative bg-gradient-to-r from-[#0f0e12] via-[#1a151c] to-[#1f1a21] py-8 md:py-16 px-4 sm:px-6 lg:px-8 overflow-hidden font-sans text-white">
+        <div className="container mx-auto flex flex-col lg:flex-row items-center gap-4 md:p-6 md:gap-12 lg:gap-20 relative z-10">
           <div
             className="w-full lg:w-1/2 flex flex-col justify-center text-left"
             data-aos="fade-right"
@@ -135,7 +135,7 @@ export default async function AboutPage() {
       </section>
     ),
     LEADERSHIP: (
-      <section className="relative bg-primary py-8 md:py-20 px-4 overflow-hidden font-sans">
+      <section className="relative bg-primary py-8 md:py-16 px-4 overflow-hidden font-sans">
         <div className="container mx-auto px-0 sm:px-6 lg:px-8 relative z-10">
           <h2
             className="text-2xl md:text-3xl lg:text-4xl font-semibold text-white text-center mb-8 md:mb-12 tracking-tight leading-tight"
@@ -204,9 +204,9 @@ export default async function AboutPage() {
       </section>
     ),
     PRODUCT: (
-      <section className="relative bg-primary py-8 md:py-20 px-4 overflow-hidden font-sans">
-        <div className="absolute top-0 lg:top-[120px] left-0 -translate-y-1/2 -translate-x-1/2 w-[100%] h-[50%] md:w-[88%] md:h-[94%] bg-quaternary/60 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center, quaternary_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0"></div>
-        <div className="absolute top-0 lg:top-[120px] right-0 -translate-y-1/2 translate-x-1/2 w-[100%] h-[50%] md:w-[88%] md:h-[94%] bg-quaternary/60 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,quaternary_0_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0"></div>
+      <section className="relative bg-primary py-8 md:py-16 px-4 overflow-hidden font-sans">
+        <div className="absolute top-0 lg:top-[120px] left-0 -translate-y-1/2 -translate-x-1/2 w-[100%] h-[50%] md:w-[100%] md:h-[94%] bg-quaternary/60 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center, quaternary_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0"></div>
+        <div className="absolute top-0 lg:top-[120px] right-0 -translate-y-1/2 translate-x-1/2 w-[100%] h-[50%] md:w-[100%] md:h-[94%] bg-quaternary/60 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,quaternary_0_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0"></div>
 
         <div className="container mx-auto px-0 sm:px-6 lg:px-8 relative z-10">
           <h2

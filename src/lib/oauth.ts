@@ -21,9 +21,6 @@ type OAuthStatePayload = {
   state: string;
   intent: string;
   userType?: OAuthUserType;
-  accountType?: OAuthUserType;
-  planId?: number;
-  planName?: string;
   iat?: number;
   exp?: number;
 };
@@ -166,16 +163,12 @@ export function createOAuthStateToken(
   provider: OAuthProvider,
   intent: string,
   userType?: OAuthUserType,
-  planId?: number,
-  planName?: string,
 ) {
   const issuedAt = Math.floor(Date.now() / 1000);
   const payload: OAuthStatePayload = {
     provider,
     intent,
     ...(userType ? { userType } : {}),
-    ...(planId ? { planId } : {}),
-    ...(planName ? { planName } : {}),
     state: randomBytes(24).toString("hex"),
     iat: issuedAt,
     exp: issuedAt + 60 * 10,
@@ -195,18 +188,6 @@ export function verifyOAuthStateToken(token: string, provider: OAuthProvider, st
   }
 
   return payload;
-}
-
-export function createEmailVerifiedToken(email: string, provider: string) {
-  const issuedAt = Math.floor(Date.now() / 1000);
-
-  return signPayload({
-    purpose: "business_email_verified",
-    email,
-    provider,
-    iat: issuedAt,
-    exp: issuedAt + 60 * 15,
-  });
 }
 
 export function buildOAuthAuthorizationUrl(provider: OAuthProvider, state: string) {

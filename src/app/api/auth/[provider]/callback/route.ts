@@ -1,48 +1,16 @@
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import {
-  createEmailVerifiedToken,
   getOAuthProfileFromCode,
   getOAuthStateCookieName,
   isOAuthProvider,
   verifyOAuthStateToken,
-  type OAuthUserType,
 } from "@/src/lib/oauth";
 import { AUTH_API_BASE_URL, BUSINESS_AUTH_API_BASE_URL, buildPublicApiUrl } from "@/src/config/public-env";
-import type { UserRegisteredResponse } from "@/src/types/auth";
 
 export const runtime = "nodejs";
 
 type OAuthIntent = "login" | "signup";
-
-async function checkLegacyUserRegistered(
-  email: string,
-  userType: "developer" | "business",
-): Promise<boolean | null> {
-  const baseUrl = userType === "business" ? BUSINESS_AUTH_API_BASE_URL : AUTH_API_BASE_URL;
-  const query = new URLSearchParams({ email }).toString();
-  const response = await fetch(buildPublicApiUrl(baseUrl, `/user_registered?${query}`), {
-    method: "GET",
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    return null;
-  }
-
-  const responseData = (await response.json().catch(() => null)) as UserRegisteredResponse | null;
-
-  if (responseData?.status === "conflict" || responseData?.data?.status === "conflict") {
-    return true;
-  }
-
-  return Boolean(
-    responseData?.registered ??
-      responseData?.exists ??
-      responseData?.data?.registered ??
-      responseData?.data?.exists,
-  );
-}
 
 async function checkUserExists(email: string, userType: "developer" | "business" = "developer"): Promise<boolean> {
   const baseUrl = userType === "business" ? BUSINESS_AUTH_API_BASE_URL : AUTH_API_BASE_URL;
@@ -54,23 +22,11 @@ async function checkUserExists(email: string, userType: "developer" | "business"
 
   const responseData = (await response.json().catch(() => null)) as { exists?: boolean; message?: string } | null;
 
-  if (response.ok) {
-    return Boolean(responseData?.exists);
+  if (!response.ok) {
+    throw new Error(responseData?.message || "Unable to check if user exists.");
   }
 
-  const legacyResult = await checkLegacyUserRegistered(email, userType).catch(() => null);
-
-  if (legacyResult !== null) {
-    return legacyResult;
-  }
-
-  if (userType === "business") {
-    // The business backend may not expose a registration-check endpoint yet;
-    // treat the result as unknown instead of blocking the signup flow.
-    return false;
-  }
-
-  throw new Error(responseData?.message || "Unable to check if user exists.");
+  return Boolean(responseData?.exists);
 }
 
 function clearCookie(response: NextResponse, name: string) {
@@ -83,25 +39,11 @@ function clearCookie(response: NextResponse, name: string) {
   });
 }
 
-function buildTargetUrl(
-  request: NextRequest,
-  intent: OAuthIntent,
-  userType?: string,
-  planId?: number,
-  planName?: string,
-) {
+function buildTargetUrl(request: NextRequest, intent: OAuthIntent, userType?: string) {
   const url = new URL(intent === "login" ? "/login" : "/register", request.url);
 
   if (userType) {
     url.searchParams.set("user_type", userType);
-  }
-
-  if (planId) {
-    url.searchParams.set("plan_id", String(planId));
-  }
-
-  if (planName) {
-    url.searchParams.set("plan_name", planName);
   }
 
   return url;
@@ -149,18 +91,12 @@ export async function GET(
     );
   }
 
-  const oauthUserType: OAuthUserType | undefined = statePayload.userType ?? statePayload.accountType;
+  const oauthUserType = statePayload.userType;
   const oauthIntent: OAuthIntent = statePayload.intent === "login" ? "login" : "signup";
 
   try {
     const profile = await getOAuthProfileFromCode(rawProvider, code);
-    const targetUrl = buildTargetUrl(
-      request,
-      oauthIntent,
-      oauthUserType,
-      statePayload.planId,
-      statePayload.planName,
-    );
+    const targetUrl = buildTargetUrl(request, oauthIntent, oauthUserType);
 
     if (!profile.email) {
       targetUrl.searchParams.set("oauth_error", `We could not get your ${rawProvider} email address.`);
@@ -173,7 +109,7 @@ export async function GET(
     }
 
     const email = profile.email.trim().toLowerCase();
-    const isRegistered = await checkUserExists(email, oauthUserType ?? "developer");
+    const isRegistered = await checkUserExists(email, oauthUserType as "developer" | "business");
 
     if (oauthIntent === "login" && isRegistered === true) {
       // No social-signin endpoint exists on the auth API, so a session cannot be
@@ -193,13 +129,6 @@ export async function GET(
       targetUrl.searchParams.set("oauth_username", email);
       targetUrl.searchParams.set("oauth_verified", "1");
       targetUrl.searchParams.set("oauth_provider", rawProvider);
-
-      if (oauthUserType === "business") {
-        targetUrl.searchParams.set(
-          "oauth_verified_token",
-          createEmailVerifiedToken(email, rawProvider),
-        );
-      }
     }
 
     const response = NextResponse.json({
@@ -212,13 +141,7 @@ export async function GET(
     const message =
       error instanceof Error ? error.message : "Unable to complete OAuth authentication.";
 
-    const targetUrl = buildTargetUrl(
-      request,
-      oauthIntent,
-      oauthUserType,
-      statePayload.planId,
-      statePayload.planName,
-    );
+    const targetUrl = buildTargetUrl(request, oauthIntent, oauthUserType);
     targetUrl.searchParams.set("oauth_error", message);
 
     const response = NextResponse.json(
