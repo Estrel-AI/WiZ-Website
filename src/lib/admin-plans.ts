@@ -227,7 +227,7 @@ export async function deletePlan(id: number) {
 
 export async function updatePlanVisibility(id: number, show: boolean) {
   if (show) {
-    const rows = await queryRows<PlanDbRow[]>(
+    const rows = await queryRows<PlanDbRow>(
       `SELECT card_type FROM plans WHERE id = ? AND is_active = 1`,
       [id],
     );
