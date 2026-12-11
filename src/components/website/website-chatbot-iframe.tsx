@@ -6,7 +6,7 @@ export const WEBSITE_CHATBOT_OPEN_EVENT = "wiiz:open-website-chatbot";
 
 const CHAT_AGENT_URL =
   process.env.NEXT_PUBLIC_CHAT_AGENT_URL ||
-  "https://hub.wiiz.it/iframe/agent/chat/16802a64-618d-4c64-a6a5-ab4d588d8079";
+  "https://wbs.wiiz.it/aistudio/agent/chat/b0fba643-3fbe-4c56-851a-e05c3f9987f9";
 
 export default function WebsiteChatbotIframe() {
   const [isOpen, setIsOpen] = useState(false);
