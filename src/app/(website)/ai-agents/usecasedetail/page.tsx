@@ -71,13 +71,13 @@ function CollapsibleSectionHeading({
           {title}
         </h2>
       </button>
-      <div className="h-px flex-1 bg-[#c1c1c1] dark:bg-[#3a2640]" />
+      <div className="h-px flex-1 bg-[#c1c1c1] dark:bg-[var(--wz-navy)]" />
       <button
         type="button"
         aria-label={`${collapsed ? "Expand" : "Collapse"} ${title}`}
         aria-expanded={!collapsed}
         onClick={onToggle}
-        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#d63d75]/15 text-[#771c48] transition-colors hover:bg-[#d63d75]/25 dark:bg-[#d63d75]/20 dark:text-[#ff8fb8] dark:hover:bg-[#d63d75]/30 md:hidden"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--wz-blue2)]/15 text-[var(--wz-blue-deep)] transition-colors hover:bg-[var(--wz-blue2)]/25 dark:bg-[var(--wz-blue2)]/20 dark:text-[var(--wz-accent-soft)] dark:hover:bg-[var(--wz-blue2)]/30 md:hidden"
       >
         <ChevronDown
           aria-hidden="true"
@@ -241,7 +241,7 @@ export default function UseCaseDetailPage() {
   return (
     <main>
       <div className="bg-gray-100 text-gray-900 transition-colors duration-300 dark:bg-primary dark:text-slate-300">
-        <main className="container mx-auto min-h-screen font-sans p-4 text-gray-600 selection:bg-[#d63d75]/30 dark:text-slate-300 sm:p-6 lg:p-10">
+        <main className="container mx-auto min-h-screen font-sans p-4 text-gray-600 selection:bg-[var(--wz-blue2)]/30 dark:text-slate-300 sm:p-6 lg:p-10">
           <div className="mb-6 flex items-center justify-between">
             <nav className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
               <Link href="/ai-agents" className="cursor-pointer text-gray-500 transition hover:text-gray-900 dark:text-slate-400 dark:hover:text-white">
@@ -266,7 +266,7 @@ export default function UseCaseDetailPage() {
           ) : null}
 
           <div className="mb-10">
-            <span className="mb-4 inline-block rounded-full border border-secondary/80  dark:border-secondary/20 bg-secondary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#771c48] dark:border-[#d63d75]/30 dark:bg-[#d63d75]/10 dark:text-[#ff8fb8] sm:text-xs">
+            <span className="mb-4 inline-block rounded-full border border-secondary/80  dark:border-secondary/20 bg-secondary/10 px-3 py-1 text-xs font-bold capitalize tracking-widest text-[var(--wz-blue-deep)] dark:border-[var(--wz-blue2)]/30 dark:bg-[var(--wz-blue2)]/10 dark:text-[var(--wz-accent-soft)] sm:text-xs">
               {functionTitle}
             </span>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
@@ -287,11 +287,11 @@ export default function UseCaseDetailPage() {
   </div>
 
   {/* Right Card */}
-  <div className="w-full md:max-w-md lg:max-w-sm xl:w-80 shrink-0 rounded-3xl bg-gradient-to-br from-[#d63d75] to-[#fac534] p-[1px] shadow-sm dark:shadow-[0_0_30px_rgba(214,61,117,0.2)]">
+  <div className="w-full md:max-w-md lg:max-w-sm xl:w-80 shrink-0 rounded-3xl bg-gradient-to-br from-[var(--wz-blue2)] to-[var(--wz-accent)] p-[1px] shadow-sm dark:shadow-[0_0_30px_rgba(43,87,196,0.2)]">
     
     <div className="h-full rounded-[23px] bg-white px-4 py-3 sm:px-4 sm:py-4 lg:px-6 dark:bg-[#1c1222]">
       
-      <span className="mb-3 block text-[16px] font-bold uppercase tracking-widest text-[#771c48] dark:text-[#ff8fb8] sm:text-lg">
+      <span className="mb-3 block text-[1rem] font-bold capitalize tracking-widest text-[var(--wz-blue-deep)] dark:text-[var(--wz-accent-soft)] sm:text-lg">
         Impact
       </span>
 
@@ -325,13 +325,13 @@ export default function UseCaseDetailPage() {
                     ))
                     : sections.challenges.length
                       ? sections.challenges.map((item, index) => (
-                        <div key={`${item}-${index}`} className="rounded-2xl border border-gray-200 bg-gray-50 p-4 transition-all duration-300 ease-in-out hover:border-[#b7446f] hover:shadow-sm dark:border-[#3a2640] dark:bg-[#FFFFFF0D] dark:hover:border-[#912059] dark:hover:bg-gradient-to-br dark:hover:from-[#240D1A] dark:hover:via-[#240D1A] dark:hover:to-[#9120595d] dark:hover:shadow-[0_0_15px_rgba(171,56,106,0.2)] dark:hover:scale-[1.02] sm:p-4 group">
+                        <div key={`${item}-${index}`} className="rounded-2xl border border-gray-200 bg-gray-50 p-4 transition-all duration-300 ease-in-out hover:border-[var(--wz-blue2)] hover:shadow-sm dark:border-[var(--wz-navy)] dark:bg-[#FFFFFF0D] dark:hover:border-[var(--wz-blue)] dark:hover:bg-gradient-to-br dark:hover:from-[var(--wz-night)] dark:hover:via-[var(--wz-night)] dark:hover:to-[color-mix(in_srgb,var(--wz-blue)_36%,transparent)] dark:hover:shadow-[0_0_15px_rgba(43,87,196,0.2)] dark:hover:scale-[1.02] sm:p-4 group">
                          
                           <p className="text-md leading-relaxed text-gray-600 dark:text-slate-300">{item}</p>
                         </div>
                       ))
                       : (
-                        <div className="col-span-full rounded-2xl border border-dashed border-[#b7446f] bg-gray-50 p-6 text-sm text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
+                        <div className="col-span-full rounded-2xl border border-dashed border-[var(--wz-blue2)] bg-gray-50 p-6 text-sm text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
                           Challenge details are not available for this use case yet.
                         </div>
                       )}
@@ -356,13 +356,13 @@ export default function UseCaseDetailPage() {
                     ))
                   ) : sections.outcomes.length ? (
                     sections.outcomes.map((item, index) => (
-                      <div key={`${item}-${index}`} className="flex h-full flex-col rounded-2xl border border-gray-200 bg-gray-50 p-4 transition-all duration-300 ease-in-out hover:border-[#b7446f] hover:shadow-md dark:border-[#3a2640] dark:bg-[#FFFFFF0D] dark:hover:border-[#912059] dark:hover:bg-gradient-to-br dark:hover:from-[#240D1A] dark:hover:via-[#240D1A] dark:hover:to-[#9120595d] dark:hover:shadow-[0_0_15px_rgba(171,56,106,0.2)] dark:hover:scale-[1.02] md:p-4">
+                      <div key={`${item}-${index}`} className="flex h-full flex-col rounded-2xl border border-gray-200 bg-gray-50 p-4 transition-all duration-300 ease-in-out hover:border-[var(--wz-blue2)] hover:shadow-md dark:border-[var(--wz-navy)] dark:bg-[#FFFFFF0D] dark:hover:border-[var(--wz-blue)] dark:hover:bg-gradient-to-br dark:hover:from-[var(--wz-night)] dark:hover:via-[var(--wz-night)] dark:hover:to-[color-mix(in_srgb,var(--wz-blue)_36%,transparent)] dark:hover:shadow-[0_0_15px_rgba(43,87,196,0.2)] dark:hover:scale-[1.02] md:p-4">
                         {/* <h3 className="mb-4 text-lg font-bold text-gray-900 dark:text-white">Outcome</h3> */}
                         <p className="text-md text-gray-600 dark:text-slate-300">{item}</p>
                       </div>
                     ))
                   ) : (
-                    <div className="col-span-full rounded-2xl border border-dashed border-[#b7446f] bg-gray-50 p-6 text-sm text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
+                    <div className="col-span-full rounded-2xl border border-dashed border-[var(--wz-blue2)] bg-gray-50 p-6 text-sm text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
                       Outcome details are not available for this use case yet.
                     </div>
                   )}
@@ -410,7 +410,7 @@ export default function UseCaseDetailPage() {
                         <div key={index} className="h-28 animate-pulse rounded-xl bg-gray-100 dark:bg-white/5" />
                       ))
                       : sections.artifacts.map((item, index) => (
-                        <div key={`${item}-${index}`} className="rounded-r-xl border-y border-r border-l-4 border-gray-200 border-l-[#771c48] bg-gray-50 p-4 transition-all duration-300 ease-in-out hover:border-[#b7446f] hover:shadow-sm dark:border-r-[#3a2640] dark:border-y-[#3a2640] dark:bg-[#FFFFFF0D] dark:hover:border-r-[#912059] dark:hover:border-y-[#912059] dark:hover:bg-gradient-to-br dark:hover:from-[#240D1A] dark:hover:via-[#240D1A] dark:hover:to-[#9120595d] dark:hover:shadow-[0_0_15px_rgba(171,56,106,0.2)] dark:hover:scale-[1.02] sm:p-5">
+                        <div key={`${item}-${index}`} className="rounded-r-xl border-y border-r border-l-4 border-gray-200 border-l-[var(--wz-blue-deep)] bg-gray-50 p-4 transition-all duration-300 ease-in-out hover:border-[var(--wz-blue2)] hover:shadow-sm dark:border-r-[var(--wz-navy)] dark:border-y-[var(--wz-navy)] dark:bg-[#FFFFFF0D] dark:hover:border-r-[var(--wz-blue)] dark:hover:border-y-[var(--wz-blue)] dark:hover:bg-gradient-to-br dark:hover:from-[var(--wz-night)] dark:hover:via-[var(--wz-night)] dark:hover:to-[color-mix(in_srgb,var(--wz-blue)_36%,transparent)] dark:hover:shadow-[0_0_15px_rgba(43,87,196,0.2)] dark:hover:scale-[1.02] sm:p-5">
                           <p className="text-md leading-relaxed text-gray-600 dark:text-slate-300">{item}</p>
                         </div>
                       ))}

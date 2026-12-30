@@ -50,7 +50,7 @@ function FunctionSectionHeading({
         aria-label={`${collapsed ? "Expand" : "Collapse"} ${title}`}
         aria-expanded={!collapsed}
         onClick={onToggle}
-        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#d63d75]/15 text-[#771c48] transition-colors hover:bg-[#d63d75]/25 dark:bg-[#d63d75]/20 dark:text-[#ff8fb8] dark:hover:bg-[#d63d75]/30 md:hidden"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--wz-blue2)]/15 text-[var(--wz-blue-deep)] transition-colors hover:bg-[var(--wz-blue2)]/25 dark:bg-[var(--wz-blue2)]/20 dark:text-[var(--wz-accent-soft)] dark:hover:bg-[var(--wz-blue2)]/30 md:hidden"
       >
         <ChevronDown
           aria-hidden="true"
@@ -218,7 +218,7 @@ export default function UseCasePage() {
   return (
     <main>
       <div className="min-h-screen bg-[#f5f6f8] font-sans text-gray-700 transition-colors duration-300 dark:bg-primary dark:text-slate-200">
-        <section className="min-h-[30vh] relative mb-10 flex min-h-[48vh] items-center justify-center overflow-hidden border-b border-[#f0c8d8] bg-gradient-to-b from-[#f8fafc] via-[#f3f5f8] to-[#edf2f7] px-4 py-14 dark:border-white/10 dark:bg-gradient-to-b dark:from-[#08060a] dark:via-[#160d14] dark:to-[#240d1a] md:py-20">
+        <section className="min-h-[30vh] relative mb-10 flex min-h-[48vh] items-center justify-center overflow-hidden border-b border-[var(--wz-accent-soft)] bg-gradient-to-b from-[#f8fafc] via-[#f3f5f8] to-[#edf2f7] px-4 py-14 dark:border-white/10 dark:bg-gradient-to-b dark:from-[#08060a] dark:via-[var(--wz-night)] dark:to-[var(--wz-night)] md:py-20">
           <div className="absolute inset-0 bg-primary dark:hidden" />
           {/* Dynamic background image layer */}
           {headerData.backgroundImage ? (
@@ -229,7 +229,7 @@ export default function UseCasePage() {
                 aria-hidden="true"
                 className="h-full w-full object-cover opacity-25"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#08060a]/70 via-[#160d14]/70 to-[#240d1a]/70" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#08060a]/70 via-[var(--wz-night)]/70 to-[var(--wz-night)]/70" />
             </div>
           ) : null}
           <div className="absolute left-0 top-1/2 h-[100%] w-[240%] -translate-x-1/2 -translate-y-1/2 bg-[url('/texture.svg')] bg-cover bg-center opacity-45 mix-blend-screen pointer-events-none dark:opacity-100 dark:mix-blend-normal md:w-[160%] [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_55%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_55%)] z-[1]" />
@@ -248,7 +248,7 @@ export default function UseCasePage() {
           </div>
         </section>
 
-        <div className="container mx-auto px-4 pb-12 selection:bg-[#d63d75]/30 md:px-6 md:pb-16 lg:px-8 lg:pb-20">
+        <div className="container mx-auto px-4 pb-12 selection:bg-[var(--wz-blue2)]/30 md:px-6 md:pb-16 lg:px-8 lg:pb-20">
           <div className="mb-6 flex items-center justify-between gap-4 border-b border-gray-200 pb-5 dark:border-white/10 md:mb-8">
             <nav className="flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-slate-400">
               <Link href="/" className="transition hover:text-gray-900 dark:hover:text-white">
@@ -262,7 +262,7 @@ export default function UseCasePage() {
             <ThemeToggle />
           </div>
 
-          <div className="mb-8 w-full rounded-[2rem] border border-gray-200 bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-gradient-to-br dark:from-[#20131c] dark:via-[#1a1118] dark:to-[#120c12] dark:shadow-[0_30px_80px_rgba(0,0,0,0.28)] lg:mb-10 lg:p-7">
+          <div className="mb-8 w-full rounded-[2rem] border border-gray-200 bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-gradient-to-br dark:from-[var(--wz-navy)] dark:via-[var(--wz-night)] dark:to-[var(--wz-night)] dark:shadow-[0_30px_80px_rgba(0,0,0,0.28)] lg:mb-10 lg:p-7">
             <div className="mb-0">
               <h2 className="mb-2 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white md:text-3xl">
                 {headerData.cardHeading || "Explore Pre-Built Enterprise AI Agents by Industry"}
@@ -272,7 +272,7 @@ export default function UseCasePage() {
                   {headerData.cardDescription}
                 </p>
               ) : null}
-              <h3 className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-slate-400">
+              <h3 className="mb-4 flex items-center gap-2 text-xs font-bold capitalize tracking-widest text-gray-500 dark:text-slate-400">
                 Industries
                 <div className="h-[1px] flex-1 bg-gradient-to-r from-gray-200 to-transparent dark:from-white/10 md:hidden" />
               </h3>
@@ -297,7 +297,7 @@ export default function UseCasePage() {
                           className={cn(
                             "snap-start shrink-0 rounded-full border px-5 py-2.5 text-xs font-medium transition-all duration-300 md:text-sm",
                             isActive
-                              ? "scale-[1.02] border-secondary/50 bg-gradient-to-r from-[#912059] to-[#d63d75] font-semibold text-white shadow-[0_14px_30px_rgba(214,61,117,0.3)]"
+                              ? "scale-[1.02] border-secondary/50 bg-gradient-to-r from-[var(--wz-blue)] to-[var(--wz-blue2)] font-semibold text-white shadow-[0_14px_30px_rgba(43,87,196,0.3)]"
                               : "border-gray-200 bg-gray-50 text-gray-700 hover:border-gray-300 hover:bg-gray-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-white/10 dark:hover:text-white",
                           )}
                         >
@@ -312,12 +312,12 @@ export default function UseCasePage() {
                   )}
                 </div>
 
-                <div className="pointer-events-none absolute bottom-0 right-0 top-0 flex w-24 items-center justify-end bg-gradient-to-l from-white via-white/85 to-transparent pb-3 dark:from-[#171017] dark:via-[#171017]/85 md:hidden">
+                <div className="pointer-events-none absolute bottom-0 right-0 top-0 flex w-24 items-center justify-end bg-gradient-to-l from-white via-white/85 to-transparent pb-3 dark:from-[var(--wz-night)] dark:via-[var(--wz-night)]/85 md:hidden">
                   <button
                     type="button"
                     aria-label="Scroll industries"
                     onClick={scrollIndustries}
-                    className="pointer-events-auto mr-1 rounded-full border border-white/20 bg-gradient-to-r from-[#912059] to-[#d63d75] p-1.5 shadow-[0_0_15px_rgba(214,61,117,0.45)] backdrop-blur-sm transition-transform active:scale-95"
+                    className="pointer-events-auto mr-1 rounded-full border border-white/20 bg-gradient-to-r from-[var(--wz-blue)] to-[var(--wz-blue2)] p-1.5 shadow-[0_0_15px_rgba(43,87,196,0.45)] backdrop-blur-sm transition-transform active:scale-95"
                   >
                     <ChevronRight aria-hidden="true" className="h-4 w-4 translate-x-[1px] text-white" strokeWidth={2.5} />
                   </button>
@@ -334,7 +334,7 @@ export default function UseCasePage() {
 
           <div className="flex flex-col gap-8 lg:flex-row lg:gap-10">
             <aside className="hidden w-full shrink-0 self-start md:block lg:sticky lg:top-[120px] lg:w-64">
-              <h3 className="mb-3 text-[11px] font-bold uppercase tracking-wider text-gray-900 dark:text-white lg:mb-4">Functions</h3>
+              <h3 className="mb-3 text-xs font-bold capitalize tracking-wider text-gray-900 dark:text-white lg:mb-4">Functions</h3>
               <div className="mb-4 flex flex-row gap-2 overflow-x-auto pb-2 no-scrollbar lg:mb-8 lg:flex-col lg:overflow-visible lg:pb-0">
                 {detailLoading ? (
                   Array.from({ length: 3 }).map((_, index) => (
@@ -351,15 +351,15 @@ export default function UseCasePage() {
                         className={cn(
                           "flex shrink-0 cursor-pointer items-center justify-between gap-3 rounded-2xl border p-3 text-left transition lg:shrink",
                           isActive
-                            ? "border-secondary/30 bg-secondary/10 text-[#771c48] dark:bg-white/10 dark:text-secondary"
+                            ? "border-secondary/30 bg-secondary/10 text-[var(--wz-blue-deep)] dark:bg-white/10 dark:text-secondary"
                             : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-white/15 dark:hover:bg-white/[0.06] dark:hover:text-white",
                         )}
                       >
                         <span className={cn("text-md whitespace-nowrap lg:whitespace-normal", isActive ? "font-semibold" : "font-medium")}>{item.title}</span>
                         <span className={cn(
-                          "hidden rounded-full px-2 py-0.5 text-[11px] lg:inline-block",
+                          "hidden rounded-full px-2 py-0.5 text-xs lg:inline-block",
                           isActive
-                            ? "border border-secondary/30 bg-secondary/10 text-[#771c48] dark:text-secondary"
+                            ? "border border-secondary/30 bg-secondary/10 text-[var(--wz-blue-deep)] dark:text-secondary"
                             : "border border-gray-200 bg-gray-50 text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400",
                         )}>
                           {functionCountMap.get(item.id) ?? 0}
@@ -413,13 +413,13 @@ export default function UseCasePage() {
                           func.useCases.map((useCase) => (
                             <div
                               key={useCase.id}
-                              className="group flex h-full flex-col rounded-[1.75rem] border border-gray-200 bg-white p-5 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-secondary/30 hover:shadow-[0_20px_40px_rgba(15,23,42,0.12)] dark:border-white/10 dark:bg-gradient-to-br dark:from-[#22131d] dark:via-[#1b1118] dark:to-[#160d14] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.26)] md:p-6"
+                              className="group flex h-full flex-col rounded-[1.75rem] border border-gray-200 bg-white p-5 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-secondary/30 hover:shadow-[0_20px_40px_rgba(15,23,42,0.12)] dark:border-white/10 dark:bg-gradient-to-br dark:from-[var(--wz-navy)] dark:via-[var(--wz-night)] dark:to-[var(--wz-night)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.26)] md:p-6"
                             >
                               <div className="mb-auto">
-                                <span className="mb-3 inline-block rounded-full border border-gray-200 bg-gray-50 px-3 py-1 font-medium text-gray-600 transition-all group-hover:border-secondary/30 group-hover:bg-secondary/10 group-hover:text-[#771c48] dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:group-hover:text-secondary md:mb-4 text-[11px]">
+                                <span className="mb-3 inline-block rounded-full border border-gray-200 bg-gray-50 px-3 py-1 font-medium text-gray-600 transition-all group-hover:border-secondary/30 group-hover:bg-secondary/10 group-hover:text-[var(--wz-blue-deep)] dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:group-hover:text-secondary md:mb-4 text-xs">
                                   {selectedIndustryDetail.industry.title}
                                 </span>
-                                <h3 className="mb-2 text-base font-bold text-gray-900 transition-colors group-hover:text-[#771c48] dark:text-white dark:group-hover:text-secondary md:text-lg">
+                                <h3 className="mb-2 text-base font-bold text-gray-900 transition-colors group-hover:text-[var(--wz-blue-deep)] dark:text-white dark:group-hover:text-secondary md:text-lg">
                                   {useCase.title}
                                 </h3>
                                 <p className="mb-4 text-md leading-relaxed text-gray-500 dark:text-slate-400">
@@ -435,7 +435,7 @@ export default function UseCasePage() {
                                     functionTitle: func.title,
                                   },
                                 }}
-                                className="mt-2 flex items-center cursor-pointer text-md font-medium text-gray-900 transition-colors group-hover:text-[#771c48] dark:text-white dark:group-hover:text-secondary"
+                                className="mt-2 flex items-center cursor-pointer text-md font-medium text-gray-900 transition-colors group-hover:text-[var(--wz-blue-deep)] dark:text-white dark:group-hover:text-secondary"
                               >
                                 Explore AI Agents
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-4 w-4 ps-1 transition-colors md:h-5 md:w-5">
@@ -462,14 +462,14 @@ export default function UseCasePage() {
             </section>
           </div>
 
-          <section className="relative mt-10 overflow-hidden rounded-[2rem] border border-gray-200 bg-primary p-6 shadow-[0_24px_60px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-gradient-to-r dark:from-[#1b1218] dark:via-[#28151f] dark:to-[#391525] dark:shadow-[0_30px_90px_rgba(0,0,0,0.32)] md:p-8 lg:mt-12 lg:p-10">
+          <section className="relative mt-10 overflow-hidden rounded-[2rem] border border-gray-200 bg-primary p-6 shadow-[0_24px_60px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-gradient-to-r dark:from-[var(--wz-night)] dark:via-[var(--wz-navy)] dark:to-[var(--wz-navy)] dark:shadow-[0_30px_90px_rgba(0,0,0,0.32)] md:p-8 lg:mt-12 lg:p-10">
             <div className="absolute left-0 top-1/2 hidden h-[100%] w-[120%] -translate-x-1/2 -translate-y-1/2 bg-[url('/texture.svg')] bg-cover bg-center opacity-40 pointer-events-none md:block [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_55%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_55%)]" />
             <div className="absolute right-0 top-1/2 hidden h-[100%] w-[120%] translate-x-1/2 -translate-y-1/2 bg-[url('/texture.svg')] bg-cover bg-center opacity-40 pointer-events-none md:block [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_55%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_55%)]" />
-            <div className="absolute -top-24 left-1/2 h-56 w-72 -translate-x-1/2 rounded-full bg-[#b94b83]/25 blur-[140px] pointer-events-none" />
+            <div className="absolute -top-24 left-1/2 h-56 w-72 -translate-x-1/2 rounded-full bg-[var(--wz-blue2)]/25 blur-[140px] pointer-events-none" />
 
             <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <span className="inline-flex rounded-full border border-secondary/30 bg-secondary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-secondary">
+                <span className="inline-flex rounded-full border border-secondary/30 bg-secondary/10 px-3 py-1 text-xs font-semibold capitalize tracking-[0.08em] text-secondary">
                   Next Step
                 </span>
                 <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white dark:text-white md:text-3xl">
@@ -485,13 +485,13 @@ export default function UseCasePage() {
               <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto lg:items-center">
                 <Link
                   href="/contact"
-                  className="inline-flex min-w-[190px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#771c48] transition-transform duration-300 hover:scale-[1.02]"
+                  className="inline-flex min-w-[190px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--wz-blue-deep)] transition-transform duration-300 hover:scale-[1.02]"
                 >
                   Talk to our team
                 </Link>
                 <Link
                   href="/partner"
-                  className="inline-flex min-w-[190px] items-center justify-center rounded-full border border-[#771c48]/20 bg-white/60 px-6 py-3 text-sm font-semibold text-[#771c48] transition-colors duration-300 hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+                  className="inline-flex min-w-[190px] items-center justify-center rounded-full border border-[var(--wz-blue-deep)]/20 bg-white/60 px-6 py-3 text-sm font-semibold text-[var(--wz-blue-deep)] transition-colors duration-300 hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
                 >
                   Become a partner
                 </Link>

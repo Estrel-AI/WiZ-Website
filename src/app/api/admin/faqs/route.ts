@@ -1,7 +1,11 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { listHomeFaqs, upsertHomeFaq } from "@/src/lib/admin-home-faqs";
 import type { ApiResponse, HomeFaqRow, HomeFaqUpsertPayload } from "@/src/types/admin-api";
 
 export async function GET(request: Request) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const { searchParams } = new URL(request.url);
     const search = searchParams.get("search") || undefined;
@@ -32,6 +36,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const body = (await request.json()) as HomeFaqUpsertPayload;
     const result = await upsertHomeFaq(body);

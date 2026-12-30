@@ -26,6 +26,10 @@ function getPoolConfig(): PoolOptions {
     user: getServerEnvFromNames(["MYSQL_USER", "DB_USER"], "root"),
     password: getServerEnvFromNames(["MYSQL_PASSWORD", "DB_PASSWORD"], ""),
     database: getServerEnvFromNames(["MYSQL_DATABASE", "DB_NAME"], "wiiz_website"),
+    // MySQL 8 asks for the server's public key on a first password sign-in without TLS. The database is only
+    // reachable on the private Docker network, so fetching it is allowed (the driver's earlier behaviour).
+    // Set MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL=false if the database is ever on a shared network.
+    allowPublicKeyRetrieval: process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL !== "false",
     waitForConnections: true,
     connectionLimit: getServerNumberEnv("MYSQL_CONNECTION_LIMIT", 10),
     queueLimit: 0,

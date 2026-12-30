@@ -32,8 +32,8 @@ const DEFAULT_SEO_RECORDS: Array<Omit<SeoMetadataRow, "id" | "createdAt" | "upda
     pageName: "Home Page",
     metaTitle: "WiiZ | Enterprise AI Orchestration & Governance Platform",
     metaDescription:
-      "WiiZ is the enterprise platform for AI orchestration, governance, and agent-based automation. Build, deploy, and govern agentic AI at scale.",
-    keywords: "AI Orchestration, Agentic AI, Enterprise Automation, WiiZ Platform, AI Governance, AI Workforce",
+      "WiiZ is the platform to Build, Orchestrate, Connect, Monitor, Govern and Deploy AI agents at scale, for Businesses, Enterprises, Regulated Entities and Governments.",
+    keywords: "AI Orchestration, Agentic AI, Enterprise Agentification, WiiZ Platform, AI Governance, AI Workforce",
   },
   {
     pageKey: "about",
@@ -52,12 +52,19 @@ const DEFAULT_SEO_RECORDS: Array<Omit<SeoMetadataRow, "id" | "createdAt" | "upda
     keywords: "WiiZ Partner Program, AI Ecosystem, Agentic AI Partners, Enterprise AI Solutions",
   },
   {
-    pageKey: "ai-agents",
-    pageName: "AI Agents",
-    metaTitle: "Pre-Built Enterprise AI Agents | WiiZ",
+    pageKey: "platform",
+    pageName: "Platform",
+    metaTitle: "WiiZ Platform | The Operating System for Enterprise Agentic AI",
     metaDescription:
-      "Explore industries, business functions, and practical AI use cases designed to turn high-value workflows into clear implementation paths.",
-    keywords: "Pre-Built AI Agents, Enterprise Workflows, AI Use Cases, Business Automation, Intent Studio",
+      "Design, deploy, monitor and govern AI agents from a unified platform with guardrails, observability and agentic workflow orchestration.",
+    keywords: "AI Orchestration, Agentic AI, AI Governance, WiiZ Platform",
+  },
+  {
+    pageKey: "solutions",
+    pageName: "Solutions",
+    metaTitle: "WiiZ Solutions | Agentic AI use cases by industry",
+    metaDescription: "Explore WiiZ agentic AI use cases by industry and team, read the brief and run the agents.",
+    keywords: "Agentic AI use cases, Banking, Credit Unions, Financial Services, AI Agents",
   },
   {
     pageKey: "pricing",
@@ -70,10 +77,10 @@ const DEFAULT_SEO_RECORDS: Array<Omit<SeoMetadataRow, "id" | "createdAt" | "upda
   {
     pageKey: "blog",
     pageName: "Blog & Insights",
-    metaTitle: "WiiZ Blog | Insights on Agentic AI & Enterprise Automation",
+    metaTitle: "WiiZ Blog | Insights on Agentic AI & Enterprise Agentification",
     metaDescription:
       "Read the latest articles, engineering updates, and practical AI stories from the WiiZ team.",
-    keywords: "AI Blog, Agentic AI Insights, Tech News, Enterprise Automation, WiiZ Blog",
+    keywords: "AI Blog, Agentic AI Insights, Tech News, Enterprise Agentification, WiiZ Blog",
   },
   {
     pageKey: "contact",
@@ -88,7 +95,7 @@ const DEFAULT_SEO_RECORDS: Array<Omit<SeoMetadataRow, "id" | "createdAt" | "upda
     pageName: "Global Website Default",
     metaTitle: "WiiZ | Enterprise AI Orchestration & Governance",
     metaDescription:
-      "WiiZ is the enterprise platform for AI orchestration, governance, and agent-based automation.",
+      "WiiZ is the platform to Build, Orchestrate, Connect, Monitor, Govern and Deploy AI agents at scale, for Businesses, Enterprises, Regulated Entities and Governments.",
     keywords: "WiiZ, AI Orchestration, Agentic AI, Enterprise Governance",
   },
 ];

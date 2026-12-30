@@ -1,8 +1,12 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { NextRequest } from "next/server";
 import { listOurMissions, upsertOurMission } from "@/src/lib/admin-our-missions";
 import type { ApiResponse, OurMissionRow, OurMissionUpsertPayload } from "@/src/types/admin-api";
 
 export async function GET(request: NextRequest) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const { searchParams } = new URL(request.url);
     const search = searchParams.get("search") || undefined;
@@ -30,6 +34,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const body = (await request.json()) as OurMissionUpsertPayload;
     if (!body.content?.trim()) {

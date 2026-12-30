@@ -103,12 +103,12 @@ function OverlayButton({
       onClick={onClick}
       className={cn(
         "group relative block w-full rounded-2xl border border-dashed border-transparent text-left transition focus:outline-none hover:border-white/30 cursor-pointer",
-        active && "ring-2 ring-[#98235f]",
+        active && "ring-2 ring-[var(--wz-blue)]",
         className,
       )}
     >
       <span className="pointer-events-none absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus:opacity-100 shadow-md">
-        <Edit3 className="h-3.5 w-3.5 text-[#E68F17]" />
+        <Edit3 className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
         {label}
       </span>
       {children}
@@ -196,9 +196,11 @@ export default function AdminTestimonialsPage() {
     }
   }
 
-  useState(() => {
+  // Load once in the browser. (Running it while the server draws the page logged an error.)
+  useEffect(() => {
     void loadRows();
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function handleSearchChange(value: string) {
     setSearch(value);
@@ -560,7 +562,7 @@ function AuthorAvatar({
     return (
       <div
         className={cn(
-          "flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#98235f] to-[#60143a] font-bold text-white shadow-xs",
+          "flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--wz-blue)] to-[var(--wz-blue-deep)] font-bold text-white shadow-xs",
           className,
         )}
       >
@@ -623,7 +625,7 @@ function AuthorAvatar({
           type="button"
           onClick={() => setStatusModalTarget(row)}
           className={cn(
-            "relative inline-flex h-7 w-12 items-center rounded-full transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#98235f]/40",
+            "relative inline-flex h-7 w-12 items-center rounded-full transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--wz-blue)]/40",
             row.isActive ? "bg-emerald-500" : "bg-slate-300",
           )}
           aria-label={`Set testimonial from ${row.name} ${row.isActive ? "inactive" : "active"}`}
@@ -710,17 +712,17 @@ function AuthorAvatar({
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-[24px] bg-[#1C0D17] p-2 shadow-inner border border-[#2B1826]">
+            <div className="overflow-hidden rounded-[24px] bg-[var(--wz-night)] p-2 shadow-inner border border-[var(--wz-navy)]">
               <OverlayButton
                 label="Edit Testimonial Header"
                 active={headerModalOpen}
                 onClick={() => setHeaderModalOpen(true)}
-                className="block w-full rounded-[20px] bg-[#1C0D17] px-6 py-10 font-sans md:px-10 md:py-12"
+                className="block w-full rounded-[20px] bg-[var(--wz-night)] px-6 py-10 font-sans md:px-10 md:py-12"
               >
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 items-center">
                   <div className="flex flex-col items-start">
-                    <div className="mb-4 inline-block rounded-full border border-[#5E4A47] bg-[#211A2533] px-3.5 py-1">
-                      <span className="text-[12px] font-bold uppercase tracking-widest text-[#E68F17]">
+                    <div className="mb-4 inline-block rounded-full border border-[var(--wz-blue)] bg-[#211A2533] px-3.5 py-1">
+                      <span className="text-[12px] font-bold uppercase tracking-widest text-[var(--wz-accent)]">
                         {headerDraft.badgeText || "TESTIMONIAL"}
                       </span>
                     </div>
@@ -733,9 +735,9 @@ function AuthorAvatar({
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-white/10 bg-gradient-to-t from-[#2A0E1C] to-[#00000000] p-6 text-white shadow-2xl">
+                  <div className="rounded-2xl border border-white/10 bg-gradient-to-t from-[var(--wz-navy)] to-[#00000000] p-6 text-white shadow-2xl">
                     <div className="mb-4 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#98235f] text-xs font-bold text-white shadow-sm">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--wz-blue)] text-xs font-bold text-white shadow-sm">
                         PA
                       </div>
                       <div>
@@ -909,7 +911,7 @@ function AuthorAvatar({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex w-full cursor-pointer flex-col items-center justify-center rounded-[14px] border-2 border-dashed border-slate-300 bg-white/60 p-4 text-center backdrop-blur-md transition hover:border-[#98235f] hover:bg-white/80"
+                  className="flex w-full cursor-pointer flex-col items-center justify-center rounded-[14px] border-2 border-dashed border-slate-300 bg-white/60 p-4 text-center backdrop-blur-md transition hover:border-[var(--wz-blue)] hover:bg-white/80"
                 >
                   <Upload className="mb-1 h-5 w-5 text-slate-500" />
                   <span className="text-xs font-semibold text-slate-700">

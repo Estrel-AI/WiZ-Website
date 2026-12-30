@@ -58,7 +58,7 @@ export const DEFAULT_ADMIN_CMS_DATA: AdminCmsData = {
       id: "industry-government",
       name: "Government",
       slug: "government",
-      description: "Trusted automation for public sector workflows and compliance-heavy operations.",
+      description: "Trusted Agentification for public sector workflows and compliance-heavy operations.",
       status: "published",
       sortOrder: 1,
       seo: seo("Government AI Use Cases", "Government-focused AI workflow use cases."),
@@ -70,7 +70,7 @@ export const DEFAULT_ADMIN_CMS_DATA: AdminCmsData = {
       description: "AI orchestration for compliance, operations, and customer service.",
       status: "published",
       sortOrder: 2,
-      seo: seo("BFSI AI Use Cases", "BFSI AI use cases and workflow automation."),
+      seo: seo("BFSI AI Use Cases", "BFSI AI use cases and workflow Agentification."),
     },
   ],
   functions: [
@@ -158,7 +158,7 @@ export const DEFAULT_ADMIN_CMS_DATA: AdminCmsData = {
       price: "Free",
       billingPeriod: "Forever",
       description: "Explore the platform with a lightweight sandbox experience.",
-      features: ["1 workspace", "Starter automation templates", "Community support"],
+      features: ["1 workspace", "Starter Agentification templates", "Community support"],
       ctaText: "Get Started",
       highlighted: false,
       visible: true,
@@ -268,7 +268,7 @@ export const DEFAULT_ADMIN_CMS_DATA: AdminCmsData = {
         body: "Your team can update sales-bar content and narrative blocks from admin in a controlled way.",
       },
     ],
-    seo: seo("WiiZ Home", "Enterprise AI orchestration and automation platform."),
+    seo: seo("WiiZ Home", "Enterprise AI orchestration and Agentification for Businesses, Enterprises, Regulated Entities and Governments."),
   },
 };
 

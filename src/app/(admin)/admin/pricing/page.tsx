@@ -293,7 +293,7 @@ function PricingCardSlot({
         <div aria-hidden="true" className="pointer-events-none flex flex-1 select-none flex-col opacity-35">
           <div className="mb-4 flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1 space-y-2.5">
-              <div className="h-5 w-24 rounded-full bg-[#98235f]/15" />
+              <div className="h-5 w-24 rounded-full bg-[var(--wz-blue)]/15" />
               <div className="h-6 w-48 max-w-full rounded-lg bg-slate-200/80" />
             </div>
             <div className="flex shrink-0 items-center gap-2">
@@ -317,7 +317,7 @@ function PricingCardSlot({
               >
                 <div className="mb-2.5 flex items-center justify-between gap-3">
                   <div className="h-2.5 w-16 rounded-full bg-slate-200/80" />
-                  <div className="h-4 w-14 rounded-full bg-[#98235f]/12" />
+                  <div className="h-4 w-14 rounded-full bg-[var(--wz-blue)]/12" />
                 </div>
                 <div className="mb-2.5 h-4 w-40 max-w-full rounded-full bg-slate-300/70" />
                 <div className="h-5 w-24 rounded-full bg-slate-200/80" />
@@ -326,8 +326,8 @@ function PricingCardSlot({
           </div>
 
           <div className="mb-5 space-y-2.5">
-            <div className="h-3 w-2/3 rounded-full bg-[#98235f]/15" />
-            <div className="h-3 w-1/2 rounded-full bg-[#98235f]/12" />
+            <div className="h-3 w-2/3 rounded-full bg-[var(--wz-blue)]/15" />
+            <div className="h-3 w-1/2 rounded-full bg-[var(--wz-blue)]/12" />
           </div>
 
           <div className="mb-4 h-px w-full bg-slate-200/90" />
@@ -354,12 +354,12 @@ function PricingCardSlot({
             type="button"
             onClick={onCreate}
             aria-label={`Add plan for ${meta.title}`}
-            className="group pointer-events-auto flex flex-col items-center gap-4 rounded-[26px] border border-dashed border-slate-300 bg-white px-14 py-10 shadow-[0_10px_30px_rgba(15,23,42,0.06)] transition-all duration-200 hover:border-[#98235f]/55 hover:shadow-[0_16px_40px_rgba(152,35,95,0.16)] active:scale-[0.98]"
+            className="group pointer-events-auto flex flex-col items-center gap-4 rounded-[26px] border border-dashed border-slate-300 bg-white px-14 py-10 shadow-[0_10px_30px_rgba(15,23,42,0.06)] transition-all duration-200 hover:border-[var(--wz-blue)]/55 hover:shadow-[0_16px_40px_rgba(30,67,152,0.16)] active:scale-[0.98]"
           >
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#98235f]/10 text-[#98235f] transition-all duration-200 group-hover:bg-[#98235f] group-hover:text-white">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--wz-blue)]/10 text-[var(--wz-blue)] transition-all duration-200 group-hover:bg-[var(--wz-blue)] group-hover:text-white">
               <Plus className="h-7 w-7" />
             </span>
-            <span className="text-sm font-bold uppercase tracking-[0.16em] text-slate-900 transition-colors duration-200 group-hover:text-[#98235f]">
+            <span className="text-sm font-bold uppercase tracking-[0.16em] text-slate-900 transition-colors duration-200 group-hover:text-[var(--wz-blue)]">
               Add Plan
             </span>
           </button>
@@ -372,7 +372,7 @@ function PricingCardSlot({
   const annualCode = plan.annualPlanCode;
 
   return (
-    <div className="flex h-full flex-col rounded-[22px] border border-white/10 bg-[linear-gradient(180deg,#2a0f1f_0%,#341126_100%)] p-6 shadow-[0_24px_60px_rgba(20,6,16,0.45)]">
+    <div className="flex h-full flex-col rounded-[22px] border border-white/10 bg-[linear-gradient(180deg,#2a0f1f_0%,#341126_100%)] p-4 shadow-[0_24px_60px_rgba(8,19,48,0.45)]">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white/70">
@@ -421,12 +421,12 @@ function PricingCardSlot({
           <div className="flex flex-col rounded-[14px] border border-white/10 bg-white/[0.04] p-3.5">
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/55">Pricing</span>
-              <span className="rounded-full bg-[#98235f]/35 px-2 py-0.5 text-[10px] font-semibold text-[#f3cb63]">
+              <span className="rounded-full bg-[var(--wz-blue)]/35 px-2 py-0.5 text-[10px] font-semibold text-[var(--wz-accent)]">
                 Quote based
               </span>
             </div>
             <p className="text-lg font-bold text-white">Custom</p>
-            <div className="mt-2.5 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-[#98235f] to-[#c974a4] px-4 py-1.5 text-xs font-semibold text-white">
+            <div className="mt-2.5 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-[var(--wz-blue)] to-[var(--wz-blue-light)] px-4 py-1.5 text-xs font-semibold text-white">
               Contact Sales
             </div>
             <p className="mt-3 text-[11px] leading-4 text-white/50">
@@ -864,11 +864,11 @@ function FrontendPlansTab() {
           <div
             role="radiogroup"
             aria-label="Card type"
-            className="relative isolate flex w-[280px] rounded-full border border-[#98235f]/20 bg-[#98235f]/10 p-1"
+            className="relative isolate flex w-[280px] rounded-full border border-[var(--wz-blue)]/20 bg-[var(--wz-blue)]/10 p-1"
           >
             <span
               aria-hidden="true"
-              className={`absolute inset-y-1 left-1 z-0 w-[calc(33.333%-3px)] rounded-full bg-gradient-to-r from-[#98235f] to-[#c974a4] shadow-[0_6px_16px_rgba(152,35,95,0.35)] transition-transform duration-300 ease-in-out ${
+              className={`absolute inset-y-1 left-1 z-0 w-[calc(33.333%-3px)] rounded-full bg-gradient-to-r from-[var(--wz-blue)] to-[var(--wz-blue-light)] shadow-[0_6px_16px_rgba(30,67,152,0.35)] transition-transform duration-300 ease-in-out ${
                 form.cardType === "business"
                   ? "translate-x-full"
                   : form.cardType === "enterprise_custom"
@@ -902,7 +902,7 @@ function FrontendPlansTab() {
                   }));
                 }}
                 className={`relative z-10 flex-1 rounded-full px-2 py-1.5 text-xs font-semibold transition-colors duration-200 ${
-                  form.cardType === typeVal ? "text-white" : "text-[#6b1745] hover:text-[#98235f]"
+                  form.cardType === typeVal ? "text-white" : "text-[var(--wz-blue-deep)] hover:text-[var(--wz-blue)]"
                 }`}
               >
                 {label}
@@ -936,7 +936,7 @@ function FrontendPlansTab() {
                   <button
                     type="button"
                     onClick={() => setForm((current) => ({ ...current, show: !current.show }))}
-                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition shrink-0 ${form.show ? "bg-[#98235f]" : "bg-slate-300"}`}
+                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition shrink-0 ${form.show ? "bg-[var(--wz-blue)]" : "bg-slate-300"}`}
                     aria-pressed={form.show}
                   >
                     <span
@@ -1055,7 +1055,7 @@ function FrontendPlansTab() {
         .pricing-highlighted-item {
           position: relative;
           padding-left: 1.55rem;
-          color: #f3cb63;
+          color: #FCAF17;
           font-size: 0.98rem;
           font-weight: 500;
           line-height: 1.45;
@@ -1066,7 +1066,7 @@ function FrontendPlansTab() {
           position: absolute;
           left: 0;
           top: 0.02rem;
-          color: #f3cb63;
+          color: #FCAF17;
           font-size: 0.92rem;
         }
 

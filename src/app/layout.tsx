@@ -4,6 +4,7 @@ import Script from "next/script";
 import { PolicyModalProvider } from "@/src/components/website/policy-modal-provider";
 import PaymentErrorToast from "@/src/components/website/payment-error-toast";
 import { FRONTEND_BASE_URL, GA_MEASUREMENT_ID } from "@/src/config/public-env";
+import { COOKIE_CONSENT_COOKIE_NAME } from "@/src/lib/constants";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     default: "WiiZ",
     template: "%s | WiiZ",
   },
-  description: "AI orchestration and automation",
+  description: "AI orchestration and Agentification for Businesses, Enterprises, Regulated Entities and Governments",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   openGraph: {
     title: "WiiZ",
-    description: "AI orchestration and automation",
+    description: "AI orchestration and Agentification for Businesses, Enterprises, Regulated Entities and Governments",
     siteName: "WiiZ",
     images: [
       {
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "WiiZ",
-    description: "AI orchestration and automation",
+    description: "AI orchestration and Agentification for Businesses, Enterprises, Regulated Entities and Governments",
     images: ["/api/assets/logos/primary-logo.png"],
   },
 };
@@ -73,6 +74,7 @@ export default function RootLayout({
               {`window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               window.gtag = window.gtag || gtag;
+              gtag('consent', 'default', { analytics_storage: document.cookie.indexOf('${COOKIE_CONSENT_COOKIE_NAME}=accepted') > -1 ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
               gtag('js', new Date());
               gtag('config', '${GA_MEASUREMENT_ID}');`}
             </Script>

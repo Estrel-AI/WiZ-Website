@@ -1,3 +1,4 @@
+import { houseStyle } from "@/src/lib/house-style";
 import { unstable_noStore as noStore } from "next/cache";
 import { getHomeUseCaseHeader } from "@/src/lib/admin-home-use-case-header";
 
@@ -12,7 +13,11 @@ export const defaultHomeUseCaseHeader = {
   updatedAt: "",
 };
 
-export async function fetchPublicHomeUseCaseHeader() {
+async function fetchPublicHomeUseCaseHeaderRaw() {
   noStore();
   return (await getHomeUseCaseHeader()) ?? defaultHomeUseCaseHeader;
+}
+
+export async function fetchPublicHomeUseCaseHeader(...args: Parameters<typeof fetchPublicHomeUseCaseHeaderRaw>) {
+  return houseStyle(await fetchPublicHomeUseCaseHeaderRaw(...args));
 }

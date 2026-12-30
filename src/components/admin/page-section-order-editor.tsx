@@ -188,7 +188,7 @@ export function PageSectionOrderEditor({
         title={pageLabel}
         description={pageDescription}
         action={
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-3 self-end xl:self-auto">
             <AdminButton
               variant="secondary"
               onClick={() => void handleReset()}
@@ -230,7 +230,7 @@ export function PageSectionOrderEditor({
                   onDrop={() => handleDrop(item.sectionKey)}
                   className={cn(
                     "grid grid-cols-[40px_1fr_auto] sm:grid-cols-[60px_1fr_auto] items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-3 sm:px-4 py-3",
-                    "cursor-grab active:cursor-grabbing hover:border-[#98235f]/40 hover:bg-slate-50 transition-colors",
+                    "cursor-grab active:cursor-grabbing hover:border-[var(--wz-blue)]/40 hover:bg-slate-50 transition-colors",
                   )}
                 >
                   <div className="flex items-center gap-2">
@@ -253,7 +253,7 @@ export function PageSectionOrderEditor({
                     {meta?.manageHref ? (
                       <a
                         href={meta.manageHref}
-                        className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 hover:text-[#98235f]"
+                        className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 hover:text-[var(--wz-blue)]"
                       >
                         Edit Content
                       </a>

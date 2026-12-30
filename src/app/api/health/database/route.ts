@@ -5,22 +5,10 @@ export const runtime = "nodejs";
 
 export async function GET() {
   try {
-    const result = await testMysqlConnection();
-
-    return NextResponse.json({
-      ok: true,
-      driver: "mysql2",
-      database: result?.databaseName ?? process.env.MYSQL_DATABASE ?? null,
-    });
+    await testMysqlConnection();
+    return NextResponse.json({ ok: true, driver: "mysql2" });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unable to connect to MySQL.";
-
-    return NextResponse.json(
-      {
-        ok: false,
-        message,
-      },
-      { status: 500 },
-    );
+    console.error("Database health check failed", error instanceof Error ? error.message : error);
+    return NextResponse.json({ ok: false, message: "Unable to connect to MySQL." }, { status: 500 });
   }
 }

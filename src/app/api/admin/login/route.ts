@@ -1,8 +1,21 @@
 import { NextResponse } from "next/server";
 import { UTILITY_API_BASE_URL, buildPublicApiUrl } from "@/src/config/public-env";
 import { applyAdminSession, shouldUseSecureCookies } from "@/src/lib/admin-auth";
+import { sessionsConfigured } from "@/src/lib/session-token";
+
+// Ten attempts per address in ten minutes, to slow down password guessing.
+const attempts = new Map<string, number[]>();
 
 export async function POST(request: Request) {
+  const who = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",").pop()?.trim() ?? "unknown";
+  const now = Date.now();
+  const recent = (attempts.get(who) ?? []).filter((at) => now - at < 10 * 60_000);
+  if (recent.length >= 10) {
+    return NextResponse.json({ message: "Too many attempts. Try again in a few minutes." }, { status: 429 });
+  }
+  if (attempts.size > 5000) attempts.clear();
+  attempts.set(who, [...recent, now]);
+
   const secureCookies = shouldUseSecureCookies(request);
   const body = (await request.json()) as { username?: string; password?: string };
   const username = body.username?.trim();
@@ -12,6 +25,13 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { message: "Username and password are required." },
       { status: 400 },
+    );
+  }
+
+  if (!sessionsConfigured()) {
+    return NextResponse.json(
+      { message: "Sign-in is not set up: add ADMIN_SESSION_SECRET (32 characters or more) on the server." },
+      { status: 503 },
     );
   }
 
@@ -62,7 +82,7 @@ export async function POST(request: Request) {
       },
     });
 
-    applyAdminSession(response, adminIdentifier, secureCookies);
+    await applyAdminSession(response, adminIdentifier, secureCookies);
     return response;
   } catch {
     return NextResponse.json(

@@ -42,7 +42,7 @@ function mapAiAdoptionRow(row: HomeAiAdoptionCardDbRow): HomeAiAdoptionCardRow {
 const DEFAULT_AI_ADOPTION_CARDS = [
   {
     title: "Business & Operations Leaders",
-    description: "Empower business teams to automate high-value workflows with clarity, speed, and operational visibility.",
+    description: "Empower business teams to agentify high-value workflows with clarity, speed, and operational visibility.",
     image: "/api/assets/dummy_image/business_leaders.jpg",
     ctaText: "Book an Appointment",
     ctaUrl: "/contact",

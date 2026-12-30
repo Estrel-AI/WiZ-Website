@@ -51,12 +51,12 @@ function OverlayButton({
       onClick={onClick}
       className={cn(
         "group relative block w-full rounded-2xl border border-dashed border-transparent text-left transition focus:outline-none hover:border-white/30 cursor-pointer",
-        active && "ring-2 ring-[#98235f]",
+        active && "ring-2 ring-[var(--wz-blue)]",
         className,
       )}
     >
       <span className="pointer-events-none absolute left-6 top-6 z-20 inline-flex items-center gap-2 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus:opacity-100 shadow-md">
-        <Edit3 className="h-3.5 w-3.5 text-[#E68F17]" />
+        <Edit3 className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
         {label}
       </span>
       {children}
@@ -218,7 +218,7 @@ export default function AdminAiAgentsHeaderPage() {
       <AdminCard className="p-6">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#98235f]" />
+            <Sparkles className="h-5 w-5 text-[var(--wz-blue)]" />
             <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-700">Hero Header</h3>
           </div>
           <div className="flex items-center gap-2">
@@ -234,7 +234,7 @@ export default function AdminAiAgentsHeaderPage() {
         </div>
 
         <OverlayButton label="Click to Edit Hero Header" onClick={() => setIsHeaderModalOpen(true)}>
-          <div className="relative flex flex-col items-center justify-center min-h-[260px] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#2B1123] via-[#210D1B] to-[#1D0C18] px-6 py-14 text-center shadow-lg">
+          <div className="relative flex flex-col items-center justify-center min-h-[260px] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[var(--wz-navy)] via-[var(--wz-night)] to-[var(--wz-night)] px-6 py-14 text-center shadow-lg">
             {bgImageUrl ? (
               <div className="absolute inset-0">
                 <Image
@@ -245,7 +245,7 @@ export default function AdminAiAgentsHeaderPage() {
                   className="object-cover opacity-25"
                   sizes="100vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#2B1123]/70 via-[#210D1B]/70 to-[#1D0C18]/70" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[var(--wz-navy)]/70 via-[var(--wz-night)]/70 to-[var(--wz-night)]/70" />
               </div>
             ) : (
               <>
@@ -284,7 +284,7 @@ export default function AdminAiAgentsHeaderPage() {
       <AdminCard className="p-6">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#98235f]" />
+            <Sparkles className="h-5 w-5 text-[var(--wz-blue)]" />
             <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-700">Industry Card Section</h3>
           </div>
           <div className="flex items-center gap-2">
@@ -314,7 +314,7 @@ export default function AdminAiAgentsHeaderPage() {
               <div className="h-[1px] flex-1 bg-gradient-to-r from-gray-200 to-transparent md:hidden" />
             </h3>
             <div className="flex flex-wrap gap-3">
-              <span className="rounded-full border border-secondary/50 bg-gradient-to-r from-[#912059] to-[#d63d75] px-5 py-2.5 text-xs font-semibold text-white shadow-sm">
+              <span className="rounded-full border border-secondary/50 bg-gradient-to-r from-[var(--wz-blue)] to-[var(--wz-blue2)] px-5 py-2.5 text-xs font-semibold text-white shadow-sm">
                 Banking and Financial Services
               </span>
               <span className="rounded-full border border-gray-200 bg-gray-50 px-5 py-2.5 text-xs font-medium text-gray-700">

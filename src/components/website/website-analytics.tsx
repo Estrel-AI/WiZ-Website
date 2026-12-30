@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { record } from "@/src/lib/track";
 
 declare global {
   interface Window {
@@ -13,13 +15,20 @@ declare global {
 }
 
 export default function WebsiteAnalytics() {
+  const pathname = usePathname();
+
+  // Our own record only; Google Analytics counts page views itself.
+  useEffect(() => {
+    record("page_view", { page_path: pathname });
+  }, [pathname]);
+
   useEffect(() => {
     let otpAttemptCount = 0;
 
     window.trackEvent = (eventName, params = {}) => {
+      record(eventName, params);
       if (typeof window.gtag !== "undefined") {
         window.gtag("event", eventName, {
-          debug_mode: true,
           ...params,
         });
       }
@@ -66,10 +75,33 @@ export default function WebsiteAnalytics() {
       });
     };
 
+    // Every button and link, by its label and where it goes. Typed values are never read.
+    const handleAnyClick = (event: MouseEvent) => {
+      const el = (event.target as HTMLElement | null)?.closest?.("a[href], button");
+      if (!el || el.closest(".hero-cta")) return;
+      const label = (el.getAttribute("aria-label") || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 60);
+      const link = el.getAttribute("href") ?? "";
+      if (!label || label.includes("@") || link.startsWith("mailto:") || link.startsWith("tel:")) return;
+      const name = /^https?:/.test(link) && !link.startsWith(window.location.origin) ? "outbound_click" : "ui_click";
+      window.trackEvent?.(name, { label, link_url: link.split("?")[0].slice(0, 100), page_path: window.location.pathname });
+    };
+    // How far down each page visitors get.
+    let seen = 0, page = window.location.pathname;
+    const handleDepth = () => {
+      if (page !== window.location.pathname) { page = window.location.pathname; seen = 0; }
+      const depth = ((window.scrollY + window.innerHeight) / document.documentElement.scrollHeight) * 100;
+      const step = [90, 50].find((mark) => depth >= mark && seen < mark);
+      if (step) { seen = step; window.trackEvent?.("scroll_depth", { percent: step, page_path: page }); }
+    };
+
+    document.addEventListener("click", handleAnyClick);
+    window.addEventListener("scroll", handleDepth, { passive: true });
     document.addEventListener("click", handleHeroCtaClick);
 
     return () => {
       document.removeEventListener("click", handleHeroCtaClick);
+      document.removeEventListener("click", handleAnyClick);
+      window.removeEventListener("scroll", handleDepth);
     };
   }, []);
 

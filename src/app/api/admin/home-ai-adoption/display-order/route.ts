@@ -1,8 +1,12 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { NextResponse } from "next/server";
 import { updateHomeAiAdoptionCardsDisplayOrder } from "@/src/lib/admin-home-ai-adoption";
 import type { ApiResponse, HomeAiAdoptionCardDisplayOrderPayload } from "@/src/types/admin-api";
 
 export async function POST(request: Request) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const body = (await request.json()) as HomeAiAdoptionCardDisplayOrderPayload;
 

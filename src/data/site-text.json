@@ -1,0 +1,1710 @@
+{
+  "login.4e5a2893": {
+    "page": "Login",
+    "text": "Login"
+  },
+  "login.c59caa94": {
+    "page": "Login",
+    "text": "Continue to Hub"
+  },
+  "login.b5cd3215": {
+    "page": "Login",
+    "text": "Back to Login"
+  },
+  "login.09ba557f": {
+    "page": "Login",
+    "text": "Email Address"
+  },
+  "login.379e6a4c": {
+    "page": "Login",
+    "text": "john@wiiz.ai"
+  },
+  "login.1b1f13fc": {
+    "page": "Login",
+    "text": "Sending Reset Link..."
+  },
+  "login.987be452": {
+    "page": "Login",
+    "text": "Send Reset Link"
+  },
+  "login.84c29015": {
+    "page": "Login",
+    "text": "Username"
+  },
+  "login.c2c1706d": {
+    "page": "Login",
+    "text": "Enter your username"
+  },
+  "login.8be3c943": {
+    "page": "Login",
+    "text": "Password"
+  },
+  "login.1378167d": {
+    "page": "Login",
+    "text": "Enter your password"
+  },
+  "login.f098a2b9": {
+    "page": "Login",
+    "text": "Verify you are human"
+  },
+  "login.2b01abd3": {
+    "page": "Login",
+    "text": "Logging in..."
+  },
+  "login.f838dc11": {
+    "page": "Login",
+    "text": "Don't have an account?"
+  },
+  "login.7dbf3de2": {
+    "page": "Login",
+    "text": "Create one"
+  },
+  "login.4c29f7f0": {
+    "page": "Login",
+    "text": "Forgot password?"
+  },
+  "login.fda4fac5": {
+    "page": "Login",
+    "text": "By continuing, you agree to our"
+  },
+  "login.894031ed": {
+    "page": "Login",
+    "text": "Terms and Conditions"
+  },
+  "login.cffa50a3": {
+    "page": "Login",
+    "text": "and"
+  },
+  "login.9db108ba": {
+    "page": "Login",
+    "text": "Privacy Policy"
+  },
+  "register.7e08ebec": {
+    "page": "Register",
+    "text": "Developer"
+  },
+  "register.d6663dda": {
+    "page": "Register",
+    "text": "Business"
+  },
+  "register.3e792cd3": {
+    "page": "Register",
+    "text": "Create a business account"
+  },
+  "register.a3b02d53": {
+    "page": "Register",
+    "text": "Create a developer account"
+  },
+  "about.e36a913a": {
+    "page": "About",
+    "text": "Our Mission"
+  },
+  "about.d4a35650": {
+    "page": "About",
+    "text": "No mission points configured yet."
+  },
+  "about.b847b3ae": {
+    "page": "About",
+    "text": "Leadership Team"
+  },
+  "about.1913ecaf": {
+    "page": "About",
+    "text": "No leadership team members configured yet."
+  },
+  "about.e4c982f0": {
+    "page": "About",
+    "text": "Key Product Team"
+  },
+  "about.0d5d0cac": {
+    "page": "About",
+    "text": "No product team members configured yet."
+  },
+  "blog.6cc50f78": {
+    "page": "Blog",
+    "text": "No blog posts yet"
+  },
+  "blog.3357218a": {
+    "page": "Blog",
+    "text": "Publish a post from the admin panel and it will appear here."
+  },
+  "blog.0dbe260e": {
+    "page": "Blog",
+    "text": "Featured story"
+  },
+  "blog.e68512f9": {
+    "page": "Blog",
+    "text": "Read article"
+  },
+  "blog.f5fd0f38": {
+    "page": "Blog",
+    "text": "WiiZ Blog"
+  },
+  "blog.d0079692": {
+    "page": "Blog",
+    "text": "Fresh updates and practical thinking"
+  },
+  "blog.ae4fa9b8": {
+    "page": "Blog",
+    "text": "Latest Articles"
+  },
+  "blog.483bf207": {
+    "page": "Blog",
+    "text": "Published"
+  },
+  "blog.350ba67e": {
+    "page": "Blog",
+    "text": "Explore post"
+  },
+  "blog.73456190": {
+    "page": "Blog",
+    "text": "Unable to load blog posts"
+  },
+  "blog.4949cd28": {
+    "page": "Blog",
+    "text": "Unable to load blogs."
+  },
+  "blog-article.894876f6": {
+    "page": "Blog article",
+    "text": "Back to blog"
+  },
+  "blog-article.483bf207": {
+    "page": "Blog article",
+    "text": "Published"
+  },
+  "blog-article.f5fd0f38": {
+    "page": "Blog article",
+    "text": "WiiZ Blog"
+  },
+  "contact.26e00b08": {
+    "page": "Contact",
+    "text": "Get In Touch"
+  },
+  "contact.4ea68a64": {
+    "page": "Contact",
+    "text": "Please submit the below form to connect with the WiiZ team."
+  },
+  "contact.64346b48": {
+    "page": "Contact",
+    "text": "Full Name"
+  },
+  "contact.5753a498": {
+    "page": "Contact",
+    "text": "John"
+  },
+  "contact.84add5b2": {
+    "page": "Contact",
+    "text": "Email"
+  },
+  "contact.5d59f22e": {
+    "page": "Contact",
+    "text": "example@gmail.com"
+  },
+  "contact.8d183dbd": {
+    "page": "Contact",
+    "text": "Subject"
+  },
+  "contact.d9961547": {
+    "page": "Contact",
+    "text": "How can we help?"
+  },
+  "contact.68f4145f": {
+    "page": "Contact",
+    "text": "Message"
+  },
+  "contact.ac5157b5": {
+    "page": "Contact",
+    "text": "Tell us more about your project..."
+  },
+  "contact.f098a2b9": {
+    "page": "Contact",
+    "text": "Verify you are human"
+  },
+  "contact.46a1a691": {
+    "page": "Contact",
+    "text": "Submitting..."
+  },
+  "contact.2dacf659": {
+    "page": "Contact",
+    "text": "Submit"
+  },
+  "contact.9ad0ccff": {
+    "page": "Contact",
+    "text": "Contact Us"
+  },
+  "contact.ed120378": {
+    "page": "Contact",
+    "text": "Middle East Headquarters"
+  },
+  "contact.2720570c": {
+    "page": "Contact",
+    "text": "Unit 102 Office, Level 01, Innovation One, DIFC"
+  },
+  "contact.900ad38e": {
+    "page": "Contact",
+    "text": "Dubai, UAE. P.O. Box 507211"
+  },
+  "contact.28746e8a": {
+    "page": "Contact",
+    "text": "India Headquarters"
+  },
+  "contact.74013ec7": {
+    "page": "Contact",
+    "text": "Floor No. 12, Flat No. 1206, Marathon Icon,"
+  },
+  "contact.a3152c67": {
+    "page": "Contact",
+    "text": "Ganpatrao Kadam Marg,"
+  },
+  "contact.b2fd9283": {
+    "page": "Contact",
+    "text": "Opp. Peninsula Corporate Park,"
+  },
+  "contact.988dcbd5": {
+    "page": "Contact",
+    "text": "Lower Parel West, Mumbai, Maharashtra – 400013"
+  },
+  "contact.1692f18b": {
+    "page": "Contact",
+    "text": "USA Headquarters"
+  },
+  "contact.1958e22f": {
+    "page": "Contact",
+    "text": "108, West 13th Street,"
+  },
+  "contact.8104751f": {
+    "page": "Contact",
+    "text": "Wilmington, New Castle"
+  },
+  "contact.2ecb6ef9": {
+    "page": "Contact",
+    "text": "19801, DE, USA"
+  },
+  "contact.1570afa0": {
+    "page": "Contact",
+    "text": "Product R&D Center"
+  },
+  "contact.bf984a20": {
+    "page": "Contact",
+    "text": "Bangalore, India"
+  },
+  "contact.09ba557f": {
+    "page": "Contact",
+    "text": "Email Address"
+  },
+  "contact.80e71fe7": {
+    "page": "Contact",
+    "text": "sales@wiiz.it"
+  },
+  "contact.cca2bfb1": {
+    "page": "Contact",
+    "text": "Follow Us"
+  },
+  "partner.413cb736": {
+    "page": "Partner",
+    "text": "No partnership pathways configured yet."
+  },
+  "partner.dc8a9ab3": {
+    "page": "Partner",
+    "text": "No partner benefits configured yet."
+  },
+  "partner.6bd2e865": {
+    "page": "Partner",
+    "text": "Apply to Become a Partner"
+  },
+  "partner.b5e416ec": {
+    "page": "Partner",
+    "text": "Partner Program Application"
+  },
+  "partner.7220c186": {
+    "page": "Partner",
+    "text": "Please submit the below form to connect with the WiiZ partner team."
+  },
+  "partner.3449cf73": {
+    "page": "Partner",
+    "text": "Your Details"
+  },
+  "partner.422f646a": {
+    "page": "Partner",
+    "text": "First Name *"
+  },
+  "partner.5753a498": {
+    "page": "Partner",
+    "text": "John"
+  },
+  "partner.b162cd67": {
+    "page": "Partner",
+    "text": "Last Name *"
+  },
+  "partner.27ff191d": {
+    "page": "Partner",
+    "text": "Deo"
+  },
+  "partner.ff92ba7e": {
+    "page": "Partner",
+    "text": "Email Address *"
+  },
+  "partner.3be379ab": {
+    "page": "Partner",
+    "text": "john@company.com"
+  },
+  "partner.5968acfb": {
+    "page": "Partner",
+    "text": "Mobile Number"
+  },
+  "partner.6f9f0a53": {
+    "page": "Partner",
+    "text": "Job Title *"
+  },
+  "partner.92d49a47": {
+    "page": "Partner",
+    "text": "Product VP"
+  },
+  "partner.02b29e49": {
+    "page": "Partner",
+    "text": "Company Name *"
+  },
+  "partner.ce6eba7a": {
+    "page": "Partner",
+    "text": "Enter Your Company Name"
+  },
+  "partner.934fd4f2": {
+    "page": "Partner",
+    "text": "Company Details"
+  },
+  "partner.73f95a16": {
+    "page": "Partner",
+    "text": "Company Website *"
+  },
+  "partner.c36516dc": {
+    "page": "Partner",
+    "text": "Share your Corporate website"
+  },
+  "partner.3db4b98d": {
+    "page": "Partner",
+    "text": "Primary Industry *"
+  },
+  "partner.be887b86": {
+    "page": "Partner",
+    "text": "Program Selection"
+  },
+  "partner.cd67066a": {
+    "page": "Partner",
+    "text": "Program selection"
+  },
+  "partner.0095c0d1": {
+    "page": "Partner",
+    "text": "System Integration Partner"
+  },
+  "partner.7e3f76c5": {
+    "page": "Partner",
+    "text": "For software reselling and professional services organization."
+  },
+  "partner.24d5bd73": {
+    "page": "Partner",
+    "text": "Technology Partner"
+  },
+  "partner.60b28238": {
+    "page": "Partner",
+    "text": "For software companies embedding AI orchestration into their products."
+  },
+  "partner.83e9c8d9": {
+    "page": "Partner",
+    "text": "Education Partner"
+  },
+  "partner.d2fe0b7b": {
+    "page": "Partner",
+    "text": "For institutions training AI to the next generation professionals."
+  },
+  "partner.46a1a691": {
+    "page": "Partner",
+    "text": "Submitting..."
+  },
+  "partner.233d6744": {
+    "page": "Partner",
+    "text": "Find a Partner"
+  },
+  "partner.3727270e": {
+    "page": "Partner",
+    "text": "Discover trusted partners to scale your business with AI solutions."
+  },
+  "pricing.afb84229": {
+    "page": "Pricing",
+    "text": "Product Plans & Pricing"
+  },
+  "pricing.4e1de533": {
+    "page": "Pricing",
+    "text": "Explore and Adopt, we will support you as you grow on the Agentic AI Journey"
+  },
+  "pricing.bbfa773e": {
+    "page": "Pricing",
+    "text": "Close"
+  },
+  "pricing.d31edb7b": {
+    "page": "Pricing",
+    "text": "Monthly"
+  },
+  "pricing.60000f68": {
+    "page": "Pricing",
+    "text": "Annually"
+  },
+  "pricing.97e30436": {
+    "page": "Pricing",
+    "text": "(Save 10%)"
+  },
+  "pricing.a34dbaa2": {
+    "page": "Pricing",
+    "text": "Loading pricing..."
+  },
+  "pricing.c1b4741b": {
+    "page": "Pricing",
+    "text": "WiiZ For Developer"
+  },
+  "pricing.e9e0ceb5": {
+    "page": "Pricing",
+    "text": "/mo"
+  },
+  "pricing.11d1f91a": {
+    "page": "Pricing",
+    "text": "Free Trial"
+  },
+  "pricing.a7e1d420": {
+    "page": "Pricing",
+    "text": "Redirecting..."
+  },
+  "pricing.da1b4d05": {
+    "page": "Pricing",
+    "text": "Purchase Plan"
+  },
+  "pricing.fc338f87": {
+    "page": "Pricing",
+    "text": "Features"
+  },
+  "pricing.eb382a09": {
+    "page": "Pricing",
+    "text": "WiiZ For Business"
+  },
+  "pricing.282053da": {
+    "page": "Pricing",
+    "text": "WiiZ For Enterprise"
+  },
+  "pricing.081ae3fd": {
+    "page": "Pricing",
+    "text": "Custom"
+  },
+  "pricing.7a0a9bd1": {
+    "page": "Pricing",
+    "text": "Contact Sales"
+  },
+  "pricing.304cdd99": {
+    "page": "Pricing",
+    "text": "Start Building Enterprise"
+  },
+  "pricing.25905287": {
+    "page": "Pricing",
+    "text": "AI Agents Today"
+  },
+  "pricing.9db46559": {
+    "page": "Pricing",
+    "text": "Join teams using WiiZ to design, deploy, and scale enterprise AI systems with confidence."
+  },
+  "pricing.bd2cb051": {
+    "page": "Pricing",
+    "text": "Get Started"
+  },
+  "pricing.fc870a13": {
+    "page": "Pricing",
+    "text": "WiiZ for Business"
+  },
+  "pricing.b26bc867": {
+    "page": "Pricing",
+    "text": "WiiZ for Developer"
+  },
+  "pricing.1d38162c": {
+    "page": "Pricing",
+    "text": "Login Successful!"
+  },
+  "pricing.3fb75e3b": {
+    "page": "Pricing",
+    "text": "Reset Password"
+  },
+  "pricing.cfbcb6f4": {
+    "page": "Pricing",
+    "text": "Login to purchase plans"
+  },
+  "pricing.0d191b86": {
+    "page": "Pricing",
+    "text": "Close login modal"
+  },
+  "pricing.5d327d3a": {
+    "page": "Pricing",
+    "text": "Now please select the plan you want to purchase."
+  },
+  "pricing.85d18d77": {
+    "page": "Pricing",
+    "text": "Enter your email and we'll send you a reset link."
+  },
+  "pricing.09ba557f": {
+    "page": "Pricing",
+    "text": "Email Address"
+  },
+  "pricing.c338c191": {
+    "page": "Pricing",
+    "text": "Sending..."
+  },
+  "pricing.b8ec5543": {
+    "page": "Pricing",
+    "text": "Send reset link"
+  },
+  "pricing.b5cd3215": {
+    "page": "Pricing",
+    "text": "Back to Login"
+  },
+  "pricing.84c29015": {
+    "page": "Pricing",
+    "text": "Username"
+  },
+  "pricing.8be3c943": {
+    "page": "Pricing",
+    "text": "Password"
+  },
+  "pricing.f098a2b9": {
+    "page": "Pricing",
+    "text": "Verify you are human"
+  },
+  "pricing.2b01abd3": {
+    "page": "Pricing",
+    "text": "Logging in..."
+  },
+  "pricing.4e5a2893": {
+    "page": "Pricing",
+    "text": "Login"
+  },
+  "pricing.f838dc11": {
+    "page": "Pricing",
+    "text": "Don't have an account?"
+  },
+  "pricing.19e93057": {
+    "page": "Pricing",
+    "text": "Create a new account"
+  },
+  "pricing.4c29f7f0": {
+    "page": "Pricing",
+    "text": "Forgot password?"
+  },
+  "pricing.70d3a544": {
+    "page": "Pricing",
+    "text": "Close modal"
+  },
+  "pricing.50045aaa": {
+    "page": "Pricing",
+    "text": "WiiZ Logo"
+  },
+  "pricing.124c4d0e": {
+    "page": "Pricing",
+    "text": "Create a Business Account"
+  },
+  "pricing.b2feb7f4": {
+    "page": "Pricing",
+    "text": "Create a Developer Account"
+  },
+  "services.5cbd5840": {
+    "page": "Services",
+    "text": "Services"
+  },
+  "services.e5e1058b": {
+    "page": "Services",
+    "text": "List your services here."
+  },
+  "platform.70d3a544": {
+    "page": "Platform",
+    "text": "Close modal"
+  },
+  "platform.05b27e33": {
+    "page": "Platform",
+    "text": "Your browser does not support the video tag."
+  },
+  "platform.8e53512a": {
+    "page": "Platform",
+    "text": "Previous slide"
+  },
+  "platform.a4cf971a": {
+    "page": "Platform",
+    "text": "Next slide"
+  },
+  "platform.5350472c": {
+    "page": "Platform",
+    "text": "Click to watch video"
+  },
+  "platform.b67625cf": {
+    "page": "Platform",
+    "text": "Watch Video"
+  },
+  "platform.62036a70": {
+    "page": "Platform",
+    "text": "Impact"
+  },
+  "platform.f38ae39e": {
+    "page": "Platform",
+    "text": "Explore Use Case"
+  },
+  "platform.8bfeb3d5": {
+    "page": "Platform",
+    "text": "Operationalize Enterprise AI"
+  },
+  "platform.5e385061": {
+    "page": "Platform",
+    "text": "with Confidence"
+  },
+  "platform.80926272": {
+    "page": "Platform",
+    "text": "Defragment your AI Chaos with WiiZ, Centralize AI agents, governance, and observability across your Organization."
+  },
+  "platform.7bf5e285": {
+    "page": "Platform",
+    "text": "ISO 27001 Certified"
+  },
+  "platform.a8ae6233": {
+    "page": "Platform",
+    "text": "HIPAA Compliant"
+  },
+  "platform.e928834c": {
+    "page": "Platform",
+    "text": "GDPR Compliant"
+  },
+  "platform.0d3c38c1": {
+    "page": "Platform",
+    "text": "SOC 2 Type II"
+  },
+  "platform.bd2cb051": {
+    "page": "Platform",
+    "text": "Get Started"
+  },
+  "platform.879a835b": {
+    "page": "Platform",
+    "text": "Book Enterprise Demo"
+  },
+  "platform.08d205dd": {
+    "page": "Platform",
+    "text": "Show Less"
+  },
+  "platform.6319b15f": {
+    "page": "Platform",
+    "text": "View More"
+  },
+  "platform.304cdd99": {
+    "page": "Platform",
+    "text": "Start Building Enterprise"
+  },
+  "platform.25905287": {
+    "page": "Platform",
+    "text": "AI Agents Today"
+  },
+  "platform.9db46559": {
+    "page": "Platform",
+    "text": "Join teams using WiiZ to design, deploy, and scale enterprise AI systems with confidence."
+  },
+  "footer.25ecf59d": {
+    "page": "Footer",
+    "text": "WiiZ Home"
+  },
+  "footer.703c20cf": {
+    "page": "Footer",
+    "text": "WiiZ"
+  },
+  "footer.c80f7072": {
+    "page": "Footer",
+    "text": "WiiZ is the platform to Build, Orchestrate, Connect, Monitor, Govern and Deploy AI agents at scale, for Businesses, Enterprises, Regulated Entities and Governments."
+  },
+  "footer.d3c95b02": {
+    "page": "Footer",
+    "text": "Explore Navigation"
+  },
+  "footer.b965ae66": {
+    "page": "Footer",
+    "text": "Explore"
+  },
+  "footer.be8032f0": {
+    "page": "Footer",
+    "text": "Resources Navigation"
+  },
+  "footer.87df60de": {
+    "page": "Footer",
+    "text": "Resources"
+  },
+  "footer.0d66dcc9": {
+    "page": "Footer",
+    "text": "Social Media Navigation"
+  },
+  "footer.41a57508": {
+    "page": "Footer",
+    "text": "Social"
+  },
+  "footer.dbc509f7": {
+    "page": "Footer",
+    "text": "© 2026 WiiZ AI Inc. All Rights Reserved"
+  },
+  "footer.9d40811b": {
+    "page": "Footer",
+    "text": "Designed and developed by"
+  },
+  "footer.ef8282fb": {
+    "page": "Footer",
+    "text": "Pageup Logo"
+  },
+  "header.61fd08ff": {
+    "page": "Header",
+    "text": "Sign Out"
+  },
+  "header.0b81497c": {
+    "page": "Header",
+    "text": "Sign up"
+  },
+  "header.4e5a2893": {
+    "page": "Header",
+    "text": "Login"
+  },
+  "header.b26bc867": {
+    "page": "Header",
+    "text": "WiiZ for Developer"
+  },
+  "header.fc870a13": {
+    "page": "Header",
+    "text": "WiiZ for Business"
+  },
+  "header.2ba4023d": {
+    "page": "Header",
+    "text": "Sign Up"
+  },
+  "header.d9c883a9": {
+    "page": "Header",
+    "text": "Back to top"
+  },
+  "trusted-by.5f8e03e3": {
+    "page": "Trusted by",
+    "text": "Trusted By"
+  },
+  "trusted-by.f8466eb2": {
+    "page": "Trusted by",
+    "text": "Loading trusted partners..."
+  },
+  "trusted-by.4b76fc9f": {
+    "page": "Trusted by",
+    "text": "Trusted partners are temporarily unavailable."
+  },
+  "trusted-by.d284083d": {
+    "page": "Trusted by",
+    "text": "Trusted partners coming soon."
+  },
+  "trusted-by.43fc0b69": {
+    "page": "Trusted by",
+    "text": "Trusted By partner logo"
+  },
+  "cookie-banner.9c11fe0a": {
+    "page": "Cookie banner",
+    "text": "Cookie Preferences"
+  },
+  "cookie-banner.9743cd8a": {
+    "page": "Cookie banner",
+    "text": "We use cookies for essential site operation, preferences, and consent tracking."
+  },
+  "cookie-banner.88738031": {
+    "page": "Cookie banner",
+    "text": "You can accept all cookies we use on this site, or continue with essential cookies only. Your choice is recorded with the current policy version."
+  },
+  "cookie-banner.8d4bd2df": {
+    "page": "Cookie banner",
+    "text": "Review Cookie Policy"
+  },
+  "cookie-banner.2b03b592": {
+    "page": "Cookie banner",
+    "text": "Reject"
+  },
+  "cookie-banner.afb1d367": {
+    "page": "Cookie banner",
+    "text": "Accept Cookies"
+  },
+  "page-not-found.157fc042": {
+    "page": "Page not found",
+    "text": "Error 404"
+  },
+  "page-not-found.76180fa4": {
+    "page": "Page not found",
+    "text": "This route drifted"
+  },
+  "page-not-found.87eadc8d": {
+    "page": "Page not found",
+    "text": "outside the workflow."
+  },
+  "page-not-found.673d8666": {
+    "page": "Page not found",
+    "text": "The page you requested does not exist, may have moved, or is still waiting to be deployed. Let's get you back to a working path."
+  },
+  "page-not-found.dfbafa8c": {
+    "page": "Page not found",
+    "text": "Go To Homepage"
+  },
+  "page-not-found.4c25cfb9": {
+    "page": "Page not found",
+    "text": "Explore About"
+  },
+  "page-not-found.6b318a5b": {
+    "page": "Page not found",
+    "text": "Try the main navigation above to jump to active website sections."
+  },
+  "page-not-found.e9d06c18": {
+    "page": "Page not found",
+    "text": "Route Status"
+  },
+  "login.6433fa54": {
+    "page": "Login",
+    "text": "Continue with"
+  },
+  "login.e72184f5": {
+    "page": "Login",
+    "text": "Or"
+  },
+  "register-business.913daae7": {
+    "page": "Register: business",
+    "text": "Selected Plan:"
+  },
+  "register-business.c58d5aa8": {
+    "page": "Register: business",
+    "text": "Verify your Official Email ID"
+  },
+  "register-business.adf8e8ba": {
+    "page": "Register: business",
+    "text": "Sending OTP..."
+  },
+  "register-business.6de63473": {
+    "page": "Register: business",
+    "text": "Send OTP"
+  },
+  "register-business.8559034a": {
+    "page": "Register: business",
+    "text": "Already have an account?"
+  },
+  "register-business.f7c400ed": {
+    "page": "Register: business",
+    "text": "Log in"
+  },
+  "register-business.fda4fac5": {
+    "page": "Register: business",
+    "text": "By continuing, you agree to our"
+  },
+  "register-business.894031ed": {
+    "page": "Register: business",
+    "text": "Terms and Conditions"
+  },
+  "register-business.cffa50a3": {
+    "page": "Register: business",
+    "text": "and"
+  },
+  "register-business.9db108ba": {
+    "page": "Register: business",
+    "text": "Privacy Policy"
+  },
+  "register-business.50cdc18b": {
+    "page": "Register: business",
+    "text": "Verification Code"
+  },
+  "register-business.c338c191": {
+    "page": "Register: business",
+    "text": "Sending..."
+  },
+  "register-business.603a2ee7": {
+    "page": "Register: business",
+    "text": "Verify OTP"
+  },
+  "register-business.ad12e422": {
+    "page": "Register: business",
+    "text": "Personal Information"
+  },
+  "register-business.3f18b552": {
+    "page": "Register: business",
+    "text": "Contact & Organization Information"
+  },
+  "register-business.73d18895": {
+    "page": "Register: business",
+    "text": "Security & Identification"
+  },
+  "register-business.f098a2b9": {
+    "page": "Register: business",
+    "text": "Verify you are human"
+  },
+  "register-business.fdd995f7": {
+    "page": "Register: business",
+    "text": "I agree to the"
+  },
+  "register-business.2b6226c6": {
+    "page": "Register: business",
+    "text": "Creating Account..."
+  },
+  "register-business.2fc6dcd0": {
+    "page": "Register: business",
+    "text": "Create Business Account"
+  },
+  "register-business.c6a36580": {
+    "page": "Register: business",
+    "text": "Business Account Created!"
+  },
+  "register-business.18e47f52": {
+    "page": "Register: business",
+    "text": "Go to Login Page"
+  },
+  "register-business.bbfa773e": {
+    "page": "Register: business",
+    "text": "Close"
+  },
+  "register-developer.913daae7": {
+    "page": "Register: developer",
+    "text": "Selected Plan:"
+  },
+  "register-developer.cbd50813": {
+    "page": "Register: developer",
+    "text": "Verify your Email ID"
+  },
+  "register-developer.adf8e8ba": {
+    "page": "Register: developer",
+    "text": "Sending OTP..."
+  },
+  "register-developer.6de63473": {
+    "page": "Register: developer",
+    "text": "Send OTP"
+  },
+  "register-developer.8559034a": {
+    "page": "Register: developer",
+    "text": "Already have an account?"
+  },
+  "register-developer.f7c400ed": {
+    "page": "Register: developer",
+    "text": "Log in"
+  },
+  "register-developer.fda4fac5": {
+    "page": "Register: developer",
+    "text": "By continuing, you agree to our"
+  },
+  "register-developer.894031ed": {
+    "page": "Register: developer",
+    "text": "Terms and Conditions"
+  },
+  "register-developer.cffa50a3": {
+    "page": "Register: developer",
+    "text": "and"
+  },
+  "register-developer.9db108ba": {
+    "page": "Register: developer",
+    "text": "Privacy Policy"
+  },
+  "register-developer.50cdc18b": {
+    "page": "Register: developer",
+    "text": "Verification Code"
+  },
+  "register-developer.c338c191": {
+    "page": "Register: developer",
+    "text": "Sending..."
+  },
+  "register-developer.603a2ee7": {
+    "page": "Register: developer",
+    "text": "Verify OTP"
+  },
+  "register-developer.ad12e422": {
+    "page": "Register: developer",
+    "text": "Personal Information"
+  },
+  "register-developer.b6ea992a": {
+    "page": "Register: developer",
+    "text": "First Name"
+  },
+  "register-developer.863cb39f": {
+    "page": "Register: developer",
+    "text": "Last Name"
+  },
+  "register-developer.84c29015": {
+    "page": "Register: developer",
+    "text": "Username"
+  },
+  "register-developer.61376163": {
+    "page": "Register: developer",
+    "text": "Verified Email ID"
+  },
+  "register-developer.8be3c943": {
+    "page": "Register: developer",
+    "text": "Password"
+  },
+  "register-developer.cdcf11f7": {
+    "page": "Register: developer",
+    "text": "Show password requirements"
+  },
+  "register-developer.122ea213": {
+    "page": "Register: developer",
+    "text": "Enter a strong password with:"
+  },
+  "register-developer.1fe494b2": {
+    "page": "Register: developer",
+    "text": "At least 8 characters"
+  },
+  "register-developer.47aada2a": {
+    "page": "Register: developer",
+    "text": "Uppercase & lowercase letters"
+  },
+  "register-developer.6e983c1c": {
+    "page": "Register: developer",
+    "text": "At least one digit & special character"
+  },
+  "register-developer.f098a2b9": {
+    "page": "Register: developer",
+    "text": "Verify you are human"
+  },
+  "register-developer.fdd995f7": {
+    "page": "Register: developer",
+    "text": "I agree to the"
+  },
+  "register-developer.2b6226c6": {
+    "page": "Register: developer",
+    "text": "Creating Account..."
+  },
+  "register-developer.eff4fd86": {
+    "page": "Register: developer",
+    "text": "Create Account"
+  },
+  "register-developer.c4138022": {
+    "page": "Register: developer",
+    "text": "Account Created!"
+  },
+  "register-developer.ad8c104e": {
+    "page": "Register: developer",
+    "text": "WiiZ Application"
+  },
+  "register-developer.bbfa773e": {
+    "page": "Register: developer",
+    "text": "Close"
+  },
+  "solutions.0dda6460": {
+    "page": "Solutions",
+    "text": "WiiZ Agentic AI Operating System"
+  },
+  "solutions.d5f2751f": {
+    "page": "Solutions",
+    "text": "One Orchestrated Agentic AI Platform for"
+  },
+  "solutions.ec2a7a47": {
+    "page": "Solutions",
+    "text": "every industry and team"
+  },
+  "solutions.add0e097": {
+    "page": "Solutions",
+    "text": "Browse all use cases"
+  },
+  "solutions.331856a3": {
+    "page": "Solutions",
+    "text": "Industry map"
+  },
+  "diagram.hint": {
+    "page": "Diagrams",
+    "text": "Swipe to see more. Tap to open full size."
+  },
+  "news.more": {
+    "page": "Home news",
+    "text": "Read more"
+  },
+  "news.close": {
+    "page": "Home news",
+    "text": "Close"
+  },
+  "news.previous": {
+    "page": "Home news",
+    "text": "Previous story"
+  },
+  "news.next": {
+    "page": "Home news",
+    "text": "Next story"
+  },
+  "arch.play": {
+    "page": "Platform architecture",
+    "text": "Follow a request through the platform"
+  },
+  "arch.hint": {
+    "page": "Platform architecture",
+    "text": "or tap any layer"
+  },
+  "arch.introTitle": {
+    "page": "Platform architecture",
+    "text": "One platform, from enterprise data to business outcomes"
+  },
+  "arch.introText": {
+    "page": "Platform architecture",
+    "text": "Illustrative example: follow a customer complaint from the first message to the reply."
+  },
+  "about.who": {
+    "page": "About",
+    "text": "Who We Are"
+  },
+  "about.who1": {
+    "page": "About",
+    "text": "A Sovereign Enterprise Agentic AI Orchestration Platform for Businesses, Enterprises, Regulated Entities and Governments."
+  },
+  "solutions.stage.ref": {
+    "page": "Solutions",
+    "text": "Reference case studies"
+  },
+  "solutions.stage.dep": {
+    "page": "Solutions",
+    "text": "Pilot use cases"
+  },
+  "solutions.stage.idea": {
+    "page": "Solutions",
+    "text": "Ideated with customer"
+  },
+  "solutions.more": {
+    "page": "Solutions",
+    "text": "and adding more"
+  },
+  "solutions.s5": {
+    "page": "Solutions",
+    "text": "Check agent types"
+  },
+  "solutions.s6": {
+    "page": "Solutions",
+    "text": "Talk to us to submit your use case"
+  },
+  "solutions.s7": {
+    "page": "Solutions",
+    "text": "Tell us the process you want to improve."
+  },
+  "solutions.s8": {
+    "page": "Solutions",
+    "text": "Submit your use case"
+  },
+  "solutions.s9": {
+    "page": "Solutions",
+    "text": "Choose an industry to see its teams and use cases."
+  },
+  "solutions.s10": {
+    "page": "Solutions",
+    "text": "Home"
+  },
+  "solutions.s11": {
+    "page": "Solutions",
+    "text": "All use cases"
+  },
+  "solutions.s12": {
+    "page": "Solutions",
+    "text": "Agent types"
+  },
+  "highlights.name1": {
+    "page": "Home",
+    "text": "Banking & Credit Unions"
+  },
+  "highlights.name2": {
+    "page": "Home",
+    "text": "Manufacturing"
+  },
+  "highlights.name3": {
+    "page": "Home",
+    "text": "Government"
+  },
+  "explorer.hint": {
+    "page": "Solutions",
+    "text": "Follow the steps from left to right, or tap any one."
+  },
+  "explorer.next": {
+    "page": "Solutions",
+    "text": "Next"
+  },
+  "solutions.banner_title": { "page": "Solutions", "text": "WiiZ Orchestrated Agentic AI" },
+  "solutions.banner_highlight": { "page": "Solutions", "text": "Solutions" },
+  "solutions.banner_line": { "page": "Solutions", "text": "Use cases by industry, team and role." },
+  "solutions.search": {
+    "page": "Solutions",
+    "text": "Search use cases"
+  },
+  "solutions.66dfded9": {
+    "page": "Solutions",
+    "text": "Agent finding"
+  },
+  "solutions.50c03224": {
+    "page": "Solutions",
+    "text": "All stages"
+  },
+  "solutions.311961ea": {
+    "page": "Solutions",
+    "text": "All teams"
+  },
+  "solutions.b2f40690": {
+    "page": "Solutions",
+    "text": "Amount"
+  },
+  "solutions.52e36e6c": {
+    "page": "Solutions",
+    "text": "Approve and continue"
+  },
+  "solutions.78848b5e": {
+    "page": "Solutions",
+    "text": "At a glance"
+  },
+  "solutions.65fba9ec": {
+    "page": "Solutions",
+    "text": "Buyer"
+  },
+  "solutions.781dc97d": {
+    "page": "Solutions",
+    "text": "Channel"
+  },
+  "solutions.7762e736": {
+    "page": "Solutions",
+    "text": "Check point"
+  },
+  "solutions.d6ecb6c3": {
+    "page": "Solutions",
+    "text": "Copy summary"
+  },
+  "solutions.44749712": {
+    "page": "Solutions",
+    "text": "Date"
+  },
+  "solutions.02674a4e": {
+    "page": "Solutions",
+    "text": "Direction"
+  },
+  "solutions.6f16a5f8": {
+    "page": "Solutions",
+    "text": "Field"
+  },
+  "solutions.5da618e8": {
+    "page": "Solutions",
+    "text": "From"
+  },
+  "solutions.d59a5592": {
+    "page": "Solutions",
+    "text": "In queue"
+  },
+  "solutions.eb47c658": {
+    "page": "Solutions",
+    "text": "Industries"
+  },
+  "solutions.4fd0a37b": {
+    "page": "Solutions",
+    "text": "Industry"
+  },
+  "solutions.afbf0897": {
+    "page": "Solutions",
+    "text": "Internal"
+  },
+  "solutions.3b2fb884": {
+    "page": "Solutions",
+    "text": "It starts when:"
+  },
+  "solutions.7d74f3b9": {
+    "page": "Solutions",
+    "text": "Item"
+  },
+  "solutions.510007e2": {
+    "page": "Solutions",
+    "text": "Live demo"
+  },
+  "solutions.79e3cca1": {
+    "page": "Solutions",
+    "text": "Next agent"
+  },
+  "solutions.36753e01": {
+    "page": "Solutions",
+    "text": "No source system is named for this use case. It is agreed during the pilot."
+  },
+  "solutions.749f9aab": {
+    "page": "Solutions",
+    "text": "Not processed yet"
+  },
+  "solutions.ccd1f88d": {
+    "page": "Solutions",
+    "text": "Nothing here yet"
+  },
+  "solutions.b89f4fb1": {
+    "page": "Solutions",
+    "text": "Nothing here yet. That is often where a new use case starts."
+  },
+  "solutions.d9cc1f84": {
+    "page": "Solutions",
+    "text": "Orchestration"
+  },
+  "solutions.4c94fe14": {
+    "page": "Solutions",
+    "text": "Orchestrator"
+  },
+  "solutions.b36e7743": {
+    "page": "Solutions",
+    "text": "Our books"
+  },
+  "solutions.afb81190": {
+    "page": "Solutions",
+    "text": "PURCHASE ORDER"
+  },
+  "solutions.6f041af4": {
+    "page": "Solutions",
+    "text": "Partner"
+  },
+  "solutions.b73eecdb": {
+    "page": "Solutions",
+    "text": "Partner record"
+  },
+  "solutions.5daaf223": {
+    "page": "Solutions",
+    "text": "Photos"
+  },
+  "solutions.d95e04d3": {
+    "page": "Solutions",
+    "text": "Press Run to start."
+  },
+  "solutions.b83fdfc6": {
+    "page": "Solutions",
+    "text": "Processed by agents"
+  },
+  "solutions.09cae6e5": {
+    "page": "Solutions",
+    "text": "Proven here"
+  },
+  "solutions.dcb66ff6": {
+    "page": "Solutions",
+    "text": "Rate"
+  },
+  "solutions.ac5bb077": {
+    "page": "Solutions",
+    "text": "Received"
+  },
+  "solutions.63d50497": {
+    "page": "Solutions",
+    "text": "Reference"
+  },
+  "solutions.48813267": {
+    "page": "Solutions",
+    "text": "Reported by their teams"
+  },
+  "solutions.526d688f": {
+    "page": "Solutions",
+    "text": "Reset"
+  },
+  "solutions.8eea6208": {
+    "page": "Solutions",
+    "text": "Result"
+  },
+  "solutions.b1b4505e": {
+    "page": "Solutions",
+    "text": "Review at 60"
+  },
+  "solutions.921c3571": {
+    "page": "Solutions",
+    "text": "Risk score"
+  },
+  "solutions.ab7a485e": {
+    "page": "Solutions",
+    "text": "Rule"
+  },
+  "solutions.e069ec15": {
+    "page": "Solutions",
+    "text": "Run agents"
+  },
+  "solutions.15e45e72": {
+    "page": "Solutions",
+    "text": "Run agents on this item"
+  },
+  "solutions.cc3d9449": {
+    "page": "Solutions",
+    "text": "Run the simulation"
+  },
+  "solutions.13348442": {
+    "page": "Solutions",
+    "text": "Search"
+  },
+  "solutions.8cff23c8": {
+    "page": "Solutions",
+    "text": "Simulation with sample data. No live enterprise systems are connected."
+  },
+  "solutions.fb1d0e70": {
+    "page": "Solutions",
+    "text": "Potential integrations"
+  },
+  "solutions.64c6da24": {
+    "page": "Solutions",
+    "text": "Stage"
+  },
+  "solutions.ec53a8c4": {
+    "page": "Solutions",
+    "text": "Status"
+  },
+  "solutions.cd7d72ae": {
+    "page": "Solutions",
+    "text": "Straight-through"
+  },
+  "solutions.ec136b44": {
+    "page": "Solutions",
+    "text": "Supplier"
+  },
+  "solutions.ac848fa2": {
+    "page": "Solutions",
+    "text": "Team"
+  },
+  "solutions.83071f7a": {
+    "page": "Solutions",
+    "text": "The outcome appears when the run completes."
+  },
+  "solutions.361d3e61": {
+    "page": "Solutions",
+    "text": "To verify:"
+  },
+  "solutions.1dd1c5fb": {
+    "page": "Solutions",
+    "text": "Today"
+  },
+  "solutions.96b01412": {
+    "page": "Solutions",
+    "text": "Total"
+  },
+  "solutions.c8fe9dbd": {
+    "page": "Solutions",
+    "text": "Trigger:"
+  },
+  "solutions.2a3b3997": {
+    "page": "Solutions",
+    "text": "Use cases"
+  },
+  "solutions.68920240": {
+    "page": "Solutions",
+    "text": "Value"
+  },
+  "solutions.1f4abbf7": {
+    "page": "Solutions",
+    "text": "View brief"
+  },
+  "solutions.92e97e03": {
+    "page": "Solutions",
+    "text": "Waiting for review"
+  },
+  "solutions.2a65a87b": {
+    "page": "Solutions",
+    "text": "Waiting for your decision"
+  },
+  "solutions.0a206784": {
+    "page": "Solutions",
+    "text": "WiiZ | Agentic AI use case suite"
+  },
+  "solutions.2ca8c5b7": {
+    "page": "Solutions",
+    "text": "With WiiZ"
+  },
+  "solutions.5b02b74b": {
+    "page": "Solutions",
+    "text": "Working demo · sample data and fictional names · click"
+  },
+  "solutions.2c42f9e0": {
+    "page": "Solutions",
+    "text": "Working screen"
+  },
+  "solutions.463f64a0": {
+    "page": "Solutions",
+    "text": "Your company"
+  },
+  "highlights.name4": {
+    "page": "Home",
+    "text": "Healthcare"
+  },
+  "highlights.name5": {
+    "page": "Home",
+    "text": "Real Estate"
+  },
+  "about.fpt": {
+    "page": "About",
+    "text": "Platform"
+  },
+  "about.fp": {
+    "page": "About",
+    "text": "Build, Orchestrate, Connect, Monitor, Govern and Deploy AI agents at scale."
+  },
+  "about.fdt": {
+    "page": "About",
+    "text": "Deployment"
+  },
+  "about.fd": {
+    "page": "About",
+    "text": "SaaS, private cloud or fully on-premises. Your data stays in your control."
+  },
+  "about.fht": {
+    "page": "About",
+    "text": "Where We Are"
+  },
+  "about.fh": {
+    "page": "About",
+    "text": "Headquartered in DIFC, Dubai, with operations in the UAE, USA and India."
+  },
+  "about.frt": {
+    "page": "About",
+    "text": "Recognition"
+  },
+  "about.fr": {
+    "page": "About",
+    "text": "Estrel AI holds the Dubai AI Seal."
+  },
+  "register.hero": {
+    "page": "Sign up",
+    "text": "Get Started With WiiZ"
+  },
+  "register.herotext": {
+    "page": "Sign up",
+    "text": "Create a developer or business account."
+  },
+  "platform.iso27001": {
+    "page": "Platform",
+    "text": "ISO 27001"
+  },
+  "platform.hipaa": {
+    "page": "Platform",
+    "text": "HIPAA"
+  },
+  "platform.gdpr": {
+    "page": "Platform",
+    "text": "GDPR"
+  },
+  "platform.soc2": {
+    "page": "Platform",
+    "text": "SOC 2 Type II"
+  },
+  "platform.inprogress": {
+    "page": "Platform",
+    "text": "In progress: ISO 42001 and DPDP"
+  },
+  "floors.in": {
+    "page": "Home",
+    "text": "Data in"
+  },
+  "floors.out": {
+    "page": "Home",
+    "text": "Results out"
+  },
+  "roi.eyebrow": {
+    "page": "Solutions",
+    "text": "ROI calculator"
+  },
+  "roi.heading": {
+    "page": "Solutions",
+    "text": "What could one process save?"
+  },
+  "roi.text": {
+    "page": "Solutions",
+    "text": "Agents do the work and a person reviews it. The figures start with an example (reconciliation exceptions); enter your own."
+  },
+  "roi.runhint": { "page": "Solutions", "text": "A run is one time a process with several people and approvals happens, for example a PO or an invoice." },
+  "roi.volume": {
+    "page": "Solutions",
+    "text": "Process runs per month"
+  },
+  "roi.hours": {
+    "page": "Solutions",
+    "text": "Hours per run today"
+  },
+  "roi.review": {
+    "page": "Solutions",
+    "text": "Review hours per run with agents"
+  },
+  "roi.rate": {
+    "page": "Solutions",
+    "text": "Cost per person hour (US$)"
+  },
+  "roi.ai": {
+    "page": "Solutions",
+    "text": "AI usage assumptions (from WiiZ token reports)"
+  },
+  "roi.intokens": {
+    "page": "Solutions",
+    "text": "Input tokens per run"
+  },
+  "roi.outtokens": {
+    "page": "Solutions",
+    "text": "Output tokens per run"
+  },
+  "roi.inprice": {
+    "page": "Solutions",
+    "text": "Input price per million tokens (US$)"
+  },
+  "roi.outprice": {
+    "page": "Solutions",
+    "text": "Output price per million tokens (US$)"
+  },
+  "roi.net": {
+    "page": "Solutions",
+    "text": "Estimated net benefit per month"
+  },
+  "roi.freed": {
+    "page": "Solutions",
+    "text": "Hours released per month"
+  },
+  "roi.productivity": {
+    "page": "Solutions",
+    "text": "Productivity improvement"
+  },
+  "roi.current": {
+    "page": "Solutions",
+    "text": "Cost today"
+  },
+  "roi.next": {
+    "page": "Solutions",
+    "text": "Cost with agents"
+  },
+  "roi.aicost": {
+    "page": "Solutions",
+    "text": "of which AI usage"
+  },
+  "roi.yearly": {
+    "page": "Solutions",
+    "text": "Net benefit per year"
+  },
+  "roi.full": {
+    "page": "Solutions",
+    "text": "Open the full calculator"
+  },
+  "roi.note": {
+    "page": "Solutions",
+    "text": "An estimate, not a quote or a guarantee. It excludes WiiZ platform, implementation and infrastructure costs."
+  },
+  "roi.thanks": {
+    "page": "Solutions",
+    "text": "Thank you. Your estimate has reached the WiiZ team."
+  },
+  "roi.formheading": {
+    "page": "Solutions",
+    "text": "Send this estimate to the WiiZ team"
+  },
+  "roi.name": {
+    "page": "Solutions",
+    "text": "Your name"
+  },
+  "roi.email": {
+    "page": "Solutions",
+    "text": "Work email"
+  },
+  "roi.org": {
+    "page": "Solutions",
+    "text": "Organisation"
+  },
+  "roi.consent": {
+    "page": "Solutions",
+    "text": "I agree that WiiZ may store these details and contact me about this estimate."
+  },
+  "roi.sending": {
+    "page": "Solutions",
+    "text": "Sending..."
+  },
+  "roi.send": {
+    "page": "Solutions",
+    "text": "Send estimate"
+  },
+  "roi.error": {
+    "page": "Solutions",
+    "text": "That did not go through. Please try again or use Contact Us."
+  },
+  "roles.eyebrow": {
+    "page": "Solutions",
+    "text": "For your role"
+  },
+  "roles.heading": {
+    "page": "Solutions",
+    "text": "Start from the work you own"
+  }
+}

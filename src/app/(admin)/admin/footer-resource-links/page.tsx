@@ -336,7 +336,7 @@ export default function AdminFooterResourceLinksPage() {
           type="button"
           onClick={() => setStatusModalTarget(row)}
           className={cn(
-            "relative inline-flex h-7 w-12 items-center rounded-full transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#98235f]/40",
+            "relative inline-flex h-7 w-12 items-center rounded-full transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--wz-blue)]/40",
             row.isActive ? "bg-emerald-500" : "bg-slate-300",
           )}
           aria-label={`Set ${row.title} ${row.isActive ? "inactive" : "active"}`}

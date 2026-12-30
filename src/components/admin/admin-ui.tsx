@@ -26,12 +26,14 @@ export function SectionHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+    <div className="mb-6 flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
       <div>
         <h2 className="text-2xl font-bold tracking-tight text-slate-950 md:text-3xl">{title}</h2>
         <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-500">{description}</p>
       </div>
-      {action}
+      {action ? (
+        <div className="flex shrink-0 justify-end self-end xl:self-auto">{action}</div>
+      ) : null}
     </div>
   );
 }
@@ -50,7 +52,7 @@ export function AdminButton({
       type={type}
       className={cn(
         "inline-flex h-10 items-center justify-center rounded-[12px] px-4 text-sm font-medium transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
-        variant === "primary" && "bg-gradient-to-r from-[#801b54] via-[#98235f] to-[#b32b70] text-white hover:from-[#6b1646] hover:to-[#801b54] shadow-[0_4px_14px_rgba(152,35,95,0.3)]",
+        variant === "primary" && "bg-gradient-to-r from-[var(--wz-blue)] via-[var(--wz-blue)] to-[var(--wz-blue2)] text-white hover:from-[var(--wz-blue-deep)] hover:to-[var(--wz-blue)] shadow-[0_4px_14px_rgba(30,67,152,0.3)]",
         variant === "secondary" && "border border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-xs",
         variant === "ghost" && "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
         variant === "danger" && "bg-rose-600 text-white hover:bg-rose-500 shadow-[0_4px_14px_rgba(225,29,72,0.3)]",
@@ -105,7 +107,7 @@ export function AdminInput({
       ) : null}
       <input
         className={cn(
-          "h-11 w-full rounded-[14px] border border-slate-200/80 bg-white px-4 text-sm text-slate-950 outline-none transition-all duration-200 placeholder:text-slate-400 shadow-[0_2px_8px_rgba(15,23,42,0.03)] focus:border-[#98235f] focus:bg-white focus:ring-4 focus:ring-[#98235f]/12 disabled:cursor-not-allowed disabled:border-slate-200/60 disabled:bg-slate-100/50 disabled:text-slate-400 disabled:placeholder:text-slate-400 disabled:opacity-100",
+          "h-11 w-full rounded-[14px] border border-slate-200/80 bg-white px-4 text-sm text-slate-950 outline-none transition-all duration-200 placeholder:text-slate-400 shadow-[0_2px_8px_rgba(15,23,42,0.03)] focus:border-[var(--wz-blue)] focus:bg-white focus:ring-4 focus:ring-[var(--wz-blue)]/12 disabled:cursor-not-allowed disabled:border-slate-200/60 disabled:bg-slate-100/50 disabled:text-slate-400 disabled:placeholder:text-slate-400 disabled:opacity-100",
           error && "border-rose-300 focus:border-rose-500 focus:ring-rose-500/15",
           className,
         )}
@@ -137,7 +139,7 @@ export function AdminTextarea({
       </span>
       <textarea
         className={cn(
-          "min-h-[110px] w-full rounded-[14px] border border-slate-200/80 bg-white/60 backdrop-blur-md px-4 py-3 text-sm text-slate-950 outline-none transition-all duration-200 placeholder:text-slate-400 shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_2px_8px_rgba(15,23,42,0.03)] focus:border-[#98235f] focus:bg-white/90 focus:ring-4 focus:ring-[#98235f]/12",
+          "min-h-[110px] w-full rounded-[14px] border border-slate-200/80 bg-white/60 backdrop-blur-md px-4 py-3 text-sm text-slate-950 outline-none transition-all duration-200 placeholder:text-slate-400 shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_2px_8px_rgba(15,23,42,0.03)] focus:border-[var(--wz-blue)] focus:bg-white/90 focus:ring-4 focus:ring-[var(--wz-blue)]/12",
           error && "border-rose-300 focus:border-rose-500 focus:ring-rose-500/15",
           className,
         )}
@@ -163,7 +165,7 @@ export function AdminSelect({
       {label ? <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</span> : null}
       <select
         className={cn(
-          "h-11 w-full rounded-[14px] border border-slate-200/80 bg-white/60 backdrop-blur-md px-4 pr-10 text-sm text-slate-950 outline-none transition-all duration-200 shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_2px_8px_rgba(15,23,42,0.03)] focus:border-[#98235f] focus:bg-white/90 focus:ring-4 focus:ring-[#98235f]/12",
+          "h-11 w-full rounded-[14px] border border-slate-200/80 bg-white/60 backdrop-blur-md px-4 pr-10 text-sm text-slate-950 outline-none transition-all duration-200 shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_2px_8px_rgba(15,23,42,0.03)] focus:border-[var(--wz-blue)] focus:bg-white/90 focus:ring-4 focus:ring-[var(--wz-blue)]/12",
           error && "border-rose-300 focus:border-rose-500 focus:ring-rose-500/15",
           className,
         )}
@@ -276,7 +278,7 @@ export function ImageUploadField({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="text-xs text-[#98235f] font-semibold hover:underline cursor-pointer"
+                    className="text-xs text-[var(--wz-blue)] font-semibold hover:underline cursor-pointer"
                   >
                     Change Image
                   </button>
@@ -298,20 +300,20 @@ export function ImageUploadField({
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
               className={cn(
-                "relative flex flex-col items-center justify-center min-h-[140px] rounded-2xl border-2 border-dashed border-slate-300/80 bg-slate-50/50 p-4 text-center transition-all cursor-pointer hover:border-[#98235f]/50 hover:bg-pink-50/30",
-                dragOver && "border-[#98235f] bg-pink-50/50 ring-4 ring-[#98235f]/10",
+                "relative flex flex-col items-center justify-center min-h-[140px] rounded-2xl border-2 border-dashed border-slate-300/80 bg-slate-50/50 p-4 text-center transition-all cursor-pointer hover:border-[var(--wz-blue)]/50 hover:bg-pink-50/30",
+                dragOver && "border-[var(--wz-blue)] bg-pink-50/50 ring-4 ring-[var(--wz-blue)]/10",
                 uploading && "pointer-events-none opacity-60",
                 error && "border-rose-300 bg-rose-50/30"
               )}
             >
               {uploading ? (
                 <div className="flex flex-col items-center gap-2 text-slate-600">
-                  <Loader2 className="h-7 w-7 animate-spin text-[#98235f]" />
+                  <Loader2 className="h-7 w-7 animate-spin text-[var(--wz-blue)]" />
                   <span className="text-xs font-semibold">Uploading image file...</span>
                 </div>
               ) : (
                 <>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white border border-slate-200 text-[#98235f] shadow-xs mb-2">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white border border-slate-200 text-[var(--wz-blue)] shadow-xs mb-2">
                     <UploadCloud className="h-5 w-5" />
                   </div>
                   <p className="text-xs font-semibold text-slate-900">
@@ -340,7 +342,7 @@ export function ImageUploadField({
             onChange={(e) => onChange(e.target.value)}
             placeholder="e.g. /images/Enterprice_it.jpg or https://..."
             className={cn(
-              "w-full rounded-2xl border border-slate-200 bg-white p-3 text-xs text-slate-900 shadow-2xs focus:border-[#98235f] focus:outline-none focus:ring-2 focus:ring-[#98235f]/20",
+              "w-full rounded-2xl border border-slate-200 bg-white p-3 text-xs text-slate-900 shadow-2xs focus:border-[var(--wz-blue)] focus:outline-none focus:ring-2 focus:ring-[var(--wz-blue)]/20",
               error && "border-rose-500 focus:border-rose-500"
             )}
           />
@@ -377,7 +379,7 @@ export function SearchField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-10 w-full rounded-[14px] border border-slate-200/80 bg-white/60 backdrop-blur-md pl-10 pr-4 text-sm outline-none transition-all duration-200 placeholder:text-slate-400 shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_2px_8px_rgba(15,23,42,0.03)] focus:border-[#98235f] focus:bg-white/90 focus:ring-4 focus:ring-[#98235f]/12"
+        className="h-10 w-full rounded-[14px] border border-slate-200/80 bg-white/60 backdrop-blur-md pl-10 pr-4 text-sm outline-none transition-all duration-200 placeholder:text-slate-400 shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_2px_8px_rgba(15,23,42,0.03)] focus:border-[var(--wz-blue)] focus:bg-white/90 focus:ring-4 focus:ring-[var(--wz-blue)]/12"
       />
     </label>
   );
@@ -482,7 +484,7 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs",
+        "inline-flex items-center gap-1.5 rounded-full px-1.5 py-1 sm:text-[10px] text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs",
         active
           ? "border border-emerald-200/70 bg-emerald-50 text-emerald-700"
           : "border border-slate-200/70 bg-slate-100 text-slate-600",
@@ -523,7 +525,7 @@ export function Drawer({
         <div className="sticky top-0 border-b border-slate-200/80 bg-white/90 px-5 py-4 backdrop-blur-md">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h3 className="text-lg font-semibold text-[#4c112e]">{title}</h3>
+              <h3 className="text-lg font-semibold text-[var(--wz-navy)]">{title}</h3>
               <p className="mt-1 text-sm text-slate-500">{description}</p>
             </div>
             <button
@@ -626,7 +628,7 @@ export function ConfirmDialog({
       />
       <div className="fixed left-1/2 top-1/2 z-50 w-full max-w-[450px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/80 bg-white/95 p-4 sm:p-5 shadow-[0_16px_40px_rgba(15,23,42,0.16)] backdrop-blur-xl animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-2 duration-200 ease-out">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#98235f]/10 text-[#98235f] font-bold shadow-xs">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--wz-blue)]/10 text-[var(--wz-blue)] font-bold shadow-xs">
             <AlertTriangle className="h-5 w-5 stroke-[2.5]" />
           </div>
           <div>
@@ -645,7 +647,7 @@ export function ConfirmDialog({
           <button
             type="button"
             onClick={onConfirm}
-            className="inline-flex items-center justify-center rounded-xl bg-[#98235f] hover:bg-[#801b54] px-4 py-1.5 text-xs font-bold text-white shadow-xs shadow-[#98235f]/20 transition-all cursor-pointer"
+            className="inline-flex items-center justify-center rounded-xl bg-[var(--wz-blue)] hover:bg-[var(--wz-blue)] px-4 py-1.5 text-xs font-bold text-white shadow-xs shadow-[var(--wz-blue)]/20 transition-all cursor-pointer"
           >
             {confirmLabel}
           </button>
@@ -685,7 +687,7 @@ export function StatusConfirmModal({
       />
       <div className="fixed left-1/2 top-1/2 z-50 w-full max-w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/80 bg-white/95 p-4 shadow-[0_16px_40px_rgba(15,23,42,0.16)] backdrop-blur-xl animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-2 duration-200 ease-out">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#98235f]/10 text-[#98235f] font-bold shadow-xs">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--wz-blue)]/10 text-[var(--wz-blue)] font-bold shadow-xs">
             {isActivating ? (
               <Check className="h-5 w-5 stroke-[2.5]" />
             ) : (
@@ -708,7 +710,7 @@ export function StatusConfirmModal({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className="inline-flex items-center justify-center rounded-xl bg-[#98235f] hover:bg-[#801b54] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs shadow-[#98235f]/20 transition-all cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center justify-center rounded-xl bg-[var(--wz-blue)] hover:bg-[var(--wz-blue)] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs shadow-[var(--wz-blue)]/20 transition-all cursor-pointer disabled:opacity-50"
           >
             {loading ? (
               <span className="flex items-center gap-1.5">

@@ -27,7 +27,7 @@ export default function PaymentErrorToast() {
   if (!message) return null;
 
   return (
-    <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[9999] max-w-sm rounded-xl border-2 border-red-500 bg-gradient-to-r from-[#912059] to-[#D87AAA] px-4 py-3 text-sm text-white shadow-lg">
+    <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[9999] max-w-sm rounded-xl border-2 border-red-500 px-4 py-3 text-sm text-white shadow-lg bg-[var(--wz-blue)]">
       <div className="flex items-start gap-3">
         <span className="flex-1">{message}</span>
         <button

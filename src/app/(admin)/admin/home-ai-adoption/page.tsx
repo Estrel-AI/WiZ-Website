@@ -92,12 +92,12 @@ function OverlayButton({
       onClick={onClick}
       className={cn(
         "group relative block w-full rounded-2xl border border-dashed border-transparent text-left transition focus:outline-none hover:border-white/30 cursor-pointer",
-        active && "ring-2 ring-[#98235f]",
+        active && "ring-2 ring-[var(--wz-blue)]",
         className,
       )}
     >
       <span className="pointer-events-none absolute left-6 top-6 z-20 inline-flex items-center gap-2 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus:opacity-100 shadow-md">
-        <Edit3 className="h-3.5 w-3.5 text-[#E68F17]" />
+        <Edit3 className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
         {label}
       </span>
       {children}
@@ -506,7 +506,7 @@ export default function AdminHomeAiAdoptionPage() {
       label: "CTA Button",
       render: (row: HomeAiAdoptionCardRow) => (
         <div className="space-y-1">
-          <span className="inline-flex rounded-full bg-pink-50 px-2.5 py-0.5 text-xs font-semibold text-[#98235f] border border-pink-200">
+          <span className="inline-flex rounded-full bg-pink-50 px-2.5 py-0.5 text-xs font-semibold text-[var(--wz-blue)] border border-pink-200">
             {row.ctaText}
           </span>
           <div className="text-[11px] text-slate-400 font-mono truncate max-w-[140px]">
@@ -593,7 +593,7 @@ export default function AdminHomeAiAdoptionPage() {
           <AdminCard className="p-6">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-[#98235f]" />
+                <Sparkles className="h-5 w-5 text-[var(--wz-blue)]" />
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-700">Live Header Preview</h3>
               </div>
               <AdminButton variant="secondary" onClick={() => setHeaderModalOpen(true)} className="text-xs">
@@ -603,7 +603,7 @@ export default function AdminHomeAiAdoptionPage() {
             </div>
 
             <OverlayButton label="Click to Edit AI Adoption Header" onClick={() => setHeaderModalOpen(true)}>
-              <div className="relative flex flex-col items-center justify-center min-h-[200px] overflow-hidden rounded-2xl border border-white/10 bg-[#1e0f1b] px-6 py-12 text-center shadow-lg">
+              <div className="relative flex flex-col items-center justify-center min-h-[200px] overflow-hidden rounded-2xl border border-white/10 bg-[var(--wz-night)] px-6 py-12 text-center shadow-lg">
                 <div className="relative z-10 mx-auto max-w-3xl space-y-3">
                   <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
                     {headerDraft.heading || "Accelerating Enterprise AI Adoption"}

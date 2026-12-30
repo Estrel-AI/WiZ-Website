@@ -372,7 +372,7 @@ export default function AdminFooterSocialLinksPage() {
         const IconComponent = getIconComponent(row.icon);
         return (
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-[#1C0D17] text-white shadow-xs">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-[var(--wz-night)] text-white shadow-xs">
               <IconComponent className="h-3.5 w-3.5" />
             </div>
             <div>
@@ -391,7 +391,7 @@ export default function AdminFooterSocialLinksPage() {
           href={row.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-[#98235f] font-semibold hover:underline max-w-xs truncate block font-mono bg-pink-50/60 px-2.5 py-1 rounded-md border border-pink-100"
+          className="text-xs text-[var(--wz-blue)] font-semibold hover:underline max-w-xs truncate block font-mono bg-pink-50/60 px-2.5 py-1 rounded-md border border-pink-100"
         >
           {row.url}
         </a>
@@ -405,7 +405,7 @@ export default function AdminFooterSocialLinksPage() {
           type="button"
           onClick={() => setStatusModalTarget(row)}
           className={cn(
-            "relative inline-flex h-7 w-12 items-center rounded-full transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#98235f]/40",
+            "relative inline-flex h-7 w-12 items-center rounded-full transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--wz-blue)]/40",
             row.isActive ? "bg-emerald-500" : "bg-slate-300",
           )}
           aria-label={`Set ${row.platformName} ${row.isActive ? "inactive" : "active"}`}
@@ -541,7 +541,7 @@ export default function AdminFooterSocialLinksPage() {
               className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs hover:bg-slate-50 transition cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1C0D17] text-white shadow-xs">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--wz-night)] text-white shadow-xs">
                   <SelectedIconComponent className="h-3.5 w-3.5" />
                 </span>
                 <span className="font-semibold text-slate-800">
@@ -549,7 +549,7 @@ export default function AdminFooterSocialLinksPage() {
                 </span>
                 <span className="text-xs text-slate-400 font-mono">({form.icon})</span>
               </div>
-              <div className="flex items-center gap-1.5 text-xs text-[#98235f] font-semibold">
+              <div className="flex items-center gap-1.5 text-xs text-[var(--wz-blue)] font-semibold">
                 <span>{showIconPicker ? "Close Icon Picker" : "Select Icon"}</span>
                 <ChevronDown className={cn("h-4 w-4 transition-transform", showIconPicker && "rotate-180")} />
               </div>
@@ -562,7 +562,7 @@ export default function AdminFooterSocialLinksPage() {
                   value={iconSearch}
                   onChange={(e) => setIconSearch(e.target.value)}
                   placeholder="Search modern icons (e.g., github, twitter, whatsapp, discord...)"
-                  className="w-full text-xs rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-2xs focus:border-[#98235f] focus:outline-none"
+                  className="w-full text-xs rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-2xs focus:border-[var(--wz-blue)] focus:outline-none"
                 />
 
                 <div className="grid grid-cols-4 sm:grid-cols-6 gap-1.5 max-h-48 overflow-y-auto pr-1">
@@ -584,7 +584,7 @@ export default function AdminFooterSocialLinksPage() {
                         className={cn(
                           "flex flex-col items-center justify-center p-2 rounded-xl border text-[11px] font-medium transition cursor-pointer gap-1 text-center",
                           isSelected
-                            ? "border-[#98235f] bg-[#98235f] text-white shadow-xs font-bold"
+                            ? "border-[var(--wz-blue)] bg-[var(--wz-blue)] text-white shadow-xs font-bold"
                             : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-100",
                         )}
                       >

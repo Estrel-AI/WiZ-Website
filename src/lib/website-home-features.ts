@@ -1,8 +1,9 @@
+import { houseStyle } from "@/src/lib/house-style";
 import { unstable_noStore as noStore } from "next/cache";
 import { DEFAULT_HOME_FEATURES, listHomeFeatures } from "@/src/lib/admin-home-features";
 import type { HomeFeatureRow } from "@/src/types/admin-api";
 
-export async function fetchPublicHomeFeatures(): Promise<HomeFeatureRow[]> {
+async function fetchPublicHomeFeaturesRaw(): Promise<HomeFeatureRow[]> {
   noStore();
   try {
     const data = await listHomeFeatures({
@@ -31,4 +32,8 @@ export async function fetchPublicHomeFeatures(): Promise<HomeFeatureRow[]> {
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   }));
+}
+
+export async function fetchPublicHomeFeatures(...args: Parameters<typeof fetchPublicHomeFeaturesRaw>) {
+  return houseStyle(await fetchPublicHomeFeaturesRaw(...args));
 }

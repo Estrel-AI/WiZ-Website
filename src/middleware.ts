@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { ADMIN_SESSION_COOKIE } from "@/src/lib/admin-auth";
+import { readSessionToken } from "@/src/lib/session-token";
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isAdminRoute = pathname.startsWith("/admin");
   const isLoginRoute = pathname === "/admin/login";
@@ -15,7 +16,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const session = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+  const session = await readSessionToken(request.cookies.get(ADMIN_SESSION_COOKIE)?.value);
 
   if (!session && isApiAdminRoute && !isPublicAdminApi) {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });

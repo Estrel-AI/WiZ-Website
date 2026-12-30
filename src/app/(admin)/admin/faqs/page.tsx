@@ -73,12 +73,12 @@ function OverlayButton({
       onClick={onClick}
       className={cn(
         "group relative block w-full rounded-2xl border border-dashed border-transparent text-left transition focus:outline-none hover:border-white/30 cursor-pointer",
-        active && "ring-2 ring-[#98235f]",
+        active && "ring-2 ring-[var(--wz-blue)]",
         className,
       )}
     >
       <span className="pointer-events-none absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus:opacity-100 shadow-md">
-        <Edit3 className="h-3.5 w-3.5 text-[#E68F17]" />
+        <Edit3 className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
         {label}
       </span>
       {children}
@@ -501,7 +501,7 @@ export default function AdminFaqsPage() {
           type="button"
           onClick={() => setStatusModalTarget(row)}
           className={cn(
-            "relative inline-flex h-7 w-12 items-center rounded-full transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#98235f]/40",
+            "relative inline-flex h-7 w-12 items-center rounded-full transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--wz-blue)]/40",
             row.isActive ? "bg-emerald-500" : "bg-slate-300",
           )}
           aria-label={`Set FAQ ${row.isActive ? "inactive" : "active"}`}
@@ -585,7 +585,7 @@ export default function AdminFaqsPage() {
                 active={headerModalOpen}
                 onClick={() => setHeaderModalOpen(true)}
               >
-                <div className="overflow-hidden rounded-[24px] bg-[#1C0D17] p-6 md:py-16 md:px-6 shadow-inner border border-[#2B1826]">
+                <div className="overflow-hidden rounded-[24px] bg-[var(--wz-night)] p-6 md:py-16 md:px-6 shadow-inner border border-[var(--wz-navy)]">
                   <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
                     {headerDraft.heading || "Frequently Asked Questions"}
                   </h2>

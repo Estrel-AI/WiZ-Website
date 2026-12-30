@@ -120,12 +120,12 @@ function OverlayButton({
       onClick={onClick}
       className={cn(
         "group relative block w-full rounded-2xl border border-dashed border-transparent text-left transition focus:outline-none hover:border-white/30 cursor-pointer",
-        active && "ring-2 ring-[#98235f]",
+        active && "ring-2 ring-[var(--wz-blue)]",
         className,
       )}
     >
       <span className="pointer-events-none absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus:opacity-100 shadow-md">
-        <Edit3 className="h-3.5 w-3.5 text-[#E68F17]" />
+        <Edit3 className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
         {label}
       </span>
       {children}
@@ -732,12 +732,12 @@ export default function AdminFeaturesPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-[24px] bg-[#180913] p-2 shadow-inner border border-[#2B1826]">
+            <div className="overflow-hidden rounded-[24px] bg-[var(--wz-night)] p-2 shadow-inner border border-[var(--wz-navy)]">
               <OverlayButton
                 label="Edit Feature Header"
                 active={headerModalOpen}
                 onClick={() => setHeaderModalOpen(true)}
-                className="block w-full rounded-[20px] bg-[#180913] px-6 py-12 text-center font-sans md:px-12 md:py-16"
+                className="block w-full rounded-[20px] bg-[var(--wz-night)] px-6 py-12 text-center font-sans md:px-12 md:py-16"
               >
                 <div className="mx-auto max-w-3xl text-center">
                   <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl lg:text-4xl leading-tight">
@@ -843,83 +843,85 @@ export default function AdminFeaturesPage() {
         ) : null}
 
         {!loading && rows.length > 0 ? (
-          <div className="divide-y divide-slate-200">
-            <div className="grid grid-cols-[88px_minmax(260px,1.2fr)_minmax(320px,1fr)_180px_120px] gap-5 bg-slate-50/60 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-              <div>Order</div>
-              <div>Content</div>
-              <div>Image/Video</div>
-              <div>Date</div>
-              <div className="text-right">Actions</div>
-            </div>
-            {rows.map((row) => (
-              <div
-                key={row.id}
-                draggable={!reordering}
-                onDragStart={() => handleDragStart(row.id)}
-                onDragOver={(event) => event.preventDefault()}
-                onDrop={() => handleDrop(row.id)}
-                className="grid grid-cols-[88px_minmax(260px,1.2fr)_minmax(320px,1fr)_180px_120px] items-center gap-5 px-5 py-4 transition hover:bg-slate-50/70"
-              >
-                <div className="flex items-center gap-2 text-slate-500">
-                  <GripVertical className="h-4 w-4 cursor-grab" />
-                  <span className="text-sm font-medium">{row.displayOrder + 1}</span>
-                </div>
-                <div className="min-w-0 self-center">
-                  <div className="truncate text-xs font-medium uppercase tracking-[0.12em] text-slate-500">{row.label}</div>
-                  <div className="mt-1 truncate text-sm font-semibold text-slate-950">{row.title}</div>
-                </div>
-                <div className="min-w-0 self-center">
-                  {row.mediaUrl ? (
-                    <div className="flex items-center gap-3">
-                      {getFeatureMediaPreviewUrl(row.mediaUrl) ? (
-                        row.mediaType === "video" ? (
-                          <video
-                            className="h-14 w-20 shrink-0 rounded-[10px] border border-slate-200 bg-slate-950 object-cover"
-                            muted
-                            playsInline
-                          >
-                            <source src={getFeatureMediaPreviewUrl(row.mediaUrl) ?? ""} />
-                          </video>
-                        ) : (
-                          <Image
-                            src={getFeatureMediaPreviewUrl(row.mediaUrl) ?? ""}
-                            alt={row.title}
-                            width={80}
-                            height={56}
-                            unoptimized
-                            className="h-14 w-20 shrink-0 rounded-[10px] border border-slate-200 object-cover"
-                          />
-                        )
-                      ) : null}
-
-                    </div>
-                  ) : (
-                    <div className="truncate text-sm text-slate-500">No media linked</div>
-                  )}
-                </div>
-                <div className="self-center text-sm text-slate-500">{formatDate(row.createdAt)}</div>
-                <div className="flex items-center justify-end gap-2 self-center">
-                  <button
-                    type="button"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700"
-                    onClick={() => openEdit(row)}
-                    aria-label="Edit feature"
-                    title="Edit"
-                  >
-                    <Pencil className="h-4 w-4 stroke-[1.9]" />
-                  </button>
-                  <button
-                    type="button"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-rose-200 bg-white text-rose-500 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
-                    onClick={() => setDeleteId(row.id)}
-                    aria-label="Delete feature"
-                    title="Delete"
-                  >
-                    <Trash2 className="h-4 w-4 stroke-[1.9]" />
-                  </button>
-                </div>
+          <div className="overflow-x-auto">
+            <div className="min-w-[1088px] divide-y divide-slate-200">
+              <div className="grid grid-cols-[88px_minmax(260px,1.2fr)_minmax(320px,1fr)_180px_120px] gap-5 bg-slate-50/60 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                <div>Order</div>
+                <div>Content</div>
+                <div>Image/Video</div>
+                <div>Date</div>
+                <div className="text-right">Actions</div>
               </div>
-            ))}
+              {rows.map((row) => (
+                <div
+                  key={row.id}
+                  draggable={!reordering}
+                  onDragStart={() => handleDragStart(row.id)}
+                  onDragOver={(event) => event.preventDefault()}
+                  onDrop={() => handleDrop(row.id)}
+                  className="grid grid-cols-[88px_minmax(260px,1.2fr)_minmax(320px,1fr)_180px_120px] items-center gap-5 px-5 py-4 transition hover:bg-slate-50/70"
+                >
+                  <div className="flex items-center gap-2 text-slate-500">
+                    <GripVertical className="h-4 w-4 cursor-grab" />
+                    <span className="text-sm font-medium">{row.displayOrder + 1}</span>
+                  </div>
+                  <div className="min-w-0 self-center">
+                    <div className="truncate text-xs font-medium uppercase tracking-[0.12em] text-slate-500">{row.label}</div>
+                    <div className="mt-1 truncate text-sm font-semibold text-slate-950">{row.title}</div>
+                  </div>
+                  <div className="min-w-0 self-center">
+                    {row.mediaUrl ? (
+                      <div className="flex items-center gap-3">
+                        {getFeatureMediaPreviewUrl(row.mediaUrl) ? (
+                          row.mediaType === "video" ? (
+                            <video
+                              className="h-14 w-20 shrink-0 rounded-[10px] border border-slate-200 bg-slate-950 object-cover"
+                              muted
+                              playsInline
+                            >
+                              <source src={getFeatureMediaPreviewUrl(row.mediaUrl) ?? ""} />
+                            </video>
+                          ) : (
+                            <Image
+                              src={getFeatureMediaPreviewUrl(row.mediaUrl) ?? ""}
+                              alt={row.title}
+                              width={80}
+                              height={56}
+                              unoptimized
+                              className="h-14 w-20 shrink-0 rounded-[10px] border border-slate-200 object-cover"
+                            />
+                          )
+                        ) : null}
+
+                      </div>
+                    ) : (
+                      <div className="truncate text-sm text-slate-500">No media linked</div>
+                    )}
+                  </div>
+                  <div className="self-center text-sm text-slate-500">{formatDate(row.createdAt)}</div>
+                  <div className="flex items-center justify-end gap-2 self-center">
+                    <button
+                      type="button"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700"
+                      onClick={() => openEdit(row)}
+                      aria-label="Edit feature"
+                      title="Edit"
+                    >
+                      <Pencil className="h-4 w-4 stroke-[1.9]" />
+                    </button>
+                    <button
+                      type="button"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-rose-200 bg-white text-rose-500 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+                      onClick={() => setDeleteId(row.id)}
+                      aria-label="Delete feature"
+                      title="Delete"
+                    >
+                      <Trash2 className="h-4 w-4 stroke-[1.9]" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         ) : null}
       </AdminCard>

@@ -77,12 +77,12 @@ function OverlayButton({
       onClick={onClick}
       className={cn(
         "group relative block w-full rounded-2xl border border-dashed border-transparent text-left transition focus:outline-none hover:border-white/30 cursor-pointer",
-        active && "ring-2 ring-[#98235f]",
+        active && "ring-2 ring-[var(--wz-blue)]",
         className,
       )}
     >
       <span className="pointer-events-none absolute left-6 top-6 z-20 inline-flex items-center gap-2 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus:opacity-100 shadow-md">
-        <Edit3 className="h-3.5 w-3.5 text-[#E68F17]" />
+        <Edit3 className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
         {label}
       </span>
       {children}
@@ -515,7 +515,7 @@ export default function AdminPartnerPathwaysPage() {
           type="button"
           onClick={() => setStatusModalTarget(row)}
           className={cn(
-            "relative inline-flex h-7 w-12 items-center rounded-full transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#98235f]/40",
+            "relative inline-flex h-7 w-12 items-center rounded-full transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--wz-blue)]/40",
             row.isActive ? "bg-emerald-500" : "bg-slate-300",
           )}
           aria-label={`Set pathway ${row.isActive ? "inactive" : "active"}`}
@@ -604,12 +604,12 @@ export default function AdminPartnerPathwaysPage() {
             </div>
 
             {/* Live Preview matching reference image uploaded_media_1787810959366.png */}
-            <div className="overflow-hidden rounded-[20px] bg-[#140b12] p-2 shadow-inner border border-[#2B1425]">
+            <div className="overflow-hidden rounded-[20px] bg-[var(--wz-night)] p-2 shadow-inner border border-[var(--wz-navy)]">
               <OverlayButton
                 label="Edit Pathway Header"
                 active={headerModalOpen}
                 onClick={() => setHeaderModalOpen(true)}
-                className="w-full rounded-[16px] bg-[#140b12] px-6 py-12 md:px-12 md:py-16 text-center font-sans flex flex-col items-center justify-center min-h-[240px]"
+                className="w-full rounded-[16px] bg-[var(--wz-night)] px-6 py-12 md:px-12 md:py-16 text-center font-sans flex flex-col items-center justify-center min-h-[240px]"
               >
                 <div className="w-full max-w-3xl mx-auto my-auto text-center">
                   <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-3">
@@ -778,7 +778,7 @@ export default function AdminPartnerPathwaysPage() {
               <button
                 type="button"
                 onClick={addPoint}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#98235f] hover:text-[#7d1c4e] transition cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--wz-blue)] hover:text-[var(--wz-blue)] transition cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Point
@@ -797,7 +797,7 @@ export default function AdminPartnerPathwaysPage() {
                     onChange={(e) => updatePoint(index, e.target.value)}
                     placeholder={`Bullet point #${index + 1}...`}
                     maxLength={90}
-                    className="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 shadow-2xs focus:border-[#98235f] focus:outline-none focus:ring-2 focus:ring-[#98235f]/20"
+                    className="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 shadow-2xs focus:border-[var(--wz-blue)] focus:outline-none focus:ring-2 focus:ring-[var(--wz-blue)]/20"
                   />
                   <span className="w-11 shrink-0 text-right text-[10px] font-medium text-slate-400 select-none">
                     {point.length}/90

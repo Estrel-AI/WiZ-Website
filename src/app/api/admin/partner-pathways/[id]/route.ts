@@ -1,3 +1,4 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { NextRequest } from "next/server";
 import { deletePartnerPathway, getPartnerPathwayById } from "@/src/lib/admin-partner-pathways";
 import type { ApiResponse, PartnerPathwayRow } from "@/src/types/admin-api";
@@ -6,6 +7,9 @@ export async function GET(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const { id: rawId } = await context.params;
     const id = Number(rawId);
@@ -57,6 +61,9 @@ export async function DELETE(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const { id: rawId } = await context.params;
     const id = Number(rawId);

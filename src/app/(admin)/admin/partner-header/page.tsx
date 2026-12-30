@@ -85,12 +85,12 @@ function OverlayButton({
       onClick={onClick}
       className={cn(
         "group relative block w-full rounded-3xl border border-dashed border-transparent text-left transition focus:outline-none hover:border-white/30 cursor-pointer",
-        active && "ring-2 ring-[#98235f]",
+        active && "ring-2 ring-[var(--wz-blue)]",
         className,
       )}
     >
       <span className="pointer-events-none absolute left-6 top-6 z-20 inline-flex items-center gap-2 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus:opacity-100 shadow-md">
-        <Edit3 className="h-3.5 w-3.5 text-[#E68F17]" />
+        <Edit3 className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
         {label}
       </span>
       {children}
@@ -257,14 +257,14 @@ export default function AdminPartnerHeaderPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[24px] bg-gradient-to-r from-[#1C0D17] via-[#2B1123] to-[#1C0D17] p-2 shadow-inner border border-[#3A1830]">
+        <div className="overflow-hidden rounded-[24px] bg-gradient-to-r from-[var(--wz-night)] via-[var(--wz-navy)] to-[var(--wz-night)] p-2 shadow-inner border border-[var(--wz-navy)]">
           <OverlayButton
             label="Edit Partner Banner"
             active={isModalOpen}
             onClick={() => setIsModalOpen(true)}
             className="block w-full rounded-[20px] overflow-hidden"
           >
-            <div className="relative bg-gradient-to-r from-[#1C0D17] via-[#2B1123] to-[#1C0D17] px-6 py-10 md:px-12 md:py-14 font-sans">
+            <div className="relative bg-gradient-to-r from-[var(--wz-night)] via-[var(--wz-navy)] to-[var(--wz-night)] px-6 py-10 xl:px-12 xl:py-14 font-sans">
               {/* Background image layer */}
               {bgImageUrl ? (
                 <div className="absolute inset-0">
@@ -276,7 +276,7 @@ export default function AdminPartnerHeaderPage() {
                     className="object-cover opacity-20"
                     sizes="100vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#1C0D17]/80 via-[#2B1123]/70 to-[#1C0D17]/80" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[var(--wz-night)]/80 via-[var(--wz-navy)]/70 to-[var(--wz-night)]/80" />
                 </div>
               ) : null}
 
@@ -292,10 +292,10 @@ export default function AdminPartnerHeaderPage() {
                   ) : null}
 
                   <div className="flex flex-wrap items-center gap-4">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#B83B76] to-[#882456] px-6 py-3 text-sm font-semibold text-white shadow-lg">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--wz-blue2)] to-[var(--wz-blue)] px-6 py-3 text-sm font-semibold text-white shadow-lg">
                       {buttons.primaryText} ↗
                     </span>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[#E68F17] bg-[#1C0D17] px-6 py-3 text-sm font-semibold text-white shadow-lg">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[var(--wz-accent)] bg-[var(--wz-night)] px-6 py-3 text-sm font-semibold text-white shadow-lg">
                       {buttons.secondaryText} ↗
                     </span>
                   </div>
@@ -370,7 +370,7 @@ export default function AdminPartnerHeaderPage() {
           {/* CTA Buttons */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#98235f] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--wz-blue)] block">
                 Primary Button (Pill 1)
               </span>
               <AdminInput
@@ -391,7 +391,7 @@ export default function AdminPartnerHeaderPage() {
             </div>
 
             <div className="space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#E68F17] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--wz-accent)] block">
                 Secondary Button (Pill 2)
               </span>
               <AdminInput

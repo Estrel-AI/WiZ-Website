@@ -17,7 +17,7 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-8">
-      <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#801b54] via-[#98235f] to-[#b32b70] px-6 py-9 shadow-[0_20px_60px_rgba(152,35,95,0.25)] sm:px-9 sm:py-11">
+      <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[var(--wz-blue)] via-[var(--wz-blue)] to-[var(--wz-blue2)] px-6 py-9 shadow-[0_20px_60px_rgba(30,67,152,0.25)] sm:px-9 sm:py-11">
         <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-white/5 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-28 right-40 h-56 w-56 rounded-full bg-white/5 blur-2xl" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -32,10 +32,10 @@ export default function AdminPage() {
             </p>
           </div>
           <Link
-            href="/admin/home"
+            href="/admin/landing"
             className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[12px] border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:border-white/50 hover:bg-white/20 active:scale-[0.98]"
           >
-            Open Home Editor
+            Edit landing page
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -49,7 +49,7 @@ export default function AdminPage() {
           return (
             <AdminCard
               key={card.label}
-              className="group p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(152,35,95,0.12)]"
+              className="group p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(30,67,152,0.12)]"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
@@ -57,7 +57,7 @@ export default function AdminPage() {
                   <div className="mt-3 text-3xl font-bold tracking-tight text-slate-950">{card.value}</div>
                   <div className="mt-2 text-xs font-medium text-slate-500">{card.note}</div>
                 </div>
-                <div className="shrink-0 rounded-2xl border border-[#98235f]/15 bg-gradient-to-br from-[#98235f]/10 to-[#801b54]/5 p-3.5 text-[#98235f] shadow-xs transition-transform duration-200 group-hover:scale-105">
+                <div className="shrink-0 rounded-2xl border border-[var(--wz-blue)]/15 bg-gradient-to-br from-[var(--wz-blue)]/10 to-[var(--wz-blue)]/5 p-3.5 text-[var(--wz-blue)] shadow-xs transition-transform duration-200 group-hover:scale-105">
                   <Icon className="h-5 w-5" />
                 </div>
               </div>
@@ -73,16 +73,16 @@ export default function AdminPage() {
               <h3 className="text-lg font-bold text-slate-950">Recent Blog Entries</h3>
               <p className="mt-1 text-sm text-slate-500">Quick visibility into the editorial queue.</p>
             </div>
-            <Link href="/admin/blog" className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-bold uppercase tracking-wider text-[#98235f] transition hover:text-[#801b54]">
+            <Link href="/admin/blog" className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-bold uppercase tracking-wider text-[var(--wz-blue)] transition hover:text-[var(--wz-blue)]">
               Manage
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="space-y-3">
             {(data?.blogPosts ?? []).slice(0, 4).map((post) => (
-              <div key={post.id} className="flex items-start justify-between gap-4 rounded-xl border border-slate-200/70 bg-slate-50/40 p-4 transition hover:border-[#98235f]/20 hover:bg-white">
+              <div key={post.id} className="flex items-start justify-between gap-4 rounded-xl border border-slate-200/70 bg-slate-50/40 p-4 transition hover:border-[var(--wz-blue)]/20 hover:bg-white">
                 <div className="flex min-w-0 items-start gap-3.5">
-                  <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#98235f]/10 bg-gradient-to-br from-[#98235f]/10 to-[#801b54]/5 text-[#98235f] sm:flex">
+                  <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--wz-blue)]/10 bg-gradient-to-br from-[var(--wz-blue)]/10 to-[var(--wz-blue)]/5 text-[var(--wz-blue)] sm:flex">
                     <BookOpen className="h-4.5 w-4.5" />
                   </div>
                   <div className="min-w-0">
@@ -106,7 +106,7 @@ export default function AdminPage() {
           </div>
           <div className="space-y-3">
             <div className="flex items-start gap-3.5 rounded-xl border border-slate-200/70 bg-slate-50/40 p-4 transition hover:border-slate-300 hover:bg-white">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#98235f]/10 bg-gradient-to-br from-[#98235f]/10 to-[#801b54]/5 text-[#98235f]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--wz-blue)]/10 bg-gradient-to-br from-[var(--wz-blue)]/10 to-[var(--wz-blue)]/5 text-[var(--wz-blue)]">
                 <Layers3 className="h-4 w-4" />
               </div>
               <div className="min-w-0">
@@ -115,7 +115,7 @@ export default function AdminPage() {
               </div>
             </div>
             <div className="flex items-start gap-3.5 rounded-xl border border-slate-200/70 bg-slate-50/40 p-4 transition hover:border-slate-300 hover:bg-white">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#98235f]/10 bg-gradient-to-br from-[#98235f]/10 to-[#801b54]/5 text-[#98235f]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--wz-blue)]/10 bg-gradient-to-br from-[var(--wz-blue)]/10 to-[var(--wz-blue)]/5 text-[var(--wz-blue)]">
                 <Layers3 className="h-4 w-4" />
               </div>
               <div className="min-w-0">
@@ -124,7 +124,7 @@ export default function AdminPage() {
               </div>
             </div>
             <div className="flex items-start gap-3.5 rounded-xl border border-slate-200/70 bg-slate-50/40 p-4 transition hover:border-slate-300 hover:bg-white">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#98235f]/10 bg-gradient-to-br from-[#98235f]/10 to-[#801b54]/5 text-[#98235f]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--wz-blue)]/10 bg-gradient-to-br from-[var(--wz-blue)]/10 to-[var(--wz-blue)]/5 text-[var(--wz-blue)]">
                 <Layers3 className="h-4 w-4" />
               </div>
               <div className="min-w-0">

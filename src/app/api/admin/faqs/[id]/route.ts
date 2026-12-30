@@ -1,3 +1,4 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { deleteHomeFaq, getHomeFaqById } from "@/src/lib/admin-home-faqs";
 import type { ApiResponse, HomeFaqRow } from "@/src/types/admin-api";
 
@@ -5,6 +6,9 @@ export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const { id } = await context.params;
     const faqId = Number(id);
@@ -56,6 +60,9 @@ export async function DELETE(
   _request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const { id } = await context.params;
     const faqId = Number(id);

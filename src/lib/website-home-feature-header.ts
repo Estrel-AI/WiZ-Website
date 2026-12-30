@@ -1,3 +1,4 @@
+import { houseStyle } from "@/src/lib/house-style";
 import { unstable_noStore as noStore } from "next/cache";
 import { getHomeFeatureHeader } from "@/src/lib/admin-home-feature-header";
 
@@ -9,7 +10,11 @@ export const defaultHomeFeatureHeader = {
   updatedAt: "",
 };
 
-export async function fetchPublicHomeFeatureHeader() {
+async function fetchPublicHomeFeatureHeaderRaw() {
   noStore();
   return (await getHomeFeatureHeader()) ?? defaultHomeFeatureHeader;
+}
+
+export async function fetchPublicHomeFeatureHeader(...args: Parameters<typeof fetchPublicHomeFeatureHeaderRaw>) {
+  return houseStyle(await fetchPublicHomeFeatureHeaderRaw(...args));
 }

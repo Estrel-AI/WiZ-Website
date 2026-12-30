@@ -7,993 +7,618 @@ type PolicyEntry = {
   content: string;
 };
 
-const termsContent = `Beta Terms and Conditions - WiiZ 2.0 (Beta)
-BETA Policy Version: 2.0
-Last Updated: 14 May 2026
-
-1. Introduction and Definitions
-1.1 Purpose of These Terms
-These Beta Terms and Conditions (“Terms”) govern your access to and use of WiiZ 2.0 (Beta) and associated WiiZ platform capabilities (the “Service”) provided by Estrel AI Ltd, a company incorporated in the Dubai International Financial Centre (DIFC).
-These Terms establish the legal and commercial framework governing access to the Service during its Beta phase, including:
-•	Platform access and subscription plans;
-•	Credit consumption and usage mechanics;
-•	Platform capabilities and operational limitations;
-•	Data handling, security, and governance obligations;
-•	Service levels and support structures;
-•	Rights, obligations, liabilities, and operational responsibilities.
-These Terms apply to all access to and use of:
-•	https://hub.wiiz.it; https://wbs.wiiz.it;
-•	www.wiiz.it;
-•	Any associated interfaces, APIs, orchestration layers, Intent Studio capabilities, Python execution environments, EvalOps tooling, guardrails, vector databases, integrations, or related services;
-•	User manuals, operational documentation, and in-platform guidance.
-In the event of any inconsistency between these Terms and any supporting material, these Terms shall prevail unless expressly stated otherwise in writing.
-
-1.2 Definitions
-“Estrel AI”, “we”, “us”, or “our”
-Means Estrel AI Ltd, a company incorporated in the Dubai International Financial Centre (DIFC).
-“WiiZ”
-Means the AI orchestration and execution platform operated by Estrel AI Ltd.
-“WiiZ 2.0”
-Means the current Beta version of the WiiZ platform, including orchestration workflows, Intent Studio, EvalOps, orchestration tooling, governance layers, and related capabilities. This includes sub variants released under 2. For example 2.0.1, 2.1.5 etc. shall be considered as WiiZ 2.0.
-“Platform”
-Means WiiZ 2.0 (Beta) together and its sub variants with all associated software, orchestration engines, AI tooling, APIs, interfaces, services, and supporting infrastructure.
-“Beta”
-Means the Service is provided in a pre-General Availability (GA) state for testing, evaluation, controlled commercial adoption, operational validation, and feedback purposes.
-“Credits”
-Means the platform consumption unit used for measurement, allocation, limitation, billing, and operational enforcement purposes.
-Credits are consumed based on workflow execution activity, iteration processing, Intent Studio interactions, and any additional usage mechanics introduced by Estrel AI. 
-“Workflow Execution”
-Means the complete end-to-end execution of a workflow process.
-“Workflow Iteration”
-Means any repeated iteration, loop, recursive execution, or repeated processing action occurring within a workflow execution.
-“Intent Studio Transaction”
-Means any AI-generated response or outbound response generated through Intent Studio.
-“Subscription Plan”
-Means a paid or promotional service tier made available by Estrel AI Ltd.
-“User”, “you”, or “your”
-Means the individual or legal entity accessing or using the Platform.
-
-2. Purpose and Scope of the Beta Programme
-WiiZ 2.0 (Beta) is provided as a controlled Beta platform for evaluation, commercial validation, operational adoption, workflow orchestration, and AI capability testing.
-The Beta Programme includes:
-•	Validation of orchestration workflows and reasoning systems;
-•	Testing of Intent Studio conversational capabilities;
-•	Evaluation of EvalOps and governance mechanisms;
-•	Assessment of infrastructure scalability and orchestration behaviour;
-•	Controlled commercial usage under defined subscription plans.
-You acknowledge and agree that:
-•	The Platform remains a Beta service and has not reached General Availability;
-•	Features, capabilities, APIs, interfaces, workflows, and service structures may change without notice;
-•	Certain operational safeguards, governance controls, and compliance capabilities remain under active development;
-•	Platform behaviour, latency, orchestration logic, and infrastructure allocations may evolve during the Beta phase.
-Nothing in these Terms constitutes:
-•	A guarantee of future feature availability;
-•	A commitment to maintain current pricing structures;
-•	A guarantee of regulatory or industry-specific compliance unless expressly agreed in writing.
-Estrel AI reserves the right to modify, suspend, restrict, or discontinue any part of the Beta Programme at its sole discretion.
-
-3. Beta Status of the Platform
-3.1 Beta Nature of the Platform
-WiiZ 2.0 (Beta) remains a Beta platform unless otherwise stated.
-Although commercial subscription plans are available, the Platform continues to operate in a controlled Beta environment intended for continuous refinement, operational validation, scaling, and feature evolution.
-3.2 Platform Evolution
-You acknowledge that:
-•	Platform behaviour may evolve rapidly;
-•	Features and workflows may change;
-•	Credits logic may evolve;
-•	Infrastructure allocations and limits may change;
-•	Orchestration behaviour and reasoning systems may be refined continuously.
-3.3 No General Availability Commitment
-The Beta Programme does not create any obligation for Estrel AI Ltd to:
-•	Launch a GA version;
-•	Preserve existing features or pricing;
-•	Maintain compatibility with existing workflows or integrations.
-
-4. Eligibility, Registration, and Account Authority
-4.1 Eligibility
-You represent and warrant that:
-•	You are legally authorised to enter into binding agreements;
-•	Your usage complies with all applicable laws and regulations;
-•	You possess all necessary authority to use the Platform.
-4.2 Organisational Usage
-If using the Platform on behalf of an organisation:
-•	You represent that you are authorised to bind the organisation;
-•	The organisation accepts responsibility for all actions performed through its tenancy and accounts.
-4.3 Account Security
-You are solely responsible for:
-•	Credential confidentiality;
-•	User access management;
-•	Activity conducted under your accounts.
-Estrel AI Ltd shall not be liable for losses arising from unauthorised access except where required by applicable law.
-
-5. Subscription Plans and Service Tiers
-5.1 General Structure
-WiiZ 2.0 (Beta) is made available through multiple subscription plans during the Beta phase.
-Subscription plans define:
-•	Operational model;
-•	Infrastructure allocation;
-•	Support structures;
-•	Storage and retention allocations;
-•	Service levels;
-•	Environment provisioning;
-•	Credit allocations and execution capabilities.
-Unless explicitly agreed otherwise in writing, the terms below constitute the default operational and support framework.
-
-5.2 Starter Plan (WiiZ for Developer)
-The Starter Plan, also referred to as “WiiZ for Developer”, is intended for:
-•	Individual developers;
-•	AI engineers;
-•	Platform evaluators;
-•	Developer communities;
-•	Early-stage adopters seeking familiarity with the WiiZ ecosystem.
-The intent of the Starter Plan is to support:
-•	Community growth;
-•	Initial platform understanding;
-•	Experimental workflow orchestration;
-•	AI orchestration prototyping.
-Operational Model
-The Starter Plan is provided strictly as a Software-as-a-Service (SaaS) offering.
-Current hosting structure:
-•	Primary Hosting Region: United Arab Emirates (UAE) 
-•	Disaster Recovery (DR) Region: India
-User and Collaboration Model
-•	Unlimited collaborators may be added within a single developer tenancy;
-•	The primary account owner remains responsible for sub-tenancy or collaborator administration and usage governance.
-Platform Characteristics
-Compared to higher service tiers, the Starter Plan includes:
-•	Restricted compute allocation;
-•	Shared queue-based orchestration processing;
-•	Shared infrastructure execution environments;
-•	Standardised Beta support mechanisms.
-Starter Plan Limits
-•	Python Executor Limit: 120 seconds per execution
-•	File Storage: 5 GB per account
-•	Vector Database Allocation: 2 GB per account
-•	EvalOps and Audit Log Retention: 90 days
-Support Model
-Starter Plan support follows standard Beta support mechanisms.
-Starter Plan SLA
-•	Initial response target: within 5 business days from support request submission.
-Third-Party Infrastructure and Service Dependency Disclaimer
-Estrel AI Ltd provides the WiiZ 2.0 (Beta) Platform using a combination of internally managed services and third-party infrastructure, platform, orchestration, AI model, and cloud service providers (“Third-Party Providers”).
-Accordingly, users acknowledge and agree that certain components of the Platform may depend on:
-•	Cloud Service Providers (CSPs);
-•	Large Language Model (LLM) providers;
-•	AI model hosting providers;
-•	Infrastructure hosting providers;
-•	Networking and telecommunications providers;
-•	Third-party APIs and integrations;
-•	Customer-provisioned infrastructure or hosted environments;
-•	Customer Bring Your Own (BYO) model deployments;
-•	Customer-managed cloud or on-premises environments.
-Where any downtime, degradation, interruption, latency, performance limitation, security incident, unavailability, operational failure, or service disruption arises directly or indirectly from such Third-Party Providers or customer-managed infrastructure, the applicable service levels, warranties, uptime commitments, response obligations, and operational limitations of the relevant third party shall apply.
-In such circumstances:
-•	Estrel AI Ltd SLAs shall not apply to the affected third-party dependent components;
-•	Resolution timelines may remain dependent upon the respective third-party provider;
-•	Estrel AI Ltd shall use commercially reasonable efforts to coordinate, support, escalate, or assist in remediation activities where operationally feasible;
-•	Estrel AI Ltd shall not be liable for failures, outages, delays, degradation, inaccuracies, or interruptions attributable to third-party services or customer-managed infrastructure.
-For WiiZ for Enterprise (WES), where infrastructure, hosting, networking, model serving, storage, orchestration layers, or operational environments are provisioned or managed by the customer or customer-designated providers, the customer remains solely responsible for the operational availability, maintenance, performance, security, and uptime of such infrastructure and associated dependencies.
-Unless expressly stated otherwise in a separate written agreement, third-party provider SLAs shall govern all incidents attributable to such third-party systems or infrastructure dependencies.
+const termsContent = `WiiZ Platform | Terms and Conditions - WiiZ 2.5 (GA) 
+Last Updated: 30 Sep 2026
 
 
-5.3 WiiZ for Business (WBS)
-WiiZ for Business (“WBS”) is intended for businesses and organisations requiring a SaaS-based enterprise operational model.
-Hosting Structure
-•	Primary Hosting Region: United Arab Emirates (UAE) or India as per Customer Final Contract agreement
-•	Disaster Recovery (DR) Region: India
-Platform Characteristics
-Compared to the Starter Plan, WBS includes:
-•	Reduced compute restrictions than WiiZ for Developer;
-•	Organisation-prioritised orchestration queue handling;
-•	Dedicated organizational tenancy segregation and The primary account owner remains responsible for sub-tenancy or collaborator administration and usage governance;
-•	Extended execution flexibility.
-WBS SaaS Hosted Limits and Allocations
-•	Python Executor: No predefined execution limit currently applied
-•	File Storage: 25 GB per account
-•	Vector Database Allocation: 15 GB per account
-•	EvalOps and Audit Log Retention: 90 days
-Environment Provisioning
-WBS environments include:
-•	Test Environment
-•	Production Environment
-The Test Environment shall only be provisioned where the customer enters into a WiiZ Professional Services engagement agreement.
-
-5.3.1 WBS Production Environment Service Levels (SLAs)
-Severity Level	Description	Response Time	Resolution Target
-Priority 1 - Critical	Platform unavailable or major production impact	≤ 1 hour	4-8 hours (workaround)
-Priority 2 - High	Significant degradation affecting workflows	≤ 4 hours	1 business day
-Priority 3 - Medium	Functional issue with limited impact	≤ 1 business day	3-5 business days
-Priority 4 - Low - Service Requests	Informational or enhancement request	≤ 2 business days	Scheduled
-
-5.3.2 WBS Production Support Operating Model
-Tier 1 - Operational Support
-This tier addresses day-to-day operational issues and system health concerns.
-Includes:
-•	Incident intake and triage;
-•	Workflow execution errors;
-•	Tool invocation failures;
-•	Performance degradation alerts;
-•	Monitoring dashboard support.
-This tier focuses on operational stabilisation without architectural modification.
-Tier 2 - Platform and Infrastructure Support
-This tier focuses on platform integrity and configuration stability.
-Includes:
-•	Model serving optimisation;
-•	Orchestration scaling guidance;
-•	Performance tuning;
-•	Reasoning refinement;
-•	Integration troubleshooting.
-Tier 2 support operates in collaboration with infrastructure and DevOps teams.
-Tier 3 - Architectural and Strategic Support
-This tier supports strategic capability evolution.
-Includes:
-•	New node design advisory;
-•	Governance refinement;
-•	EvalOps maturity enhancement;
-•	Knowledge graph expansion strategy;
-•	Roadmap alignment workshops.
-This support structure positions Estrel AI Ltd as a strategic capability partner rather than solely a ticket-resolution provider.
-WBS SLA Disclaimer
-WBSTest and WBS Production SLAs, operational characteristics, limits, and components may vary based on final commercial agreements between organisations.
-Where not explicitly overridden through contractual agreement, the provisions stated within these Terms shall apply by default.
-Third-Party Infrastructure and Service Dependency Disclaimer
-Estrel AI Ltd provides the WiiZ 2.0 (Beta) Platform using a combination of internally managed services and third-party infrastructure, platform, orchestration, AI model, and cloud service providers (“Third-Party Providers”).
-Accordingly, users acknowledge and agree that certain components of the Platform may depend on:
-•	Cloud Service Providers (CSPs);
-•	Large Language Model (LLM) providers;
-•	AI model hosting providers;
-•	Infrastructure hosting providers;
-•	Networking and telecommunications providers;
-•	Third-party APIs and integrations;
-•	Customer-provisioned infrastructure or hosted environments;
-•	Customer Bring Your Own (BYO) model deployments;
-•	Customer-managed cloud or on-premises environments.
-Where any downtime, degradation, interruption, latency, performance limitation, security incident, unavailability, operational failure, or service disruption arises directly or indirectly from such Third-Party Providers or customer-managed infrastructure, the applicable service levels, warranties, uptime commitments, response obligations, and operational limitations of the relevant third party shall apply.
-In such circumstances:
-•	Estrel AI Ltd SLAs shall not apply to the affected third-party dependent components;
-•	Resolution timelines may remain dependent upon the respective third-party provider;
-•	Estrel AI Ltd shall use commercially reasonable efforts to coordinate, support, escalate, or assist in remediation activities where operationally feasible;
-•	Estrel AI Ltd shall not be liable for failures, outages, delays, degradation, inaccuracies, or interruptions attributable to third-party services or customer-managed infrastructure.
-For WiiZ for Enterprise (WES), where infrastructure, hosting, networking, model serving, storage, orchestration layers, or operational environments are provisioned or managed by the customer or customer-designated providers, the customer remains solely responsible for the operational availability, maintenance, performance, security, and uptime of such infrastructure and associated dependencies.
-Unless expressly stated otherwise in a separate written agreement, third-party provider SLAs shall govern all incidents attributable to such third-party systems or infrastructure dependencies.
-
-
-5.4 WiiZ for Enterprise (WES)
-WiiZ for Enterprise (“WES”) is intended for businesses and organisations requiring:
-•	On-premises deployment;
-•	Self-hosted infrastructure;
-•	Dedicated organizational tenancy segregation and The primary account owner remains responsible for sub-tenancy or collaborator administration and usage governance;
-•	Private infrastructure orchestration;
-•	Enterprise-controlled operational environments.
-Infrastructure Responsibility
-Infrastructure provisioning, hosting, management, scaling, networking, security hardening, monitoring, backup, and operational maintenance remain solely the responsibility of the customer.
-In this case Estrel AI Ltd provides Software platform-level support only for:
-•	Bug fixes;
-•	Minor enhancements;
-•	Platform operational guidance.
-
-5.4.1 WES Production Environment Service Levels (SLAs)
-Severity Level	Description	Response Time	Resolution Target
-Priority 1 - Critical	Platform unavailable or major production impact	≤ 1 hour	4-8 hours (workaround)
-Priority 2 - High	Significant degradation affecting workflows	≤ 4 hours	1 business day
-Priority 3 - Medium	Functional issue with limited impact	≤ 1 business day	3-5 business days
-Priority 4 - Low - Service Requests	Informational or enhancement request	≤ 2 business days	Scheduled
-
-5.4.2 WES Production Support Operating Model
-Tier 1 - Operational Support
-Includes:
-•	Incident intake and triage;
-•	Workflow execution errors;
-•	Tool invocation failures;
-•	Performance degradation alerts;
-•	Monitoring dashboard support.
-Tier 2 - Platform and Infrastructure Support
-Includes:
-•	Model serving optimisation;
-•	Orchestration scaling guidance;
-•	Performance tuning;
-•	Reasoning refinement;
-•	Integration troubleshooting.
-Tier 3 - Architectural and Strategic Support
-Includes:
-•	New node design advisory;
-•	Governance refinement;
-•	EvalOps maturity enhancement;
-•	Knowledge graph expansion strategy;
-•	Roadmap alignment workshops.
-WES SLA Disclaimer
-All WES environment SLAs, operational characteristics, limits, and components may vary based on final contractual agreements.
-Where not explicitly overridden through written agreement, these Terms shall apply by default.
-
-6. Credits, Usage Measurement, and Resource Consumption
-6.1 Credit-Based Usage Model
-Platform usage is measured through Credits.
-Credits are consumed based on workflow orchestration activity, iteration processing, AI responses, and platform execution behaviour.
-
-6.2 Workflow Credit Logic
-Standard Workflow Execution
-One (1) Credit shall be charged for each complete end-to-end workflow process execution.
-Workflow Iteration Processing
-Where workflows contain iterative execution behaviour, loops, recursive processing, or repeated iteration modes:
-•	One (1) additional Credit shall be charged for each iteration processed within the workflow.
-The total workflow Credit consumption shall therefore include:
-•	Base workflow execution Credits; and
-•	Iteration execution Credits.
-
-6.3 Intent Studio Credit Logic
-One (1) Credit shall be charged for every AI-generated response transaction occurring within Intent Studio.
-Credits are consumed per AI-generated outbound response irrespective of:
-•	Conversation success;
-•	Output quality;
-•	Completion state;
-•	User satisfaction.
-
-6.4 Future Credit Expansion
-Estrel AI Ltd reserves the right to introduce additional Credit-based charging structures for:
-•	WiiZ for Business user interfaces;
-•	Python Executor environments;
-•	EvalOps capabilities;
-•	Advanced orchestration tooling;
-•	Future enterprise capabilities.
-Such additions may be introduced through updated Beta Terms and Conditions or separate commercial agreements.
-
-6.5 Resource Limits
-Unless otherwise contractually agreed:
-Starter Plan
-•	File Storage: 5 GB
-•	Vector Database: 2 GB
-WBS Plan
-•	File Storage: 25 GB
-•	Vector Database: 15 GB
-Additional limits may be introduced or modified during the Beta phase.
-
-7. Billing, Payments, and Subscription Management
-7.1 Subscription Billing
-Paid plans are provided on recurring subscription terms.
-Billing cycles may include:
-•	Monthly billing;
-•	Annual billing;
-•	Custom enterprise commercial arrangements.
-7.2 Payment Authorisation
-By subscribing to paid plans, you authorise Estrel AI Ltd to:
-•	Process recurring subscription charges;
-•	Automatically debit payment methods;
-•	Process applicable taxes and commercial charges.
-7.3 Plan Modifications
-Estrel AI Ltd may:
-•	Modify pricing;
-•	Adjust Credits allocations;
-•	Introduce new commercial plans;
-•	Change operational characteristics;
-•	Modify support structures.
-Changes may occur during the Beta phase without obligation to preserve current structures.
-7.4 Non-Payment
-Failure to maintain valid payment arrangements may result in:
-•	Suspension of workflow execution;
-•	Suspension of Intent Studio transactions;
-•	Restriction of tenancy access;
-•	Data retention limitations.
-
-8. Acceptable Use and Platform Restrictions
-You agree not to:
-•	Violate applicable laws or regulations;
-•	Attempt to bypass Credits enforcement mechanisms;
-•	Reverse engineer the Platform;
-•	Introduce malicious code;
-•	Abuse orchestration systems;
-•	Misrepresent AI-generated outputs;
-•	Perform unauthorised security testing.
-You remain solely responsible for all workflows, outputs, prompts, and orchestration behaviour created within your tenancy.
-
-9. User Content, Data Handling, and Storage
-You retain ownership of your User Content.
-You acknowledge and agree that:
-•	The Platform remains in Beta;
-•	Certain operational controls remain under refinement;
-•	Data protection and governance mechanisms continue evolving;
-•	You should avoid uploading highly sensitive or regulated information unless contractually agreed.
-Estrel AI Ltd may:
-•	Store and process User Content for operational purposes;
-•	Use anonymised operational telemetry for platform improvement;
-•	Apply retention limits and operational restrictions.
-Data persistence during Beta is not guaranteed.
-
-10. Feedback and Platform Improvements
-Feedback provided during the Beta phase may be used by Estrel AI Ltd for:
-•	Platform enhancement;
-•	Feature development;
-•	Operational optimisation;
-•	Commercial evolution.
-All platform improvements derived from Beta feedback shall remain the exclusive property of Estrel AI Ltd.
-
-11. Intellectual Property Rights
-Estrel AI Ltd retains all rights, title, and interest in:
-•	The WiiZ platform;
-•	Orchestration engines;
-•	AI models;
-•	Governance layers;
-•	EvalOps systems;
-•	Platform architecture;
-•	APIs and integrations.
-Except for the limited usage rights granted under these Terms, no ownership rights are transferred to users.
-
+1. Agreement and Definitions
+These Terms govern use of the commercially available WiiZ Platform operated by Estrel AI Ltd (DIFC, Dubai, UAE). “Platform” includes WiiZ for Developer, WiiZ for Business (WBS), WiiZ for Enterprise (WES), supported releases, APIs, orchestration, Intent Studio, EvalOps, guardrails, integrations and related services. “Customer” means the subscribing individual or organisation; “Authorised User” means a person permitted by Customer; “Order Form” means an accepted subscription, proposal or executed commercial schedule; “Customer Content” means information submitted or generated through Customer’s use of the Platform. A signed agreement or Order Form prevails over conflicting general Terms to the extent expressly stated.
+2. Commercial Availability and Change Management
+WiiZ is offered as a commercially available service rather than a Beta programme. Estrel AI may maintain, improve, patch and evolve the Platform. We will use reasonable efforts to give advance notice of material changes that substantially reduce contracted core functionality, except where urgent security, legal or operational changes are necessary. Preview or experimental features, if separately labelled, may be subject to supplemental terms; they do not change the GA status of the core Platform.
+3. Eligibility and Account Administration
+Users must have legal capacity and, where acting for an organisation, authority to bind that organisation. Customers are responsible for authorised-user provisioning, appropriate permissions, credential protection, lawful usage and activity under their accounts, except to the extent caused by Estrel AI’s breach of its obligations.
+4. Plans, Deployment and Entitlements
+WiiZ for Developer is a shared SaaS offering intended for developers; WiiZ for Business is organisational SaaS; WiiZ for Enterprise supports customer-hosted, private or on-premises deployment subject to contract. Plan-specific features, permitted users, compute, storage, vector database, environments, retention, service windows and limits are those stated in the Order Form or published plan schedule. Historical allocations in the Beta terms (Developer: 5 GB files, 2 GB vector database, 120-second Python execution; WBS: 25 GB files, 15 GB vector database; 90-day EvalOps/audit logs) are not automatically represented as current GA entitlements and require product confirmation before publication.
+5. Fees, Billing and Resource Usage
+Subscription fees, billing cycle, taxes, renewal, payment terms and any additional consumption charges are set out in the applicable Order Form or published checkout terms. WiiZ Credits are not the default commercial billing unit. Model usage, tokens, infrastructure, storage, API calls or other metered resources may be subject to documented limits or separately agreed charges. Any overage or new charge requires the disclosure and authorisation specified in the applicable agreement. Price changes to an active committed term require contractual authority and applicable notice; non-payment may result in suspension following notice and an opportunity to cure where commercially and legally appropriate.
+6. Service Levels and Support
+6.1 Support Scope. Estrel AI provides incident intake, triage, troubleshooting and platform-level remediation for supported WiiZ functionality, subject to the subscribed plan, agreed support hours, and the applicable Order Form or support schedule. Professional services, new integrations, custom development, workflow redesign and strategic advisory are not included unless expressly contracted.
+6.2 Incident Classification and Initial Response Targets. P1 Critical: platform unavailable or material production interruption — initial response within 1 hour; target workaround 4–8 hours. P2 High: significant degradation affecting important workflows — initial response within 4 hours; target resolution 1 business day. P3 Medium: limited-impact functional issue — initial response within 1 business day; target resolution 3–5 business days. P4 Low / service request: informational, minor or enhancement request — initial response within 2 business days; scheduling by agreement. These are historical baseline targets carried forward for review; the signed support schedule must confirm coverage hours, time zone, exclusions and whether targets are binding.
+6.3 Support Tiers. Tier 1 addresses incident intake, execution errors, tool failures and dashboard or operational issues. Tier 2 addresses platform configuration, orchestration performance, supported model-serving and integration troubleshooting. Tier 3 covers specialist architectural escalation and product defects; strategic design, new nodes, governance workshops and roadmap advisory require separate agreement unless included in the Order Form.
+6.4 Availability and Maintenance. Any uptime percentage, measurement window, maintenance exclusion, service-credit remedy, disaster-recovery objective or resolution guarantee applies only if stated in an executed SLA. Estrel AI may perform scheduled maintenance with reasonable advance notice where practicable and emergency maintenance when necessary for security or service integrity.
+6.5 Customer-Hosted and Third-Party Dependencies. For customer-managed or on-premises deployments, the customer is responsible for its infrastructure, networking, operating systems, backups, disaster recovery and third-party services unless otherwise agreed. Estrel AI remains responsible for its expressly contracted software support obligations and reasonable incident coordination. Third-party dependency does not automatically exclude obligations arising from Estrel AI’s own acts or omissions.
+6.6 Reporting and Escalation. Customers should report incidents through the designated support channel with severity, impact, affected tenancy, reproduction steps and relevant logs, excluding unnecessary secrets or personal data. Estrel AI may reclassify severity reasonably based on verified impact and will communicate material status changes through the agreed support channel.
+7. Responsibility for Third-Party and Customer Systems
+The Platform may rely on cloud, model, networking, API and customer-selected providers. Estrel AI is responsible for its contracted services and reasonable coordination of incidents, but does not control customer-managed infrastructure or independent third-party systems. Customers are responsible for hosting, networking, backups, hardening and availability of their WES environments unless a written managed-services agreement assigns those tasks to Estrel AI. Third-party dependency does not automatically relieve Estrel AI of its own contractual or non-excludable legal duties.
+8. Acceptable Use
+Customers and users must not violate law; compromise security; introduce malicious code; bypass access, billing or rate limits; reverse engineer except as law permits; conduct unauthorised testing; infringe others’ rights; or use the Platform for deceptive or harmful conduct. Customers are responsible for configuring appropriate approvals and reviewing consequential automated actions.
+9. Customer Content, Ownership and Data Processing
+Customer retains its rights in Customer Content. Customer grants Estrel AI a limited right to host, process, transmit and display that content solely to deliver the contracted service, provide support as authorised, protect security and comply with law. Estrel AI retains rights in its pre-existing platform, software, methods and improvements, excluding Customer Content. Personal data is handled under the Privacy Policy and applicable DPA. Data export and deletion at expiry or termination follow the agreed offboarding schedule.
+10. AI Output and Human Oversight
+AI-generated outputs can be inaccurate, incomplete, biased or outdated. Customer must evaluate fitness for its intended use, validate material results and apply appropriate human review and approval before high-impact legal, medical, financial, employment, safety-critical or regulated decisions or external actions. No provision here overrides obligations Estrel AI expressly accepts under a signed statement of work or applicable law.
+11. Intellectual Property and Feedback
+Estrel AI and its licensors retain ownership of the WiiZ Platform, software, orchestration, EvalOps and documentation. Customer receives a limited, non-exclusive, non-transferable right to use the contracted services during the subscription term. Customer may provide feedback voluntarily; Estrel AI may use feedback to improve its products without obtaining rights to Customer Content or confidential information beyond those expressly granted.
 12. Confidentiality
-Users agree to maintain confidentiality regarding:
-•	Non-public platform architecture;
-•	Operational structures;
-•	Commercial information;
-•	Roadmaps;
-•	Security mechanisms;
-•	Beta platform behaviour.
-Confidentiality obligations survive termination of access.
+Each party shall protect the other’s non-public technical, commercial, security and business information using reasonable care, use it only for the agreed purpose and disclose it only to personnel and advisers with a need to know under appropriate confidentiality obligations. Exceptions apply to information already public, independently developed, lawfully received or required to be disclosed by law. Confidentiality obligations survive termination for the period specified in the agreement, and trade secrets remain protected as applicable law requires.
+13. Security, Privacy and Compliance
+13.1 Security Programme. Estrel AI will maintain risk-appropriate technical and organisational safeguards for WiiZ-managed services, including access management, authentication, least-privilege permissions, security logging, vulnerability handling, change controls and incident-response processes. Specific certifications or control frameworks are binding only where expressly identified in the Order Form or an incorporated security schedule.
+13.2 Identity, Roles and Governance. WiiZ supports organisational administration and role-based permission structures as configured and available in the contracted deployment. Customers are responsible for approving users, assigning permissions, securing identity-provider integrations, reviewing access periodically and establishing separation of duties for sensitive actions.
+13.3 Agentic AI Governance. Customers control their workflow objectives, authorised tools, data sources, permissions, approval thresholds and use of human-in-the-loop review. WiiZ governance features may include guardrails, evaluation workflows (EvalOps), execution visibility, audit records and monitoring, according to subscribed functionality. Availability of any particular safeguard must be verified against the contracted configuration; such features do not eliminate hallucinations or guarantee compliant outcomes.
+13.4 AI Models and Integrations. Customers are responsible for selecting and authorising external models, connectors and data destinations where customer-configured. Applicable provider terms, data-transfer conditions and deployment-specific responsibilities shall be documented in the relevant agreement. Estrel AI will not represent that every third-party model or integration is independently certified or controlled by Estrel AI.
+13.5 Security Incidents. Each party will notify the other of confirmed incidents affecting the other party’s protected information as required by applicable law and the applicable DPA or security schedule, cooperate reasonably in investigation and mitigation, and preserve relevant records consistent with legal and contractual requirements. Specific notification deadlines must be set in the DPA or signed security schedule.
+13.6 Privacy, Data Handling and Retention. Personal data processing is governed by the WiiZ Privacy Policy and, where applicable, an executed Data Processing Agreement. Customer Content remains the customer’s property. Retention periods, deletion/export procedures, approved processing locations, subprocessor commitments and any regulated-data restrictions are governed by the applicable contract and data schedules.
+13.7 Shared Responsibility. Estrel AI is responsible for controls within the WiiZ-managed service boundary; the customer is responsible for its business decisions, source-data lawfulness, user entitlements, customer-hosted environments and lawful use of AI outputs. Neither party is relieved of its own statutory or expressly agreed contractual duties.
+13.8 Audit and Evidence. Security documentation, audit evidence and customer assurance reviews may be provided subject to reasonable confidentiality, security and commercial arrangements. No unrestricted right to inspect production systems, source code or other customers’ data is granted by these Terms.
+14. Warranties and Disclaimers
+Estrel AI warrants that it will provide the contracted Platform with reasonable skill and care and materially in accordance with applicable documentation during the subscription term. Customer will notify Estrel AI of material nonconformities and permit reasonable remediation. Except for express warranties and rights that cannot legally be excluded, other implied warranties are disclaimed to the extent permitted by law. AI output accuracy, uninterrupted availability and third-party service performance are not guaranteed absent express written commitments.
+15. Limitation of Liability — Legal Review Required
+PROPOSED NEGOTIATION BASELINE: Subject to applicable law and negotiated exceptions, each party’s aggregate liability arising under the agreement is limited to fees paid or payable for the affected services during the 12 months preceding the event giving rise to the claim. Neither party is liable for indirect or consequential loss, lost profits or lost business opportunity, except where prohibited by law. The parties should separately negotiate exclusions or higher caps for fraud, wilful misconduct, confidentiality breaches, data-protection liabilities, intellectual-property infringement, unpaid fees and indemnities. This clause is a draft commercial position, not a representation of agreed WiiZ policy; DIFC-qualified counsel must approve it before release.
+16. Term, Suspension and Termination
+Subscriptions commence and renew as stated in the Order Form or checkout terms. Either party may terminate for material breach not cured within the agreed notice period, or as otherwise expressly provided. Estrel AI may suspend access to address credible security threats, unlawful use or overdue undisputed fees, using reasonable notice where practicable. On termination, access ends and export, retention and deletion follow the agreed offboarding terms; accrued fees and surviving provisions remain effective.
+17. Governing Law and Disputes
+Unless an executed agreement provides otherwise, these Terms are governed by the laws of the Dubai International Financial Centre (DIFC), and the DIFC Courts have exclusive jurisdiction, subject to mandatory applicable law.
+18. General
+These Terms and the applicable Order Form, DPA and incorporated schedules form the agreement. Invalid provisions are severable. Neither party is responsible for delay due to events beyond reasonable control, subject to mitigation and notice. Assignment, notices, subcontracting and amendment rules are governed by the signed agreement or, absent one, by applicable law and written notice provisions.
+19. Acceptance and Contact
+By accepting an Order Form, registering an account or using the Platform where legally sufficient, Customer accepts these Terms. Estrel AI Ltd, 102, First Floor, Innovation One Building, Dubai International Financial Centre (DIFC), Dubai, United Arab Emirates. Website: https://www.wiiz.it`;
 
-13. Data Privacy and Security
-The Platform remains a Beta environment.
-Accordingly:
-•	Security controls continue evolving;
-•	Operational safeguards continue maturing;
-•	Certain compliance capabilities may not yet be fully implemented.
-You remain responsible for ensuring lawful processing of all uploaded data.
-Estrel AI Ltd does not warrant compliance with any specific regulatory framework unless expressly agreed in writing.
+const privacyContent = `WiiZ Platform | Privacy Policy
+Version WiiZ 2.5 (GA)
+Last Updated: 30 September 2026
 
-14. Service Levels and Operational Support
-14.1 Scope
-Service levels apply to WiiZ-managed operational capabilities including:
-•	Vector databases;
-•	Relational databases;
-•	Embedding models;
-•	Reasoning systems;
-•	EvalOps tooling;
-•	Guardrail systems;
-•	Speech and vision services.
-14.2 Beta Availability
-The Platform is provided on a commercially reasonable best-effort basis during Beta.
-No guaranteed uptime percentages apply unless contractually agreed.
-14.3 No Service Credits
-Unless explicitly stated in enterprise agreements:
-•	Downtime credits;
-•	Penalty structures;
-•	Refund obligations
-shall not apply during the Beta phase.
+1. Introduction and Scope
+Estrel AI Ltd (DIFC, Dubai, UAE) (“Estrel AI”, “we”) provides the WiiZ Platform, including WiiZ for Developer, WiiZ for Business, WiiZ for Enterprise, hub.wiiz.it, wbs.wiiz.it, wiiz.it, associated APIs, Intent Studio, orchestration, EvalOps, execution environments, integrations and support services. This Privacy Policy describes our handling of personal data relating to visitors, users, developers, customer administrators and authorised users. It should be read with the WiiZ Terms and Conditions, Cookie Policy and applicable customer agreements.
+2. Applicable Law and Roles
+We process personal data subject to applicable law, including DIFC Data Protection Law No. 5 of 2020 where applicable. For account, billing, website and service administration information, Estrel AI may act as a controller. For customer-provided content processed on a customer’s documented instructions, Estrel AI ordinarily acts as a processor or service provider, subject to the applicable agreement and data processing addendum (DPA). Customers remain responsible for determining lawful purposes and instructions for their own data.
+3. Information We Collect
+Information provided by users may include names, business contact information, organisation, job role, credentials or authentication identifiers, billing records, support communications, uploaded content, prompts, workflow configurations and EvalOps submissions. Automatically collected information may include IP address, device and browser details, session events, API metadata, workflow telemetry, performance logs, security events, approximate location and website interactions. We collect only information reasonably necessary for identified purposes.
+4. Analytics, Cookies and Tracking
+We may use Google Analytics, Google Tag Manager, gtag.js and operational monitoring tools, where deployed, for website analytics, diagnostics, security and service improvement. Non-essential cookies and tracking will be subject to consent or other lawful requirements where applicable. The separate Cookie Policy should identify categories, providers, retention and available controls. Analytics configurations and actual deployment must be verified before publication.
+5. Sensitive and Regulated Information
+Customers must not submit special-category, health, financial credentials, government-regulated or similarly restricted data unless the applicable agreement, lawful basis, authorised deployment and safeguards expressly permit it. Where authorised, such information is handled according to the applicable DPA, security schedule and customer instructions. This provision does not exclude statutory responsibilities that cannot lawfully be excluded.
+6. Purposes and Lawful Bases
+We use personal data to provide and secure the Platform; authenticate users; administer accounts, tenancy and subscriptions; execute requested AI workflows; support users; maintain logs and auditability; detect fraud and misuse; manage billing; improve reliability and performance; and comply with law. Applicable lawful bases may include contract, legitimate interests, legal obligation and consent, depending on the processing activity. Where we rely on legitimate interests, we assess those interests against individuals’ rights.
+7. AI Processing and Model Providers
+Prompts, inputs, outputs, tool calls, workflow data and telemetry may be processed by WiiZ orchestration services and configured AI model or integration providers to deliver customer-requested functions. Processing location and provider selection depend on deployment architecture and customer configuration. Customer content will not be used to train Estrel AI general-purpose models or shared with model providers for their independent training unless expressly authorised under the applicable contract and supported by the relevant provider configuration. This commitment must be operationally verified before publication.
+8. Enterprise Tenancy and Access
+Customer administrators may provision users, set permissions, view relevant activity and manage organisation data within the functions available to their tenancy. Customers control their authorised users and instructions; Estrel AI administers its own service operations. Access to content and logs is restricted according to role and operational necessity, subject to deployment configuration and customer agreements.
+9. Sharing and Subprocessors
+We do not sell personal data. We may disclose it to hosting, AI model, authentication, monitoring, analytics, payment and support providers; professional advisers; authorised affiliates; customers’ administrators; and competent authorities where lawful. We use appropriate contractual and organisational safeguards. A current subprocessor list and notification/change procedure should be published or provided under the DPA.
+10. International Transfers and Data Residency
+WiiZ services may involve processing in the UAE, India or other authorised regions, subject to the contracted deployment and configured providers. International transfers will use lawful transfer mechanisms and safeguards where required. Contractually agreed residency requirements take precedence over general descriptions in this Policy. Disaster recovery arrangements must be confirmed per service tier and customer agreement.
+11. Retention, Export and Deletion
+We retain personal data only as needed for the purposes described, contractual requirements, security, dispute handling and legal obligations. Account, support, billing, telemetry, audit and customer-content records may have different retention periods. The existing baseline for certain EvalOps and audit logs is approximately 90 days unless the applicable plan or agreement states otherwise; this is not a universal retention promise. On termination, customer data export, deletion, backups and legal holds follow the applicable agreement and documented retention schedule. Publish a verified schedule before GA launch.
+12. Security and Incidents
+We implement proportionate technical and organisational controls for authentication, access management, monitoring, incident response, infrastructure protection and auditability, with measures dependent on the contracted deployment. No system is risk-free. Security incidents involving personal data will be assessed and notified to customers, regulators and affected individuals where and within the timeframes required by applicable law and agreement. Specific controls and notification windows should be stated in the security schedule/DPA, not assumed here.
+13. Individual Rights
+Subject to applicable law, individuals may request access, correction, erasure, restriction, objection, portability or withdrawal of consent. We may verify identity and may refer requests concerning customer-controlled content to the relevant customer controller. Requests can be sent to support@wiiz.it. Individuals may also contact the relevant data protection authority where legally entitled.
+14. Third-Party Integrations
+Customer-selected integrations and external providers may have independent privacy practices and contractual terms. Customers should assess such services before enabling them. Estrel AI remains responsible for obligations that apply to its own processing and cannot disclaim non-excludable legal duties.
+15. Children
+WiiZ is intended for professional and organisational use and is not directed at persons under 18. If we become aware of unauthorised child personal data, we will assess and take appropriate steps in accordance with applicable law and customer instructions.
+16. Policy Updates
+We may update this Policy to reflect changes in processing, law or services. We will publish the revised version and effective date, and provide additional notice where required by law or contract. Material changes will not retrospectively override agreed customer data-processing obligations.
+17. Contact
+Estrel AI Ltd, 102, First Floor, Innovation One Building, Dubai International Financial Centre (DIFC), Dubai, United Arab Emirates. Website: https://www.wiiz.it`;
 
-15. AI Output Responsibility
-You acknowledge that:
-•	AI outputs may be inaccurate, incomplete, outdated, biased, or misleading;
-•	Human review and validation remain mandatory;
-•	Outputs must not be solely relied upon for legal, medical, financial, safety-critical, or regulatory decisions.
-You remain solely responsible for all reliance placed upon Platform outputs.
+const cookieContent = `Cookie Policy – WiiZ
 
-16. Disclaimers and No Warranties
-To the maximum extent permitted by applicable law, the Platform is provided strictly on an “as is” and “as available” basis.
-Estrel AI Ltd disclaims all warranties including:
-•	Merchantability;
-•	Fitness for a particular purpose;
-•	Non-infringement;
-•	Output accuracy;
-•	Availability guarantees;
-•	Operational continuity.
-The Platform may:
-•	Experience outages;
-•	Produce inaccurate outputs;
-•	Undergo operational changes;
-•	Experience degraded performance;
-•	Be modified or discontinued without notice.
-
-17. Limitation of Liability
-As the system is currently in Beta No Liabilities shall apply on Estrel AI Ltd at any time of the engagement:
-•	Estrel AI Ltd shall not be liable for indirect, incidental, special, or consequential damages;
-•	Liability for data loss, operational interruption, workflow failure, or AI decision outcomes is excluded;
-•	No Aggregate liability shall apply on Estrel AI Ltd.
-
-18. Governing Law and Jurisdiction
-These Terms shall be governed by the laws of the Dubai International Financial Centre (DIFC).
-The DIFC Courts shall possess exclusive jurisdiction over disputes arising under these Terms.
-
-19. Miscellaneous
-19.1 Entire Agreement
-These Terms constitute the complete agreement governing use of the Platform.
-19.2 Assignment
-Users may not assign rights under these Terms without prior written consent.
-19.3 Severability
-Invalid provisions shall not affect the enforceability of remaining provisions.
-19.4 Force Majeure
-Estrel AI Ltd shall not be liable for delays or failures arising from events beyond reasonable control.
-
-20. Acceptance
-By accessing or using the Platform, you acknowledge that:
-•	You have read and understood these Terms;
-•	You agree to be bound by these Terms;
-•	The Platform remains a Beta service;
-•	Platform behaviour, Credits structures, operational limits, and commercial models may evolve during the Beta phase;
-•	Participation remains voluntary and at your own risk.
-If you do not agree to these Terms, you must not access or use the Platform.
-`;
-
-const privacyContent = `Privacy Policy - WiiZ 2.0 (Beta)
-Policy Version: 2.0
-Last Updated: 14 May 2026
+Policy Version: 2.5 (GA)
+Policy Owner: Estrel AI Ltd
 
 1. Introduction
-Estrel AI Ltd ("Estrel AI", "we", "us", or "our"), a company incorporated in the Dubai International Financial Centre (DIFC), is committed to protecting personal data and respecting user privacy in accordance with applicable data protection laws and industry-aligned governance standards.
-This Privacy Policy explains how Estrel AI Ltd collects, processes, stores, uses, transfers, discloses, and protects personal data in connection with:
-•	WiiZ 2.0 (Beta);
-•	WiiZ for Developer;
-•	WiiZ for Business (WBS);
-•	WiiZ for Enterprise (WES);
-•	https://hub.wiiz.it;
-•	https://wbs.wiiz.it;
-•	www.wiiz.it;
-•	associated APIs, orchestration systems, Intent Studio, EvalOps tooling, Python execution environments, integrations, support channels, and related services (collectively, the “Platform”).
-This Privacy Policy applies to:
-•	Website visitors;
-•	Platform users;
-•	Organisational customers;
-•	Enterprise customers;
-•	Developers;
-•	Beta programme participants;
-•	Authorised users accessing the Platform through organisational or enterprise tenancies.
-This Privacy Policy should be read together with:
-•	WiiZ 2.0 (Beta) Terms and Conditions;
-•	WiiZ Cookie Policy;
-•	Applicable contractual agreements executed between Estrel AI Ltd and customers.
 
-2. Regulatory and Legal Framework
-Estrel AI Ltd operates within the Dubai International Financial Centre (DIFC) and processes personal data in accordance with:
-•	DIFC Data Protection Law No. 5 of 2020;
-•	Applicable DIFC regulations and guidance;
-•	Contractual privacy obligations;
-•	Commercially reasonable data governance and security practices.
-Where personal data is processed outside the DIFC or UAE, Estrel AI Ltd implements commercially reasonable safeguards appropriate to the nature of the processing activities and operational infrastructure.
+This Cookie Policy explains how Estrel AI Ltd (“Estrel AI”, “we”, “us”, or “our”), a company incorporated in the Dubai International Financial Centre (DIFC), uses cookies, tracking technologies, and similar data collection mechanisms in connection with:
 
-3. Beta Nature of the Platform
-WiiZ 2.0 currently operates in a Beta (pre-General Availability) environment.
-Accordingly:
-•	Certain operational controls, orchestration systems, analytics mechanisms, governance layers, and security processes remain under active development and refinement;
-•	Platform behaviour, orchestration logic, AI workflows, analytics systems, and operational telemetry mechanisms may evolve during the Beta phase;
-•	Certain operational processes may be modified, interrupted, reset, migrated, refined, or updated as part of platform improvement activities;
-•	Certain governance and compliance controls may continue maturing throughout the Beta lifecycle.
-Although commercial subscription plans are available, the Platform remains a Beta environment intended for continuous improvement, controlled adoption, operational validation, scalability testing, and feature evolution.
+The WiiZ Platform;
 
-4. Categories of Personal Data We Collect
-4.1 Information Provided Directly by Users
-We may collect personal data voluntarily submitted by users including:
-•	Full name;
-•	Email address;
-•	Organisation or company name;
-•	Professional designation or role;
-•	Contact details;
-•	Authentication credentials and account registration information;
-•	Subscription and billing information;
-•	Support requests and operational communications;
-•	Feedback submissions;
-•	Uploaded files and operational content;
-•	Workflow configurations and orchestration data;
-•	Intent Studio prompts and interactions;
-•	EvalOps-related submissions;
-•	User-generated operational content.
+WiiZ for Business (WBS);
 
-4.2 Information Collected Automatically
-When users access the Platform or associated websites, certain information may be collected automatically including:
-•	IP address;
-•	Browser type and version;
-•	Device identifiers;
-•	Operating system information;
-•	Session identifiers;
-•	Platform interaction events;
-•	Workflow execution telemetry;
-•	API interaction metadata;
-•	Diagnostic and performance logs;
-•	Infrastructure monitoring data;
-•	Security events and authentication logs;
-•	Platform navigation behaviour;
-•	Approximate geographic region;
-•	Referral and session activity information.
+WiiZ for Enterprise (WES);
 
-4.3 Analytics and Event Telemetry
-The Platform may utilise analytics and telemetry technologies including:
-•	Google Analytics;
-•	Google Tag Manager;
-•	Google Global Site Tag (gtag.js);
-•	Infrastructure monitoring systems;
-•	Operational telemetry services;
-•	Usage analytics tools;
-•	Security and monitoring platforms.
-These systems may capture operational and usage-related events including:
-•	Page visits and navigation behaviour;
-•	Feature interactions;
-•	Workflow execution behaviour;
-•	Intent Studio usage patterns;
-•	Session activity;
-•	User interaction telemetry;
-•	Platform performance metrics;
-•	Reliability and operational diagnostics.
-These analytics and telemetry systems are used for:
-•	Platform optimisation;
-•	Security and operational monitoring;
-•	Product improvement;
-•	Infrastructure reliability;
-•	Usage analysis;
-•	Beta programme refinement;
-•	Commercial and operational analytics.
+https://hub.wiiz.it;
 
-4.4 Sensitive and Restricted Data
-Unless expressly authorised through separate contractual agreements, users should avoid uploading or processing:
-•	Special category personal data;
-•	Health information;
-•	Government-regulated data;
-•	Financial account credentials;
-•	Authentication secrets or passwords;
-•	Highly confidential enterprise datasets;
-•	Regulated sector-specific information.
-Submission of such information remains solely at the user's discretion and risk.
-Estrel AI Ltd disclaims responsibility for prohibited or unauthorised sensitive data uploaded in violation of this Policy.
+https://wbs.wiiz.it;
 
-5. How We Use Personal Data
-Estrel AI Ltd may process personal data for the following purposes:
-•	Operating and administering the Platform;
-•	Providing orchestration and AI execution capabilities;
-•	Managing subscriptions, accounts, and tenancy structures;
-•	Enabling workflow orchestration functionality;
-•	Supporting Intent Studio interactions;
-•	Managing customer onboarding and operational provisioning;
-•	Providing technical and operational support;
-•	Monitoring platform health and infrastructure reliability;
-•	Detecting abuse, fraud, misuse, or security incidents;
-•	Supporting analytics and telemetry processing;
-•	Improving platform functionality and orchestration performance;
-•	Supporting EvalOps processing and operational governance;
-•	Managing billing and commercial operations;
-•	Complying with legal, regulatory, contractual, and governance obligations;
-•	Supporting Beta programme enhancement and operational maturity.
-We do not intentionally use personal data for materially incompatible purposes unless otherwise permitted by law or contractually authorised.
+https://www.wiiz.it;
 
-6. Legal Basis for Processing
-Where applicable under relevant laws, Estrel AI Ltd processes personal data on one or more of the following legal bases:
-•	Performance of contractual obligations;
-•	Legitimate business interests;
-•	Operational and security requirements;
-•	Compliance with legal obligations;
-•	Consent, where required;
-•	Protection of platform integrity, operational infrastructure, users, and services.
-Legitimate interests may include:
-•	Platform optimisation;
-•	Operational governance;
-•	Security monitoring;
-•	Abuse prevention;
-•	Infrastructure reliability;
-•	Product enhancement;
-•	Usage analytics;
-•	Beta programme refinement.
+Associated websites, applications, interfaces, and related services (collectively, the “Platform”).
 
-7. Cookies and Tracking Technologies
-The Platform uses cookies and related technologies as described in the WiiZ Cookie Policy.
-These technologies may support:
-•	Session continuity and authentication;
-•	Security and fraud prevention;
-•	Workflow persistence;
-•	Operational analytics;
-•	Event telemetry;
-•	Platform performance optimisation;
-•	Product improvement and Beta analysis.
-The Platform may implement Google tags and analytics technologies including gtag.js for event capture, telemetry analysis, and platform usage optimisation.
-Users may manage cookies through browser settings or applicable consent mechanisms.
-Disabling certain cookies may impact platform functionality, session continuity, workflow behaviour, or analytics visibility.
+This Cookie Policy should be read together with the WiiZ Terms and Conditions and Privacy Policy, as well as any applicable contractual agreements between Estrel AI Ltd and its customers.
 
-8. AI Processing and Operational Telemetry
-Users acknowledge that prompts, orchestration inputs, workflow configurations, execution telemetry, Intent Studio interactions, and operational metadata may be processed through AI systems and orchestration engines to provide requested services.
-Operational telemetry and orchestration metadata may be processed for:
-•	Workflow execution;
-•	Platform reliability;
-•	Infrastructure monitoring;
-•	Error detection and remediation;
-•	EvalOps processing;
-•	Security analysis;
-•	Performance optimisation;
-•	Operational governance;
-•	Product enhancement and Beta refinement.
-Certain telemetry data may be aggregated, anonymised, or operationally analysed for analytics and service improvement purposes.
+The use of cookies and similar technologies is subject to applicable data protection laws, regulatory requirements, customer deployment configurations, and user consent requirements.
 
-9. Organisational and Enterprise Tenancy Structures
-Where the Platform is accessed through organisational or enterprise tenancy structures:
-•	Organisational administrators may possess administrative visibility and operational management capabilities relating to authorised users;
-•	Organisations may manage user provisioning, permissions, tenancy governance, and operational controls;
-•	Enterprise customers remain responsible for lawful internal use of the Platform;
-•	Estrel AI Ltd operates independently as the platform provider unless otherwise contractually agreed.
-The primary account owner may remain responsible for collaborator administration, sub-tenancy governance, and organisational access management.
+2. What Are Cookies?
 
-10. Data Sharing and Disclosure
-Estrel AI Ltd does not sell personal data.
-Personal data may be shared in limited circumstances including:
-•	Infrastructure hosting providers;
-•	Cloud and platform service providers;
-•	Analytics and telemetry providers;
-•	Authentication and identity providers;
-•	Security, monitoring, and anti-abuse providers;
-•	Professional advisers and auditors;
-•	Legal or regulatory authorities;
-•	Corporate affiliates or restructuring entities;
-•	Enterprise customers where organisational tenancy structures apply.
-All sharing activities are subject to commercially reasonable operational, contractual, or legal safeguards where appropriate.
+Cookies are small text files placed on a user's browser, device, or system when accessing a website or application.
 
-11. International Data Transfers
-The Platform may operate across multiple jurisdictions including:
-•	United Arab Emirates (UAE);
-•	India;
-•	Additional authorised infrastructure regions utilised by operational providers.
-Personal data may therefore be transferred to or processed outside the DIFC or UAE.
-Where applicable, Estrel AI Ltd implements commercially reasonable safeguards intended to protect transferred personal data.
+Cookies and similar technologies may be used to:
 
-12. Data Retention
-Personal data is retained only for as long as reasonably necessary to:
-•	Provide the Platform and related services;
-•	Fulfil contractual obligations;
-•	Support operational and security requirements;
-•	Maintain auditability and governance;
-•	Comply with legal obligations;
-•	Support Beta platform refinement and infrastructure analysis.
-During the Beta phase:
-•	Data retention periods may evolve;
-•	Certain operational data may be reset, anonymised, archived, migrated, or deleted;
-•	Telemetry and analytics information may be retained for operational optimisation and product improvement purposes.
-Unless otherwise contractually agreed:
-•	EvalOps and audit logs may be retained for approximately ninety (90) days depending on service tier, infrastructure allocation, and operational requirements.
+Remember user preferences;
 
-13. Data Security
-Estrel AI Ltd implements commercially reasonable technical and organisational measures intended to protect personal data including measures relating to:
-•	Authentication;
-•	Access control;
-•	Infrastructure security;
-•	Operational monitoring;
-•	Incident management;
-•	Governance and auditability;
-•	Security event analysis.
-However:
-•	No system can be guaranteed fully secure;
-•	The Platform remains in Beta;
-•	Certain security mechanisms continue evolving during the Beta phase.
-Users acknowledge that use of AI orchestration platforms involves inherent operational and technological risks.
+Maintain authenticated sessions;
 
-14. User Rights
-Subject to applicable law, users may possess rights including:
-•	Access to personal data;
-•	Correction of inaccurate information;
-•	Deletion requests;
-•	Restriction of processing;
-•	Objection to certain processing activities;
-•	Withdrawal of consent where applicable;
-•	Data portability where legally required.
-Requests may be submitted using the contact information below.
-Estrel AI Ltd may require identity verification before responding to requests.
-Certain rights may be restricted where retention or processing is required for:
-•	Security;
-•	Legal compliance;
-•	Operational governance;
-•	Platform integrity;
-•	Contractual obligations;
-•	Legitimate business interests.
+Enable platform functionality;
 
-15. Third-Party Services and Integrations
-The Platform may integrate with third-party systems including:
-•	Cloud infrastructure providers;
-•	AI model providers;
-•	Authentication systems;
-•	Analytics providers;
-•	Enterprise integrations;
-•	External APIs and connectors.
-Estrel AI Ltd is not responsible for the independent privacy practices of third-party services operating outside the Platform.
-Users should review applicable third-party privacy policies where relevant.
+Improve platform performance and usability;
 
-16. Children's Privacy
-The Platform is not intended for individuals under eighteen (18) years of age.
-Estrel AI Ltd does not knowingly collect personal data from children.
-Where unauthorised data relating to minors is identified, Estrel AI Ltd may delete such information.
+Support security and fraud prevention;
 
-17. Changes to This Privacy Policy
-Estrel AI Ltd reserves the right to modify or update this Privacy Policy at any time.
-Updated versions may be published through:
-•	www.wiiz.it;
-•	Platform interfaces;
-•	Operational communications;
-•	Organisational notices.
-Continued use of the Platform following publication of updates constitutes acceptance of the revised Privacy Policy.
+Understand feature adoption and user interactions;
 
-18. Contact Information
-For privacy-related questions, requests, or concerns, users may contact:
+Support service reliability and operational monitoring.
+
+Cookies may be classified as:
+
+Session Cookies: Temporary cookies generally deleted when a browser session ends.
+
+Persistent Cookies: Cookies retained until their specified expiry date or manual deletion.
+
+First-Party Cookies: Cookies placed directly by the Platform.
+
+Third-Party Cookies: Cookies placed by authorised external service providers or integrated services.
+
+Similar technologies may include browser local storage, session storage, tracking pixels, tags, and other device-based identifiers.
+
+3. Types of Cookies We Use
+
+3.1 Strictly Necessary Cookies
+
+Strictly necessary cookies enable essential Platform functionality, security, and service delivery.
+
+These may support:
+
+Authentication and login session management;
+
+Identity and access management;
+
+Session integrity;
+
+Security and fraud prevention;
+
+Load balancing;
+
+Platform stability and routing;
+
+API session continuity;
+
+Infrastructure integrity;
+
+Cookie consent and preference management.
+
+These cookies do not generally require consent where exempt under applicable law.
+
+Disabling strictly necessary cookies through browser settings may prevent certain Platform services from functioning correctly.
+
+3.2 Functional Cookies
+
+Functional cookies enable enhanced functionality, personalisation, and continuity of user experience.
+
+These may support:
+
+Language preferences;
+
+User interface settings;
+
+Theme and layout preferences;
+
+User-specific display configurations;
+
+Workflow interface preferences;
+
+Platform usability enhancements.
+
+Where required by applicable law, functional cookies that are not strictly necessary will be subject to user consent.
+
+3.3 Analytics and Performance Cookies
+
+The Platform may use analytics and performance monitoring technologies, including Google Analytics and associated technologies, to understand usage patterns and improve service delivery.
+
+These technologies may collect information relating to:
+
+Pages visited;
+
+Session duration;
+
+Feature interactions;
+
+Navigation behaviour;
+
+Device and browser information;
+
+Approximate geographic region;
+
+Platform performance metrics;
+
+Interaction events;
+
+Feature adoption and usage patterns.
+
+Analytics and performance cookies may be used to:
+
+Improve Platform usability;
+
+Understand feature adoption;
+
+Optimise orchestration performance;
+
+Measure operational reliability;
+
+Improve customer experience;
+
+Support product development;
+
+Identify performance and usability improvements.
+
+Non-essential analytics cookies shall be subject to consent where required by applicable law.
+
+3.4 Marketing and Conversion Measurement Cookies
+
+Public-facing WiiZ websites may use marketing and conversion measurement technologies to evaluate the effectiveness of marketing activities.
+
+These may include:
+
+Google Ads conversion tracking;
+
+Campaign attribution technologies;
+
+Website conversion measurement;
+
+Marketing engagement analytics;
+
+Referral and campaign performance tracking.
+
+Marketing cookies shall be subject to applicable consent requirements.
+
+Marketing tracking within authenticated enterprise environments shall be governed by the applicable deployment configuration and contractual requirements.
+
+4. Google Tags and Event Tracking
+
+Where enabled, the Platform and associated websites may use technologies including:
+
+Google Analytics;
+
+Google Tag Manager;
+
+Google Global Site Tag (gtag.js);
+
+Google Ads conversion tracking;
+
+Authorised event telemetry integrations.
+
+These technologies may capture interaction events including:
+
+Page visits;
+
+Session activity;
+
+Feature engagement;
+
+Button clicks;
+
+Workflow execution interaction events;
+
+Intent Studio interaction events;
+
+User journey analytics;
+
+Platform performance behaviour.
+
+Estrel AI Ltd uses these technologies, where applicable, for operational analytics, performance optimisation, product improvement, marketing effectiveness measurement, and Platform experience enhancement.
+
+Tracking configurations shall be designed to avoid transmitting the following information to general-purpose website analytics or marketing providers:
+
+Authentication credentials and passwords;
+
+API keys, access tokens, and security secrets;
+
+Payment card information;
+
+Confidential enterprise documents;
+
+AI prompts and responses containing confidential information;
+
+Customer workflow payloads;
+
+Sensitive personal data;
+
+Regulated business information.
+
+Estrel AI Ltd applies commercially reasonable technical and organisational measures to minimise unintended disclosure through analytics and tracking configurations.
+
+Users remain responsible for the lawful use of the Platform and for complying with applicable data handling requirements.
+
+5. Third-Party Cookies and Technologies
+
+Certain authorised third-party providers integrated with the Platform may use cookies or similar technologies.
+
+These may include:
+
+Analytics service providers;
+
+Google services;
+
+Authentication and identity providers;
+
+Infrastructure monitoring providers;
+
+Customer support platforms;
+
+Security and anti-abuse systems;
+
+Embedded third-party integrations.
+
+Third-party providers may process information in accordance with their respective privacy policies, cookie policies, contractual obligations, and applicable laws.
+
+Estrel AI Ltd remains responsible for its applicable obligations concerning the selection, configuration, and use of third-party technologies.
+
+Customers integrating independently selected third-party services remain responsible for assessing the privacy and cookie practices of those services.
+
+6. Cookie Consent and Preference Management
+
+Estrel AI Ltd shall provide appropriate cookie consent and preference management mechanisms where required by applicable law.
+
+Users may, where applicable:
+
+Accept all cookies;
+
+Reject non-essential cookies;
+
+Select individual cookie categories;
+
+Modify previously selected preferences;
+
+Withdraw consent at any time.
+
+Where consent is legally required, non-essential cookies and tracking technologies shall not be activated before valid consent has been obtained.
+
+Withdrawal of consent shall not affect the lawfulness of processing undertaken before such withdrawal.
+
+Strictly necessary cookies may remain active where required for Platform security, authentication, or essential service delivery and where permitted by applicable law.
+
+Consent to non-essential cookies is not a condition of accessing essential Platform services.
+
+7. Browser and Device Controls
+
+Most browsers and devices provide mechanisms allowing users to:
+
+View stored cookies;
+
+Delete cookies;
+
+Block cookies;
+
+Restrict third-party cookies;
+
+Configure cookie permissions;
+
+Manage tracking preferences.
+
+Available settings may vary depending on the browser, operating system, and device.
+
+Disabling certain cookies may affect:
+
+Authentication and login persistence;
+
+User interface preferences;
+
+Workflow interface continuity;
+
+Personalisation;
+
+Certain integrated Platform features.
+
+Browser-level controls may not manage all forms of operational telemetry or server-side processing. Such processing is addressed separately under the WiiZ Privacy Policy and applicable contractual agreements.
+
+8. Data Collected Through Cookies
+
+Cookies and related technologies may process information including:
+
+IP addresses;
+
+Device identifiers;
+
+Browser type and version;
+
+Operating system information;
+
+Session identifiers;
+
+Usage behaviour;
+
+Platform interaction events;
+
+Referring URLs;
+
+Approximate geographic region;
+
+Cookie consent preferences;
+
+Performance and diagnostic information.
+
+Such information may be combined with authorised operational telemetry for legitimate service delivery, security, performance monitoring, and Platform optimisation purposes.
+
+Where cookie-related information constitutes personal data, it shall be processed in accordance with the WiiZ Privacy Policy and applicable data protection laws.
+
+9. Cookie and Analytics Data Retention
+
+Cookie and analytics data retention periods may vary depending on:
+
+Cookie classification and purpose;
+
+Cookie expiry configuration;
+
+Browser and device settings;
+
+Analytics provider configuration;
+
+Security requirements;
+
+Applicable customer agreements;
+
+Operational and legal obligations.
+
+Estrel AI Ltd shall retain cookie-related personal data only for as long as reasonably necessary to fulfil its intended processing purposes, subject to applicable legal and contractual requirements.
+
+Applicable cookie names, purposes, providers, and retention periods shall be made available through the relevant cookie preference mechanism or cookie inventory, where required.
+
+Where appropriate, analytics information may be aggregated or anonymised for statistical analysis, product improvement, and service optimisation.
+
+10. Security and Data Governance
+
+Estrel AI Ltd implements commercially reasonable technical and organisational measures designed to protect cookie-related information, analytics data, and operational telemetry.
+
+These measures may include, as applicable:
+
+Secure cookie configuration;
+
+Authentication and session protection;
+
+Access controls;
+
+Encryption in transit;
+
+Data minimisation;
+
+Analytics configuration management;
+
+Consent and preference management;
+
+Security monitoring;
+
+Incident management;
+
+Appropriate third-party provider oversight.
+
+Cookie and tracking technologies shall be managed in accordance with the applicable security and governance provisions of the WiiZ Terms and Conditions and Privacy Policy.
+
+While Estrel AI Ltd applies appropriate safeguards, no technology or information system can be guaranteed to be completely secure or free from operational errors.
+
+11. Enterprise and Sovereign Deployment Considerations
+
+11.1 WiiZ for Business (WBS)
+
+For SaaS-based deployments, Estrel AI Ltd manages the cookie and tracking configurations within the Platform components under its operational control.
+
+Applicable consent, analytics, retention, and security requirements shall be governed by this Policy and relevant customer agreements.
+
+11.2 WiiZ for Enterprise (WES)
+
+For on-premises, self-hosted, private cloud, sovereign, and air-gapped deployments, cookie and analytics configurations may vary depending on:
+
+Customer infrastructure;
+
+Deployment architecture;
+
+Network connectivity;
+
+Customer security policies;
+
+Data sovereignty requirements;
+
+Regulatory obligations;
+
+Contractually agreed configurations.
+
+External analytics and marketing technologies shall be subject to the approved deployment configuration and applicable customer requirements.
+
+Where required by the agreed deployment architecture, external tracking technologies may be disabled or excluded.
+
+Customers remain responsible for cookie and tracking technologies independently introduced through customer-managed infrastructure, applications, integrations, and services.
+
+Estrel AI Ltd remains responsible for the Platform components and services under its agreed operational control.
+
+11.3 Operational Telemetry and Enterprise Governance
+
+Operational telemetry, security logs, audit trails, EvalOps records, workflow execution records, and AI model usage monitoring are distinct from general-purpose website cookies and marketing tracking technologies.
+
+Such information may be processed to support:
+
+Platform security;
+
+AI governance and oversight;
+
+Workflow execution monitoring;
+
+Auditability and traceability;
+
+Model and token usage monitoring;
+
+Incident investigation;
+
+Performance and reliability monitoring;
+
+Contractual service delivery.
+
+These activities shall be governed by the WiiZ Terms and Conditions, Privacy Policy, applicable data protection laws, and relevant customer agreements.
+
+Disabling non-essential website cookies does not necessarily disable essential operational monitoring, security logging, or enterprise governance mechanisms.
+
+12. International Data Transfers
+
+Certain authorised third-party providers, including analytics service providers, may process information outside the user's country of residence or the jurisdiction in which the Platform is accessed.
+
+Where international transfers involve personal data, Estrel AI Ltd shall implement appropriate safeguards as required under applicable data protection laws, including the DIFC Data Protection Law No. 5 of 2020, as amended.
+
+Such transfers shall also be subject to applicable contractual data residency, sovereignty, and customer-specific deployment requirements.
+
+Consent to cookies does not, by itself, constitute authorisation for unrestricted international transfers of personal data.
+
+13. Changes to This Cookie Policy
+
+Estrel AI Ltd may update this Cookie Policy to reflect changes in:
+
+Platform functionality;
+
+Cookie and tracking technologies;
+
+Analytics configurations;
+
+Operational requirements;
+
+Third-party service providers;
+
+Security and governance practices;
+
+Applicable legal and regulatory requirements.
+
+Updated versions shall be published through the Platform or associated websites, together with the applicable version and effective date.
+
+Where material changes require renewed consent under applicable law, users shall be provided with an appropriate opportunity to review and update their preferences.
+
+Continued use of the Platform shall not substitute for consent where affirmative consent is legally required.
+
+14. Contact Information
+
+For questions, requests, or concerns relating to this Cookie Policy, users may contact:
+
 Estrel AI Ltd
 Dubai International Financial Centre (DIFC)
 Dubai, United Arab Emirates
+
 Website: https://www.wiiz.it
 Platform: https://hub.wiiz.it
-Email: support.wiiz@estrel.ai
+Email: support@wiiz.it
 
-19. Acknowledgement
+15. Acknowledgement
+
 By accessing or using the Platform, users acknowledge that:
-•	They have read and understood this Privacy Policy;
-•	Personal data may be processed as described herein;
-•	The Platform operates in a Beta environment;
-•	Operational telemetry, analytics systems, cookies, event capture systems, AI orchestration engines, and monitoring mechanisms may process interaction and usage information;
-•	Platform functionality, orchestration systems, governance mechanisms, analytics technologies, operational controls, and service structures may evolve during the Beta phase.
-If users do not agree with this Privacy Policy, they should discontinue use of the Platform.`;
 
-const cookieContent = `Cookie Policy - WiiZ 2.0 (Beta)
-Policy Version: 1.0
-Last Updated: 14 May 2026
+This Cookie Policy explains the use of cookies and similar technologies;
 
-1. Introduction
-This Cookie Policy explains how Estrel AI Ltd (“Estrel AI”, “we”, “us”, or “our”) uses cookies, tracking technologies, and similar data collection mechanisms in connection with:
-•	WiiZ 2.0 (Beta);
-•	WiiZ for Developer;
-•	WiiZ for Business (WBS);
-•	WiiZ for Enterprise (WES);
-•	https://hub.wiiz.it;
-•	https://wbs.wiiz.it;
-•	www.wiiz.it; and.
-•	related websites, applications, and platform interfaces (collectively, the “Platform”).
-This Cookie Policy should be read together with the WiiZ Terms and Conditions and Privacy Policy.
-By continuing to use the Platform, you acknowledge and agree to the use of cookies and similar technologies in accordance with this Policy, subject to applicable law and consent requirements.
+Strictly necessary cookies may be used to support essential Platform functionality and security;
 
-2. What Are Cookies
-Cookies are small text files placed on your browser, device, or system when you visit a website or use a platform.
-Cookies may:
-•	Remember user preferences;
-•	Maintain login sessions;
-•	Improve platform functionality;
-•	Enable analytics and performance monitoring;
-•	Support security and fraud prevention;
-•	Help understand user interaction and feature usage.
-Cookies may be:
-•	Session Cookies — deleted when the browser session ends; or
-•	Persistent Cookies — retained until expiry or manual deletion.
+Non-essential cookies and tracking technologies are subject to applicable consent requirements;
 
-3. Types of Cookies We Use
-3.1 Strictly Necessary Cookies
-These cookies are essential for operation of the Platform and cannot be disabled through our systems.
-They may include:
-•	Authentication and login session management;
-•	Security and fraud prevention;
-•	Load balancing;
-•	Platform stability and routing;
-•	API session continuity;
-•	Infrastructure integrity controls.
-Without these cookies, portions of the Platform may not function properly.
+Cookie preferences may be managed or withdrawn through available preference mechanisms;
 
-3.2 Functional Cookies
-Functional cookies enable enhanced functionality and personalization.
-These may include:
-•	Language preferences;
-•	User interface settings;
-•	Theme and layout preferences;
-•	Workflow configuration persistence;
-•	Platform usability enhancements.
-Disabling these cookies may impact user experience.
+Enterprise operational telemetry and governance mechanisms are governed separately under applicable Platform policies and contractual agreements.
 
-3.3 Analytics and Performance Cookies
-We use analytics technologies, including Google technologies such as Google Analytics and Google Global Site Tag (“gtag.js”), to understand Platform usage and improve performance.
-These cookies may collect information relating to:
-•	Pages visited;
-•	Session duration;
-•	Feature interactions;
-•	Workflow activity patterns;
-•	Navigation behaviour;
-•	Device and browser information;
-•	Geographic region (approximate);
-•	Platform performance metrics;
-•	Event interactions and telemetry.
-These analytics technologies help us:
-•	Improve platform usability;
-•	Understand adoption of features;
-•	Optimize workflows and orchestration performance;
-•	Measure operational reliability;
-•	Improve customer experience;
-•	Support product development and Beta platform refinement.
+Users may reject non-essential cookies without being required to discontinue use of essential Platform services.
 
-4. Google Tags and Event Tracking
-The Platform may use Google tags, including but not limited to:
-•	Google Analytics;
-•	Google Tag Manager;
-•	Google Global Site Tag (gtag.js);
-•	Google Ads conversion tracking;
-•	Event telemetry integrations.
-These technologies may capture certain interaction events including:
-•	Page visits;
-•	Session activity;
-•	Feature engagement;
-•	Button clicks;
-•	Workflow execution interactions;
-•	Intent Studio interactions;
-•	User journey analytics;
-•	Platform performance behaviour.
-These tracking technologies are used solely for operational analytics, performance optimization, product improvement, marketing effectiveness measurement, and platform experience enhancement.
-We do not intentionally use Google tags to capture highly sensitive personal information, authentication credentials, payment information, or confidential enterprise workflow data.
-Users remain responsible for ensuring they do not intentionally input prohibited or sensitive data into publicly tracked fields.
+Where users access the Platform through an organisational or enterprise deployment, additional customer-specific configurations and contractual requirements may apply.
 
-5. Third-Party Cookies
-Certain third-party providers integrated into the Platform may place cookies or tracking technologies on your device.
-These may include:
-•	Google services;
-•	Authentication providers;
-•	Infrastructure monitoring tools;
-•	Customer support platforms;
-•	Security and anti-abuse systems;
-•	Embedded integrations.
-Third-party providers operate under their own privacy and cookie policies.
-Estrel AI Ltd does not control third-party cookie behaviour beyond the integrations explicitly implemented within the Platform.
-
-6. Cookie Consent
-Where required by applicable law, the Platform may request user consent before placing non-essential cookies or analytics technologies.
-Users may:
-•	Accept cookies;
-•	Reject non-essential cookies;
-•	Modify cookie preferences;
-•	Withdraw consent at any time through browser settings or cookie preference mechanisms where available.
-Certain Platform features may not function correctly if cookies are disabled.
-
-7. Browser and Device Controls
-Most browsers allow users to:
-•	View stored cookies;
-•	Delete cookies;
-•	Block cookies;
-•	Restrict third-party cookies;
-•	Configure cookie permissions.
-Browser settings vary by provider and device type.
-Disabling certain cookies may impact Platform functionality, login persistence, workflow continuity, or analytics behaviour.
-
-8. Data Collected Through Cookies
-Cookies and tracking technologies may process limited information including:
-•	IP address;
-•	Device identifiers;
-•	Browser type;
-•	Operating system;
-•	Session identifiers;
-•	Usage behaviour;
-•	Platform interactions;
-•	Referring URLs;
-•	Approximate geographic region.
-Such data may be combined with operational telemetry and analytics systems for platform optimization and security purposes.
-
-9. Data Retention
-Cookie-related data retention periods may vary depending on:
-•	Cookie type;
-•	Browser settings;
-•	Analytics provider configuration;
-•	Security requirements;
-•	Operational and legal obligations.
-Certain analytics and telemetry data may be retained for platform improvement, auditability, operational analysis, and Beta programme refinement.
-
-10. Security and Beta Disclaimer
-The Platform remains in Beta.
-Accordingly:
-•	Certain analytics systems and telemetry mechanisms may evolve;
-•	Tracking technologies may change during the Beta phase;
-•	Cookie implementation and consent mechanisms may continue maturing over time.
-Estrel AI Ltd implements commercially reasonable measures to protect analytics and telemetry data but does not guarantee uninterrupted security or error-free operation during Beta.
-
-11. International Data Transfers
-Certain analytics providers, including Google services, may process data outside your country of residence.
-By using the Platform, you acknowledge that certain cookie-related data may be transferred to and processed in jurisdictions with different data protection standards.
-Where required, Estrel AI Ltd will implement commercially reasonable safeguards appropriate to the nature of the services provided.
-
-12. Changes to This Cookie Policy
-Estrel AI Ltd reserves the right to modify this Cookie Policy at any time.
-Updated versions will be published through the Platform or associated websites.
-Continued use of the Platform after updates constitutes acceptance of the revised Cookie Policy.
-
-13. Contact Information
-For questions relating to this Cookie Policy, users may contact:
-Estrel AI Ltd
-Dubai International Financial Centre (DIFC)
-United Arab Emirates
-Website: https://www.wiiz.it
-Platform: https://hub.wiiz.it
-
-14. Acceptance
-By accessing or using the Platform, you acknowledge that:
-•	You have read and understood this Cookie Policy;
-•	You consent to the use of cookies and related technologies as described herein, where permitted by applicable law;
-•	You understand that analytics and event tracking technologies, including Google tags and gtag.js integrations, may be used during the Beta phase of the Platform.
-If you do not agree with this Cookie Policy, you should discontinue use of the Platform or disable cookies through your browser settings where appropriate.
-
-`;
+© Estrel AI Ltd. All rights reserved.`;
 
 export const policyRegistry: Record<PolicyKey, PolicyEntry> = {
   terms: {
@@ -1034,8 +659,8 @@ export function renderPolicyContent(content: string): ReactNode {
           key={`${lines[0]}-${index}`}
           className={
             isPrimaryHeading
-              ? "mt-7 text-xl font-semibold text-white md:text-2xl"
-              : "mt-5 text-lg font-semibold text-white md:text-xl"
+              ? "mt-7 text-xl font-semibold text-[var(--wz-navy)] md:text-2xl"
+              : "mt-5 text-lg font-semibold text-[var(--wz-navy)] md:text-xl"
           }
         >
           {lines[0]}
@@ -1060,7 +685,7 @@ export function renderPolicyContent(content: string): ReactNode {
                 className="flex items-start gap-2"
               >
                 <span className="mt-3 md:h-2 h-1.5 md:w-2 w-1.5 flex-shrink-0 rounded-full bg-secondary" />
-                <p className="text-sm md:text-base md:leading-8 text-gray-200">
+                <p className="text-sm md:text-base md:leading-8 text-[var(--wz-mute)]">
                   {displayLine}
                 </p>
               </div>
@@ -1069,7 +694,7 @@ export function renderPolicyContent(content: string): ReactNode {
 
           return (
             <Fragment key={`${index}-${lineIndex}`}>
-              <p className="text-sm md:leading-7 text-gray-300 md:text-[16px]">
+              <p className="text-sm md:leading-7 text-[var(--wz-mute)] md:text-[1rem]">
                 {displayLine}
               </p>
             </Fragment>

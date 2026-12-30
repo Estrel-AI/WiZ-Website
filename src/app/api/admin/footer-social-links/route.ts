@@ -1,3 +1,4 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { NextResponse } from "next/server";
 import {
   getAllFooterSocialLinksAdmin,
@@ -6,6 +7,9 @@ import {
 import type { ApiResponse, FooterSocialLinkRow, FooterSocialLinkUpsertPayload } from "@/src/types/admin-api";
 
 export async function GET() {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const data = await getAllFooterSocialLinksAdmin();
     return NextResponse.json<ApiResponse<FooterSocialLinkRow[]>>({
@@ -28,6 +32,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const body = (await request.json()) as FooterSocialLinkUpsertPayload;
 

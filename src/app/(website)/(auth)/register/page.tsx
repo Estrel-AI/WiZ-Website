@@ -1,5 +1,7 @@
 "use client";
 
+import PageHero from "@/src/components/website/page-hero";
+import { T } from "@/src/components/website/site-text";
 import BusinessRegistrationForm from "@/src/components/auth/business-registration-form";
 import DeveloperRegistrationForm from "@/src/components/auth/developer-registration-form";
 import { usePlanCodes } from "@/src/hooks/use-plan-codes";
@@ -10,10 +12,10 @@ export default function RegisterPage() {
   const searchParams = useSearchParams();
   const { loading: planCodesLoading, codes: dynamicPlanCodes } = usePlanCodes();
 
-  const [userType, setUserType] = useState<"developer" | "business">("developer");
+  const [userType, setUserType] = useState<"developer" | "business">("business");
   const [isLocked, setIsLocked] = useState(false);
-  const [planId, setPlanId] = useState<number>(1);
-  const [planName, setPlanName] = useState<string>("Starter Plan");
+  const [planId, setPlanId] = useState<number>(2);
+  const [planName, setPlanName] = useState<string>("Business Plan");
   const [formStep, setFormStep] = useState<"email" | "otp" | "details" | "success">("email");
 
   const fallbackCodes: Record<string, string> = useMemo(
@@ -68,30 +70,29 @@ export default function RegisterPage() {
 
   return (
     <main>
-      <section className="bg-[#110a10] text-white py-10 md:py-20 px-4 min-h-screen flex items-center justify-center font-sans relative overflow-hidden">
-        <div className="md:block hidden absolute top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 w-1/3 h-[50%] md:h-[88%] bg-quaternary/20 rounded-[50%] blur-[60px] pointer-events-none z-0" />
-        <div className="md:block hidden absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2 w-1/3 h-[50%] md:h-[88%] bg-quaternary/20 rounded-[50%] blur-[60px] pointer-events-none z-0" />
-        <div className="w-full max-w-2xl bg-gradient-to-b to-primary from-[#251321] border border-white/20 rounded-2xl px-6 py-7 sm:px-10 sm:py-9 md:px-12 md:py-10 shadow-2xl relative z-10 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <PageHero center title={<T k="register.hero" d={"Get Started With WiiZ"} hl />} text={<T k="register.herotext" d={"Create a developer or business account."} />} />
+      <section className="bg-[var(--wz-soft)] text-[var(--wz-navy)] py-8 md:py-12 px-4 flex items-center justify-center font-sans relative overflow-hidden">
+        <div className="w-full max-w-2xl wz-form px-6 py-7 sm:px-10 sm:py-9 relative z-10 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden bg-[var(--wz-soft)]">
           {!isLocked && formStep === "email" && (
-            <div className="relative bg-[#1a0f17] rounded-full p-1.5 flex mb-8 border border-white/10">
+            <div className="relative bg-white rounded-full p-1.5 flex mb-8 border border-[var(--wz-line)]">
               <div
-                className="absolute top-1.5 bottom-1.5 w-[calc(50%-3px)] bg-gradient-to-r from-[#912059] to-[#D87AAA] rounded-full shadow-lg transition-transform duration-300 ease-in-out"
+                className="absolute top-1.5 bottom-1.5 w-[calc(50%-3px)] rounded-full shadow-lg transition-transform duration-300 ease-in-out bg-[var(--wz-blue)]"
                 style={{ transform: userType === "developer" ? "translateX(0)" : "translateX(100%)" }}
               />
               <button
                 type="button"
                 onClick={() => { setUserType("developer"); setPlanId(1); setPlanName("Starter Plan"); }}
-                className="relative z-10 flex-1 py-2.5 px-6 rounded-full text-sm font-medium transition-colors duration-300 text-white"
-              >Developer</button>
+                className={`relative z-10 flex-1 py-2.5 px-6 rounded-full text-sm font-semibold transition-colors duration-300 ${userType === "developer" ? "text-white" : "text-[var(--wz-navy)]"}`}
+              ><T k="register.7e08ebec" d={"Developer"} /></button>
               <button
                 type="button"
                 onClick={() => { setUserType("business"); setPlanId(2); setPlanName("Business Plan"); }}
-                className="relative z-10 flex-1 py-2.5 px-6 rounded-full text-sm font-medium transition-colors duration-300 text-white"
-              >Business</button>
+                className={`relative z-10 flex-1 py-2.5 px-6 rounded-full text-sm font-semibold transition-colors duration-300 ${userType === "business" ? "text-white" : "text-[var(--wz-navy)]"}`}
+              ><T k="register.d6663dda" d={"Business"} /></button>
             </div>
           )}
           <h2 className="text-xl md:text-2xl mb-2 font-bold text-center">
-            {userType === "business" ? "Create a business account" : "Create a developer account"}
+            {userType === "business" ? <T k="register.3e792cd3" d={"Create a business account"} /> : <T k="register.a3b02d53" d={"Create a developer account"} hl />}
           </h2>
           {userType === "developer" ? (
             <DeveloperRegistrationForm planId={planId} planName={planName} showPlanBadge={isLocked} onStepChange={setFormStep} />

@@ -1,12 +1,13 @@
 import { cookies } from "next/headers";
 import type { NextResponse } from "next/server";
 import type { AdminSession } from "@/src/types/admin-cms";
+import { createSessionToken, readSessionToken, SESSION_SECONDS } from "@/src/lib/session-token";
 
 export const ADMIN_SESSION_COOKIE = "wiiz_admin_session";
 
 export async function getAdminSession(): Promise<AdminSession | null> {
   const cookieStore = await cookies();
-  const session = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
+  const session = await readSessionToken(cookieStore.get(ADMIN_SESSION_COOKIE)?.value);
 
   if (!session) {
     return null;
@@ -37,15 +38,15 @@ export function shouldUseSecureCookies(request: Request) {
   }
 }
 
-export function applyAdminSession(response: NextResponse, email: string, secure: boolean) {
+export async function applyAdminSession(response: NextResponse, email: string, secure: boolean) {
   response.cookies.set({
     name: ADMIN_SESSION_COOKIE,
-    value: email,
+    value: await createSessionToken(email),
     httpOnly: true,
     sameSite: "lax",
     secure,
     path: "/",
-    maxAge: 60 * 60 * 8,
+    maxAge: SESSION_SECONDS,
   });
 }
 

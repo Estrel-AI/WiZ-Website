@@ -35,12 +35,13 @@ function sanitizeExtension(extension: string) {
 
 function resolveExtension(file: File) {
   const fromName = sanitizeExtension(path.extname(file.name));
-  if (fromName) {
+  const allowed = new Set([...Object.values(MIME_EXTENSION_MAP), ".jpeg"]);
+  if (fromName && allowed.has(fromName)) {
     return fromName;
   }
 
   const fromMime = MIME_EXTENSION_MAP[file.type];
-  if (fromMime) {
+  if (fromMime && !fromName) {
     return fromMime;
   }
 

@@ -1,5 +1,9 @@
 "use client";
 
+import { hl } from "@/src/components/website/hl";
+import PageHero from "@/src/components/website/page-hero";
+import { recordEnquiry } from "@/src/lib/record-enquiry";
+import { T, useSiteText } from "@/src/components/website/site-text";
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { RECAPTCHA_SITE_KEY, UTILITY_API_BASE_URL, buildPublicApiUrl } from "@/src/config/public-env";
@@ -63,6 +67,7 @@ function getErrorMessage(error: unknown) {
 }
 
 export default function PartnerPage() {
+  const tx = useSiteText();
   const [selectedProgram, setSelectedProgram] = useState("integration");
   const [formData, setFormData] = useState<PartnerForm>(initialFormData);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -97,9 +102,9 @@ export default function PartnerPage() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch("/api/admin/section-headers/PARTNER_HEADER").then((r) => r.json()).catch(() => null),
-      fetch("/api/admin/section-headers/PARTNER_PATHWAYS").then((r) => r.json()).catch(() => null),
-      fetch("/api/admin/section-headers/PARTNER_BENEFITS").then((r) => r.json()).catch(() => null),
+      fetch("/api/section-headers/PARTNER_HEADER").then((r) => r.json()).catch(() => null),
+      fetch("/api/section-headers/PARTNER_PATHWAYS").then((r) => r.json()).catch(() => null),
+      fetch("/api/section-headers/PARTNER_BENEFITS").then((r) => r.json()).catch(() => null),
       fetch("/api/partner-pathways").then((r) => r.json()).catch(() => null),
       fetch("/api/partner-benefits").then((r) => r.json()).catch(() => null),
       fetch("/api/section-order?pageKey=PARTNER").then((r) => r.json()).catch(() => null),
@@ -291,6 +296,7 @@ export default function PartnerPage() {
       recaptcha_token: recaptchaToken,
     };
 
+    let recorded = false;
     try {
       const response = await fetch(buildPublicApiUrl(UTILITY_API_BASE_URL, "/partnerProgram"), {
         method: "POST",
@@ -301,6 +307,8 @@ export default function PartnerPage() {
       });
 
       const payload = await response.json().catch(() => null);
+      recordEnquiry("partner", data, response.ok);
+      recorded = true;
 
       if (!response.ok) {
         throw new Error(payload?.message || `HTTP error! status: ${response.status}`);
@@ -316,6 +324,7 @@ export default function PartnerPage() {
         window.grecaptcha.reset(recaptchaWidgetIdRef.current);
       }
     } catch (error) {
+      if (!recorded) recordEnquiry("partner", data, false);
       setErrorMessage(getErrorMessage(error));
       setSuccessMessage("");
       setRecaptchaToken("");
@@ -390,87 +399,37 @@ export default function PartnerPage() {
 
   const sectionsByKey: Record<string, ReactNode> = {
     BANNER: (
-      <main className="bg-primary min-h-[60vh] flex items-center justify-center relative overflow-hidden px-4 py-10 lg:py-20 font-sans">
-        {/* Dynamic background image — rendered at the base layer */}
-        {partnerHeader?.backgroundImage ? (
-          <div className="absolute inset-0 z-0">
+      <PageHero
+        title={partnerHeader?.heading || "Become a Partner"}
+        text={partnerHeader?.description ||
+          "Partner with us and empower your customers by supporting them in simplifying their AI journey and how they can leverage Agentic AI with Governance and Orchestration."}
+        aside={
+          <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-[var(--wz-line)] bg-white shadow-[0_14px_34px_rgba(14,30,69,0.10)]">
             <img
-              src={partnerHeader.backgroundImage}
-              alt=""
-              aria-hidden="true"
-              className="h-full w-full object-cover opacity-20"
+              src={partnerHeader?.buttonUrl || "/api/assets/dummy_image/partners-banner-img.jpg"}
+              alt={partnerHeader?.heading || "Partnership meeting"}
+              className="h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-primary/70" />
           </div>
-        ) : null}
-        <div className="md:block hidden absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 w-[160%] lg:w-[120%] xl:w-[90%] h-[100%] bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none [-webkit-mask-image:radial-gradient(circle_at_center, quaternary_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-[1]"></div>
-        <div className="md:block hidden absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2 w-[160%] lg:w-[120%] xl:w-[90%] h-[100%] bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none [-webkit-mask-image:radial-gradient(circle_at_center,quaternary_0_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-[1]"></div>
-        <div className="absolute -top-[200px] left-1/2 transform -translate-x-1/2 w-[400px] h-[300px] bg-gradient-about blur-[200px] rounded-full pointer-events-none z-[1]"></div>
-
-        <div className="container mx-auto py-8 md:py-2 px-4 md:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-            <div className="w-full lg:w-1/2 flex flex-col justify-center relative">
-              <h2
-                className="text-3xl md:text-4xl lg:text-5xl leading-tight md:leading-[1.1] font-semibold text-white mb-3 md:mb-6 tracking-tight text-center lg:text-left"
-                data-aos="fade-right"
-                data-aos-delay="100"
-              >
-                {partnerHeader?.heading || "Become a Partner"}
-              </h2>
-
-              <p
-                className="text-gray-300 text-base md:text-lg md:leading-relaxed mb-4 md:mb-8 lg:max-w-lg text-center lg:text-left"
-                data-aos="fade-right"
-                data-aos-delay="150"
-              >
-                {partnerHeader?.description ||
-                  "Partner with us and empower your customers by supporting them in simplifying their AI journey and how they can leverage Agentic AI with Governance and Orchestration."}
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <button
-                  type="button"
-                  onClick={() => handleButtonClick(parsedButtons.primaryUrl, scrollToPathway)}
-                  className="inline-flex items-center md:mx-0 mx-auto md:justify-start justify-center gap-2 bg-gradient-to-r to-[#912059] from-[#D87AAA] transition-transform hover:scale-105 duration-300 shadow-xl text-white px-6 py-3 rounded-full font-medium transition-colors w-fit cursor-pointer"
-                  data-aos="fade-right"
-                  data-aos-delay="200"
-                >
-                  {parsedButtons.primaryText} ↗
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleButtonClick(parsedButtons.secondaryUrl, scrollToFindPartner)}
-                  className="inline-flex items-center md:mx-0 mx-auto md:justify-start justify-center gap-2 border border-secondary text-secondary hover:bg-secondary hover:text-primary transition-transform hover:scale-105 duration-300 shadow-xl text-white px-6 py-3 rounded-full font-medium transition-colors w-fit cursor-pointer"
-                  data-aos="fade-right"
-                  data-aos-delay="200"
-                >
-                  {parsedButtons.secondaryText} ↗
-                </button>
-              </div>
-            </div>
-
-            <div className="w-full lg:w-1/2">
-              <div className="rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] border border-white/10 bg-slate-900">
-                <img
-                  src={partnerHeader?.buttonUrl || "/api/assets/dummy_image/partners-banner-img.jpg"}
-                  alt={partnerHeader?.heading || "Partnership meeting"}
-                  className="w-full h-full object-cover relative"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
+        }
+      >
+        <button type="button" onClick={() => handleButtonClick(parsedButtons.primaryUrl, scrollToPathway)} className="inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition bg-[var(--wz-blue)] text-white hover:opacity-90">
+          {parsedButtons.primaryText} ↗
+        </button>
+        <button type="button" onClick={() => handleButtonClick(parsedButtons.secondaryUrl, scrollToFindPartner)} className="inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition border border-[var(--wz-blue)] text-[var(--wz-blue)] hover:bg-white">
+          {parsedButtons.secondaryText} ↗
+        </button>
+      </PageHero>
     ),
     PATHWAY: (
-      <section ref={pathwaySectionRef} className="bg-primary relative overflow-hidden py-8 md:py-12 lg:py-16 font-sans">
+      <section ref={pathwaySectionRef} className="bg-[var(--wz-soft)] relative overflow-hidden py-8 md:py-12 font-sans">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 ">
           <div className="text-center max-w-3xl mx-auto mb-8 md:mb-16">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-white mb-2" data-aos="fade-up"
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-[var(--wz-navy)] mb-2" data-aos="fade-up"
               data-aos-duration="800">
-              {pathwaysHeader?.heading || "Find Your Partnership Pathway"}
+              {hl(pathwaysHeader?.heading || "Find Your Partnership Pathway")}
             </h2>
-            <p className="text-gray-300 text-base md:text-lg" data-aos="fade-up"
+            <p className="text-[var(--wz-mute)] text-base md:text-lg" data-aos="fade-up"
               data-aos-delay="100">
               {pathwaysHeader?.description || "We offer distinct partnership models designed to align with your business goals."}
             </p>
@@ -481,9 +440,9 @@ export default function PartnerPage() {
               pathways.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-gradient-to-b from-[#2B1123] to-[#1D0C18] border border-white/10 rounded-[28px] p-6 md:p-8 flex flex-col h-full shadow-2xl transition-transform hover:-translate-y-1 duration-300"
+                  className="border border-[var(--wz-line)] rounded-[28px] p-6 md:p-8 flex flex-col h-full shadow-[0_12px_32px_rgba(14,30,69,0.08)] transition-transform hover:-translate-y-1 duration-300 bg-[var(--wz-soft)]"
                 >
-                  <div className="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mb-6 text-slate-200 shrink-0">
+                  <div className="w-12 h-12 bg-[var(--wz-soft)] border border-[var(--wz-line)] rounded-xl flex items-center justify-center mb-6 text-[var(--wz-mute)] shrink-0">
                     <svg
                       className="w-6 h-6"
                       fill="none"
@@ -500,17 +459,17 @@ export default function PartnerPage() {
                     </svg>
                   </div>
 
-                  <h3 className="text-xl md:text-2xl font-bold text-[#F2C94C] mb-2 tracking-tight">
+                  <h3 className="text-xl md:text-2xl font-bold text-[var(--wz-blue)] mb-2 tracking-tight">
                     {item.title}
                   </h3>
-                  <p className="text-slate-300 text-[14px] md:text-base leading-relaxed mb-6">
+                  <p className="text-[var(--wz-mute)] text-[0.875rem] md:text-base leading-relaxed mb-6">
                     {item.description}
                   </p>
 
-                  <ul className="space-y-3 mb-8 flex-grow text-slate-200 text-[14px] md:text-base leading-relaxed">
+                  <ul className="space-y-3 mb-8 flex-grow text-[var(--wz-mute)] text-[0.875rem] md:text-base leading-relaxed">
                     {item.points.map((pt, pIdx) => (
                       <li key={pIdx} className="flex items-start gap-2.5">
-                        <span className="text-slate-300 font-bold select-none">•</span>
+                        <span className="text-[var(--wz-mute)] font-bold select-none">•</span>
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -520,7 +479,7 @@ export default function PartnerPage() {
                     <button
                       type="button"
                       onClick={scrollToForm}
-                      className="inline-block bg-gradient-to-r from-[#A8326E] to-[#751C4B] text-white text-[14px] px-6 py-2.5 rounded-full font-semibold shadow-md transition-all hover:scale-105 duration-300 cursor-pointer"
+                      className="inline-block text-white text-[0.875rem] px-6 py-2.5 rounded-full font-semibold shadow-md transition-all hover:scale-105 duration-300 cursor-pointer bg-[var(--wz-blue)]"
                     >
                       {item.buttonText || "Register Now"}
                     </button>
@@ -528,25 +487,21 @@ export default function PartnerPage() {
                 </div>
               ))
             ) : (
-              <div className="col-span-3 text-center py-6 text-gray-400 italic">
-                No partnership pathways configured yet.
-              </div>
+              <div className="col-span-3 text-center py-6 text-[var(--wz-mute)] italic"><T k="partner.413cb736" d={"No partnership pathways configured yet."} /></div>
             )}
           </div>
         </div>
       </section>
     ),
     BENEFITS: (
-      <section className="bg-primary relative overflow-hidden py-8 md:py-12 lg:py-24 font-sans">
-        <div className="absolute top-0 md:top-1/2 md:left-0 -translate-y-1/2 -translate-x-1/2 w-full lg:w-[82%] h-[60%] md:h-[60%] lg:h-[82%] bg-quaternary/40 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0" />
-        <div className="absolute top-0 md:top-1/2 md:right-0 -translate-y-1/2 translate-x-1/2 w-full lg:w-[82%] h-[60%] md:h-[60%] lg:h-[82%] bg-quaternary/40 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0" />
+      <section className="bg-white relative overflow-hidden py-8 md:py-12 font-sans">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-8 md:mb-16">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center text-white tracking-tight mb-3" data-aos="fade-up"
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center text-[var(--wz-navy)] tracking-tight mb-3" data-aos="fade-up"
               data-aos-duration="700">
-              {benefitsHeader?.heading || "Grow Your Business with WiiZ Ecosystem"}
+              {hl(benefitsHeader?.heading || "Grow Your Business with WiiZ Ecosystem")}
             </h2>
-            <p className="text-gray-300 text-base md:text-lg md:leading-relaxed" data-aos="fade-up"
+            <p className="text-[var(--wz-mute)] text-base md:text-lg md:leading-relaxed" data-aos="fade-up"
               data-aos-delay="100">
               {benefitsHeader?.description || "Join our partner network to deliver state-of-the-art AI solutions."}
             </p>
@@ -556,10 +511,10 @@ export default function PartnerPage() {
               benefits.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-[#FFFFFF0D] border border-white/10 rounded-2xl md:rounded-3xl overflow-hidden flex flex-col transition-transform hover:-translate-y-1 duration-300 shadow-xl"
+                  className="bg-[#FFFFFF0D] border border-[var(--wz-line)] rounded-2xl md:rounded-3xl overflow-hidden flex flex-col transition-transform hover:-translate-y-1 duration-300 shadow-xl"
                   data-aos="fade-up"
                 >
-                  <div className="w-full h-48 md:h-52 lg:h-64 overflow-hidden bg-slate-900">
+                  <div className="w-full h-48 md:h-52 lg:h-64 overflow-hidden bg-white">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -567,29 +522,25 @@ export default function PartnerPage() {
                     />
                   </div>
                   <div className="p-5 lg:p-6 flex flex-col flex-1">
-                    <h3 className="text-xl lg:text-2xl font-semibold text-white mb-2">
+                    <h3 className="text-xl lg:text-2xl font-semibold text-[var(--wz-navy)] mb-2">
                       {item.title}
                     </h3>
-                    <p className="text-gray-300 text-[14px] lg:text-base md:leading-relaxed">
+                    <p className="text-[var(--wz-mute)] text-[0.875rem] lg:text-base md:leading-relaxed">
                       {item.description}
                     </p>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="col-span-3 text-center py-6 text-gray-400 italic">
-                No partner benefits configured yet.
-              </div>
+              <div className="col-span-3 text-center py-6 text-[var(--wz-mute)] italic"><T k="partner.dc8a9ab3" d={"No partner benefits configured yet."} /></div>
             )}
           </div>
           <div className="mt-8 md:mt-16 flex justify-center">
             <button
               type="button"
               onClick={scrollToForm}
-              className="inline-flex items-center justify-center bg-gradient-to-r from-[#912059] to-[#D87AAA] transition-transform hover:scale-105 duration-300 shadow-xl text-white px-4 md:px-6 lg:px-10 py-2 md:py-3.5 font-medium rounded-full transition-all duration-300 cursor-pointer"
-            >
-              Apply to Become a Partner
-            </button>
+              className="inline-flex items-center justify-center transition-transform hover:scale-105 duration-300 shadow-xl text-white px-4 md:px-6 lg:px-10 py-2 md:py-3.5 font-medium rounded-full transition-all duration-300 cursor-pointer bg-[var(--wz-blue)]"
+            ><T k="partner.6bd2e865" d={"Apply to Become a Partner"} /></button>
           </div>
         </div>
       </section>
@@ -597,72 +548,61 @@ export default function PartnerPage() {
     FORM: (
       <section
         ref={formSectionRef}
-        className="bg-primary relative overflow-hidden py-8 md:py-12 lg:py-24 font-sans scroll-mt-24"
+        className="bg-white relative overflow-hidden py-8 md:py-12 font-sans scroll-mt-24"
       >
-        <div className="absolute top-0 md:top-1/2 md:left-0 -translate-y-1/2 -translate-x-1/2 w-full lg:w-[82%] h-[45%] md:h-[60%] lg:h-[82%] bg-quaternary/40 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0" />
-        <div className="absolute top-0 md:top-1/2 md:right-0 -translate-y-1/2 translate-x-1/2 w-full lg:w-[82%] h-[45%] md:h-[60%] lg:h-[82%] bg-quaternary/40 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0" />
         <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-8 md:mb-12">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-white mb-2" data-aos="fade-up"
-              data-aos-duration="700">
-              Partner Program Application
-            </h2>
-            <p className="text-gray-300  text-base md:text-lg" data-aos="fade-up"
-              data-aos-delay="100">
-              Please submit the below form to connect with the WiiZ partner
-              team.
-            </p>
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-[var(--wz-navy)] mb-2" data-aos="fade-up"
+              data-aos-duration="700"><T k="partner.b5e416ec" d={"Partner Program Application"} hl /></h2>
+            <p className="text-[var(--wz-mute)]  text-base md:text-lg" data-aos="fade-up"
+              data-aos-delay="100"><T k="partner.7220c186" d={"Please submit the below form to connect with the WiiZ partner team."} /></p>
           </div>
 
-          <div className="bg-gradient-to-b to-primary from-[#251321] border border-white/20 rounded-xl md:rounded-[1rem] md:rounded-[2rem] p-4 md:p-8 lg:p-12 shadow-2xl">
+          <div className="wz-form mx-auto max-w-4xl p-5 md:p-8">
             <form onSubmit={handleSubmit}>
-              <h3 className="flex items-center gap-4 text-secondary text-[13px] uppercase mb-4 md:mb-6">
-                <span className="whitespace-nowrap tracking-widest">
-                  Your Details
-                </span>
-                <span className="flex-1 h-[1px] bg-white/10"></span>
+              <h3 className="flex items-center gap-4 text-[var(--wz-blue2)] text-[0.875rem] capitalize mb-4 md:mb-6">
+                <span className="whitespace-nowrap tracking-widest"><T k="partner.3449cf73" d={"Your Details"} /></span>
+                <span className="flex-1 h-[1px] bg-[var(--wz-tint)]"></span>
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-12">
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm text-gray-300">First Name *</label>
+                  <label className="text-sm text-[var(--wz-mute)]"><T k="partner.422f646a" d={"First Name *"} /></label>
                   <input
                     type="text"
                     value={formData.first_name}
                     onChange={handleChange("first_name")}
-                    placeholder="John"
-                    className="bg-[#FFFFFF0D] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-tertiary  transition-colors"
+                    placeholder={tx("partner.5753a498", "John")}
+                    className="bg-[#FFFFFF0D] border border-[var(--wz-line)] rounded-xl px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-tertiary  transition-colors"
                     required
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm text-gray-300">Last Name *</label>
+                  <label className="text-sm text-[var(--wz-mute)]"><T k="partner.b162cd67" d={"Last Name *"} /></label>
                   <input
                     type="text"
                     value={formData.last_name}
                     onChange={handleChange("last_name")}
-                    placeholder="Deo"
-                    className="bg-[#FFFFFF0D] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-tertiary  transition-colors"
+                    placeholder={tx("partner.27ff191d", "Deo")}
+                    className="bg-[#FFFFFF0D] border border-[var(--wz-line)] rounded-xl px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-tertiary  transition-colors"
                     required
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm text-gray-300">
-                    Email Address *
-                  </label>
+                  <label className="text-sm text-[var(--wz-mute)]"><T k="partner.ff92ba7e" d={"Email Address *"} /></label>
                   <input
                     type="email"
                     value={formData.email}
                     onChange={handleChange("email")}
-                    placeholder="john@company.com"
-                    className="bg-[#FFFFFF0D] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-tertiary  transition-colors"
+                    placeholder={tx("partner.3be379ab", "john@company.com")}
+                    className="bg-[#FFFFFF0D] border border-[var(--wz-line)] rounded-xl px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-tertiary  transition-colors"
                     required
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm text-gray-300">Mobile Number</label>
+                  <label className="text-sm text-[var(--wz-mute)]"><T k="partner.5968acfb" d={"Mobile Number"} /></label>
                   <input
                     type="tel"
                     inputMode="numeric"
@@ -670,116 +610,108 @@ export default function PartnerPage() {
                     value={formData.mobile_phone}
                     onChange={handleChange("mobile_phone")}
                     placeholder="9876543210"
-                    className="bg-[#FFFFFF0D] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-tertiary  transition-colors"
+                    className="bg-[#FFFFFF0D] border border-[var(--wz-line)] rounded-xl px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-tertiary  transition-colors"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm text-gray-300">Job Title *</label>
+                  <label className="text-sm text-[var(--wz-mute)]"><T k="partner.6f9f0a53" d={"Job Title *"} /></label>
                   <input
                     type="text"
                     value={formData.job_title}
                     onChange={handleChange("job_title")}
-                    placeholder="Product VP"
-                    className="bg-[#FFFFFF0D] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3  text-white focus:outline-none focus:border-tertiary  transition-colors"
+                    placeholder={tx("partner.92d49a47", "Product VP")}
+                    className="bg-[#FFFFFF0D] border border-[var(--wz-line)] rounded-xl px-3 md:px-4 py-2 md:py-3  text-[var(--wz-navy)] focus:outline-none focus:border-tertiary  transition-colors"
                     required
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm text-gray-300">
-                    Company Name *
-                  </label>
+                  <label className="text-sm text-[var(--wz-mute)]"><T k="partner.02b29e49" d={"Company Name *"} /></label>
                   <input
                     type="text"
                     value={formData.organization}
                     onChange={handleChange("organization")}
-                    placeholder="Enter Your Company Name"
-                    className="bg-[#FFFFFF0D] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-tertiary  transition-colors"
+                    placeholder={tx("partner.ce6eba7a", "Enter Your Company Name")}
+                    className="bg-[#FFFFFF0D] border border-[var(--wz-line)] rounded-xl px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-tertiary  transition-colors"
                     required
                   />
                 </div>
               </div>
-              <h3 className="flex items-center gap-4 text-secondary text-[13px] uppercase mb-4 md:mb-6">
-                <span className="whitespace-nowrap tracking-widest">
-                  Company Details
-                </span>
-                <span className="flex-1 h-[1px] bg-white/10"></span>
+              <h3 className="flex items-center gap-4 text-[var(--wz-blue2)] text-[0.875rem] capitalize mb-4 md:mb-6">
+                <span className="whitespace-nowrap tracking-widest"><T k="partner.934fd4f2" d={"Company Details"} /></span>
+                <span className="flex-1 h-[1px] bg-[var(--wz-tint)]"></span>
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-12">
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm text-gray-300">
-                    Company Website *
-                  </label>
+                  <label className="text-sm text-[var(--wz-mute)]"><T k="partner.73f95a16" d={"Company Website *"} /></label>
                   <input
                     type="url"
                     value={formData.company_website}
                     onChange={handleChange("company_website")}
-                    placeholder="Share your Corporate website"
-                    className="bg-[#FFFFFF0D] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-tertiary  transition-colors"
+                    placeholder={tx("partner.c36516dc", "Share your Corporate website")}
+                    className="bg-[#FFFFFF0D] border border-[var(--wz-line)] rounded-xl px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-tertiary  transition-colors"
                     required
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm text-gray-300">
-                    Primary Industry *
-                  </label>
+                  <label className="text-sm text-[var(--wz-mute)]"><T k="partner.3db4b98d" d={"Primary Industry *"} /></label>
                   <div className="relative">
                     <select
                       value={formData.primary_industry}
                       onChange={handleChange("primary_industry")}
-                      className="w-full bg-[#FFFFFF0D] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-tertiary  transition-colors appearance-none"
+                      className="w-full bg-[#FFFFFF0D] border border-[var(--wz-line)] rounded-xl px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-tertiary  transition-colors appearance-none"
                       required
                     >
                       <option
                         value=""
                         disabled
-                        className="bg-[#1b1016] text-gray-400"
+                        className="bg-white text-[var(--wz-mute)]"
                       >
                         Select
                       </option>
-                      <option value="tech" className="bg-[#1b1016] text-white">
+                      <option value="tech" className="bg-white text-[var(--wz-navy)]">
                         Technology
                       </option>
                       <option
                         value="financial_services"
-                        className="bg-[#1b1016] text-white"
+                        className="bg-white text-[var(--wz-navy)]"
                       >
                         Financial Services
                       </option>
                       <option
                         value="education"
-                        className="bg-[#1b1016] text-white"
+                        className="bg-white text-[var(--wz-navy)]"
                       >
                         Education
                       </option>
                       <option
                         value="healthcare"
-                        className="bg-[#1b1016] text-white"
+                        className="bg-white text-[var(--wz-navy)]"
                       >
                         Healthcare
                       </option>
                       <option
                         value="manufacturing"
-                        className="bg-[#1b1016] text-white"
+                        className="bg-white text-[var(--wz-navy)]"
                       >
                         Manufacturing
                       </option>
                       <option
                         value="retail_ecommerce"
-                        className="bg-[#1b1016] text-white"
+                        className="bg-white text-[var(--wz-navy)]"
                       >
                         Retail / E-commerce
                       </option>
-                      <option value="other" className="bg-[#1b1016] text-white">
+                      <option value="other" className="bg-white text-[var(--wz-navy)]">
                         Other
                       </option>
                     </select>
 
                     <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
                       <svg
-                        className="w-4 h-4 text-gray-400"
+                        className="w-4 h-4 text-[var(--wz-mute)]"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -797,21 +729,19 @@ export default function PartnerPage() {
 
               </div>
 
-              <h3 className="flex items-center gap-4 text-secondary text-[13px] uppercase mb-4 md:mb-6">
-                <span className="whitespace-nowrap tracking-widest">
-                  Program Selection
-                </span>
-                <span className="flex-1 h-[1px] bg-white/10"></span>
+              <h3 className="flex items-center gap-4 text-[var(--wz-blue2)] text-[0.875rem] capitalize mb-4 md:mb-6">
+                <span className="whitespace-nowrap tracking-widest"><T k="partner.be887b86" d={"Program Selection"} /></span>
+                <span className="flex-1 h-[1px] bg-[var(--wz-tint)]"></span>
               </h3>
               <div
                 className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 md:mb-10"
                 role="radiogroup"
-                aria-label="Program selection"
+                aria-label={tx("partner.cd67066a", "Program selection")}
               >
                 <label
                   className={`cursor-pointer relative rounded-2xl p-4 md:p-6 flex flex-col transition-all ${selectedProgram === "integration"
-                      ? "bg-gradient-to-br from-[#240D1A] via-[#240D1A] to-[#9120595d] border border-[#912059] shadow-[0_0_15px_rgba(171,56,106,0.2)]"
-                      : "bg-[#FFFFFF0D] border border-white/5 hover:border-white/20"
+                      ? "border border-[var(--wz-blue)] shadow-[0_0_15px_rgba(43,87,196,0.2)] bg-white"
+                      : "bg-[#FFFFFF0D] border border-[var(--wz-line)] hover:border-[var(--wz-line)]"
                     }`}
                 >
                   <input
@@ -824,13 +754,13 @@ export default function PartnerPage() {
                   />
                   <div
                     className={`absolute top-4 right-4 w-6 md:w-8 h-6 md:h-8 rounded-full border flex items-center justify-center transition-all ${selectedProgram === "integration"
-                        ? "bg-white/10 border-[#912059]"
-                        : "bg-white/5 border-white/10"
+                        ? "bg-[var(--wz-tint)] border-[var(--wz-blue)]"
+                        : "bg-[var(--wz-soft)] border-[var(--wz-line)]"
                       }`}
                   >
                     {selectedProgram === "integration" && (
                       <svg
-                        className="w-3 md:w-4 h-3 md:h-4 text-secondary"
+                        className="w-3 md:w-4 h-3 md:h-4 text-[var(--wz-blue2)]"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -846,14 +776,14 @@ export default function PartnerPage() {
                   </div>
                   <div
                     className={`w-8 md:w-10 h-8 md:h-10 border rounded-lg flex items-center justify-center mb-4 ${selectedProgram === "integration"
-                        ? "bg-white/10 border-white/10"
-                        : "bg-white/5 border-white/10"
+                        ? "bg-[var(--wz-tint)] border-[var(--wz-line)]"
+                        : "bg-[var(--wz-soft)] border-[var(--wz-line)]"
                       }`}
                   >
                     <svg
                       className={`md:w-5 md:h-5 w-4 h-4 ${selectedProgram === "integration"
-                          ? "text-white"
-                          : "text-gray-400"
+                          ? "text-[var(--wz-navy)]"
+                          : "text-[var(--wz-mute)]"
                         }`}
                       fill="none"
                       stroke="currentColor"
@@ -867,19 +797,14 @@ export default function PartnerPage() {
                       />
                     </svg>
                   </div>
-                  <h4 className="text-white font-semibold text-lg mb-2">
-                    System Integration Partner
-                  </h4>
-                  <p className="text-gray-300 text-[13px]  leading-relaxed">
-                    For software reselling and professional services
-                    organization.
-                  </p>
+                  <h4 className="text-[var(--wz-navy)] font-semibold text-lg mb-2"><T k="partner.0095c0d1" d={"System Integration Partner"} /></h4>
+                  <p className="text-[var(--wz-mute)] text-[0.875rem]  leading-relaxed"><T k="partner.7e3f76c5" d={"For software reselling and professional services organization."} /></p>
                 </label>
 
                 <label
                   className={`cursor-pointer relative rounded-2xl p-4 md:p-6 flex flex-col transition-all ${selectedProgram === "technology"
-                      ? "bg-gradient-to-br from-[#240D1A] via-[#240D1A] to-[#9120595d] border border-[#912059] shadow-[0_0_15px_rgba(171,56,106,0.2)]"
-                      : "bg-[#FFFFFF0D] border border-white/5 hover:border-white/20"
+                      ? "border border-[var(--wz-blue)] shadow-[0_0_15px_rgba(43,87,196,0.2)] bg-white"
+                      : "bg-[#FFFFFF0D] border border-[var(--wz-line)] hover:border-[var(--wz-line)]"
                     }`}
                 >
                   <input
@@ -892,13 +817,13 @@ export default function PartnerPage() {
                   />
                   <div
                     className={`absolute top-4 right-4 w-5 md:w-8 h-5 md:h-8 rounded-full border flex items-center justify-center transition-all ${selectedProgram === "technology"
-                        ? "bg-white/10 border-[#912059]"
-                        : "bg-white/5 border-white/10"
+                        ? "bg-[var(--wz-tint)] border-[var(--wz-blue)]"
+                        : "bg-[var(--wz-soft)] border-[var(--wz-line)]"
                       }`}
                   >
                     {selectedProgram === "technology" && (
                       <svg
-                        className="w-3 md:w-4 h-3 md:h-4 text-secondary"
+                        className="w-3 md:w-4 h-3 md:h-4 text-[var(--wz-blue2)]"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -914,14 +839,14 @@ export default function PartnerPage() {
                   </div>
                   <div
                     className={`w-8 md:w-10 h-8 md:h-10 border rounded-lg flex items-center justify-center mb-4 ${selectedProgram === "technology"
-                        ? "bg-white/10 border-white/10"
-                        : "bg-white/5 border-white/10"
+                        ? "bg-[var(--wz-tint)] border-[var(--wz-line)]"
+                        : "bg-[var(--wz-soft)] border-[var(--wz-line)]"
                       }`}
                   >
                     <svg
                       className={`md:w-5 md:h-5 w-4 h-4 ${selectedProgram === "technology"
-                          ? "text-white"
-                          : "text-gray-400"
+                          ? "text-[var(--wz-navy)]"
+                          : "text-[var(--wz-mute)]"
                         }`}
                       fill="none"
                       stroke="currentColor"
@@ -935,19 +860,14 @@ export default function PartnerPage() {
                       />
                     </svg>
                   </div>
-                  <h4 className="text-white font-semibold text-lg mb-2">
-                    Technology Partner
-                  </h4>
-                  <p className="text-gray-300  text-[13px] leading-relaxed">
-                    For software companies embedding AI orchestration into their
-                    products.
-                  </p>
+                  <h4 className="text-[var(--wz-navy)] font-semibold text-lg mb-2"><T k="partner.24d5bd73" d={"Technology Partner"} /></h4>
+                  <p className="text-[var(--wz-mute)]  text-[0.875rem] leading-relaxed"><T k="partner.60b28238" d={"For software companies embedding AI orchestration into their products."} /></p>
                 </label>
 
                 <label
                   className={`cursor-pointer relative rounded-2xl p-4 md:p-6 flex flex-col transition-all ${selectedProgram === "education"
-                      ? "bg-gradient-to-br from-[#240D1A] via-[#240D1A] to-[#9120595d] border border-[#912059] shadow-[0_0_15px_rgba(171,56,106,0.2)]"
-                      : "bg-[#FFFFFF0D] border border-white/5 hover:border-white/20"
+                      ? "border border-[var(--wz-blue)] shadow-[0_0_15px_rgba(43,87,196,0.2)] bg-white"
+                      : "bg-[#FFFFFF0D] border border-[var(--wz-line)] hover:border-[var(--wz-line)]"
                     }`}
                 >
                   <input
@@ -960,13 +880,13 @@ export default function PartnerPage() {
                   />
                   <div
                     className={`absolute top-4 right-4 w-5 md:w-8 h-5 md:h-8 rounded-full border flex items-center justify-center transition-all ${selectedProgram === "education"
-                        ? "bg-white/10 border-[#912059]"
-                        : "bg-white/5 border-white/10"
+                        ? "bg-[var(--wz-tint)] border-[var(--wz-blue)]"
+                        : "bg-[var(--wz-soft)] border-[var(--wz-line)]"
                       }`}
                   >
                     {selectedProgram === "education" && (
                       <svg
-                        className="w-3 md:w-4 h-3 md:h-4 text-secondary"
+                        className="w-3 md:w-4 h-3 md:h-4 text-[var(--wz-blue2)]"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -982,14 +902,14 @@ export default function PartnerPage() {
                   </div>
                   <div
                     className={`w-8 md:w-10 h-8 md:h-10 border rounded-lg flex items-center justify-center mb-4 ${selectedProgram === "education"
-                        ? "bg-white/10 border-white/10"
-                        : "bg-white/5 border-white/10"
+                        ? "bg-[var(--wz-tint)] border-[var(--wz-line)]"
+                        : "bg-[var(--wz-soft)] border-[var(--wz-line)]"
                       }`}
                   >
                     <svg
                       className={`w-4 h-4 md:w-5 md:h-5 ${selectedProgram === "education"
-                          ? "text-white"
-                          : "text-gray-400"
+                          ? "text-[var(--wz-navy)]"
+                          : "text-[var(--wz-mute)]"
                         }`}
                       fill="none"
                       stroke="currentColor"
@@ -1003,13 +923,8 @@ export default function PartnerPage() {
                       />
                     </svg>
                   </div>
-                  <h4 className="text-white font-semibold text-lg mb-2">
-                    Education Partner
-                  </h4>
-                  <p className="text-gray-300  text-[13px] leading-relaxed">
-                    For institutions training AI to the next generation
-                    professionals.
-                  </p>
+                  <h4 className="text-[var(--wz-navy)] font-semibold text-lg mb-2"><T k="partner.83e9c8d9" d={"Education Partner"} /></h4>
+                  <p className="text-[var(--wz-mute)]  text-[0.875rem] leading-relaxed"><T k="partner.d2fe0b7b" d={"For institutions training AI to the next generation professionals."} /></p>
                 </label>
               </div>
 
@@ -1024,21 +939,21 @@ export default function PartnerPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full md:w-auto bg-gradient-to-r from-[#912059] to-[#D87AAA] hover:scale-105 disabled:hover:scale-100 disabled:opacity-70 text-white px-4 md:px-8 py-2.5 md:py-3.5 rounded-full text-sm font-semibold transition-all duration-300 shadow-lg"
+                  className="w-full md:w-auto hover:scale-105 disabled:hover:scale-100 disabled:opacity-70 text-white px-4 md:px-8 py-2.5 md:py-3.5 rounded-full text-sm font-semibold transition-all duration-300 shadow-lg bg-[var(--wz-blue)]"
                 >
-                  {isSubmitting ? "Submitting..." : "Apply to Become a Partner"}
+                  {isSubmitting ? <T k="partner.46a1a691" d={"Submitting..."} /> : <T k="partner.6bd2e865" d={"Apply to Become a Partner"} />}
                 </button>
               </div>
 
               <div className="mt-4 space-y-3">
                 {errorMessage ? (
-                  <div className="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                  <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
                     {errorMessage}
                   </div>
                 ) : null}
 
                 {successMessage ? (
-                  <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+                  <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
                     {successMessage}
                   </div>
                 ) : null}
@@ -1050,26 +965,19 @@ export default function PartnerPage() {
       </section>
     ),
     FIND_PARTNER: (
-      <section ref={findPartnerSectionRef} className="bg-primary relative overflow-hidden py-8 md:py-12 lg:py-16 font-sans">
-        <div className="absolute top-0 md:top-1/2 md:left-0 -translate-y-1/2 -translate-x-1/2 w-full lg:w-[82%] h-[45%] md:h-[60%] lg:h-[82%] bg-quaternary/40 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0" />
-        <div className="absolute top-0 md:top-1/2 md:right-0 -translate-y-1/2 translate-x-1/2 w-full lg:w-[82%] h-[45%] md:h-[60%] lg:h-[82%] bg-quaternary/40 bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0" />
+      <section ref={findPartnerSectionRef} className="bg-white relative overflow-hidden py-8 md:py-12 font-sans">
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-8 md:mb-12">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-white mb-2" data-aos="fade-up"
-              data-aos-duration="700">
-              Find a Partner
-            </h2>
-            <p className="text-gray-300  text-base md:text-lg" data-aos="fade-up"
-              data-aos-delay="100">
-              Discover trusted partners to scale your business with AI
-              solutions.
-            </p>
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-[var(--wz-navy)] mb-2" data-aos="fade-up"
+              data-aos-duration="700"><T k="partner.233d6744" d={"Find a Partner"} hl /></h2>
+            <p className="text-[var(--wz-mute)]  text-base md:text-lg" data-aos="fade-up"
+              data-aos-delay="100"><T k="partner.3727270e" d={"Discover trusted partners to scale your business with AI solutions."} /></p>
           </div>
           <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
             {partnerLogos.map((partner) => (
               <div
                 key={partner.name}
-                className="bg-[#24151e] border border-white/20 rounded-[1rem] md:rounded-[2rem] overflow-hidden flex flex-col transition-transform hover:-translate-y-1 shadow-lg group"
+                className="bg-white border border-[var(--wz-line)] rounded-[1rem] md:rounded-[2rem] overflow-hidden flex flex-col transition-transform hover:-translate-y-1 shadow-lg group"
               >
                 <div className={`flex min-h-[150px] items-center justify-center px-4 py-6 md:min-h-[190px] ${partner.logoPanelClassName}`}>
                   <img

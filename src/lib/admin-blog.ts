@@ -1,3 +1,4 @@
+import { houseStyle } from "@/src/lib/house-style";
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
 import { hasMeaningfulHtml } from "@/src/lib/html-content";
 import {
@@ -95,7 +96,7 @@ export async function getBlogById(id: number) {
   return row ? mapBlogRow(row) : null;
 }
 
-export async function listPublishedBlogs() {
+async function listPublishedBlogsRaw() {
   const rows = await queryRows<BlogDbRow>(
     `SELECT id, title, slug, short_description, content, filepath, status, is_active, created_at, updated_at
      FROM blog_posts
@@ -106,7 +107,7 @@ export async function listPublishedBlogs() {
   return rows.map(mapBlogRow);
 }
 
-export async function getPublishedBlogBySlug(slug: string) {
+async function getPublishedBlogBySlugRaw(slug: string) {
   const normalizedSlug = slug.trim();
   if (!normalizedSlug) {
     return null;
@@ -221,4 +222,12 @@ export async function deleteBlog(id: number) {
   );
 
   return result.affectedRows > 0;
+}
+
+export async function listPublishedBlogs(...args: Parameters<typeof listPublishedBlogsRaw>) {
+  return houseStyle(await listPublishedBlogsRaw(...args));
+}
+
+export async function getPublishedBlogBySlug(...args: Parameters<typeof getPublishedBlogBySlugRaw>) {
+  return houseStyle(await getPublishedBlogBySlugRaw(...args));
 }

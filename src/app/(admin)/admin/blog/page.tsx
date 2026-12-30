@@ -181,12 +181,12 @@ function OverlayButton({
       onClick={onClick}
       className={cn(
         "group relative block w-full rounded-2xl border border-dashed border-transparent text-left transition focus:outline-none hover:border-white/30 cursor-pointer",
-        active && "ring-2 ring-[#98235f]",
+        active && "ring-2 ring-[var(--wz-blue)]",
         className,
       )}
     >
       <span className="pointer-events-none absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus:opacity-100 shadow-md">
-        <Edit3 className="h-3.5 w-3.5 text-[#E68F17]" />
+        <Edit3 className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
         {label}
       </span>
       {children}
@@ -589,16 +589,16 @@ function validateHeader() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-[24px] bg-[#1C0D17] p-2 shadow-inner border border-[#2B1826]">
+            <div className="overflow-hidden rounded-[24px] bg-[var(--wz-night)] p-2 shadow-inner border border-[var(--wz-navy)]">
               <OverlayButton
                 label="Edit Blog Header"
                 active={headerModalOpen}
                 onClick={() => setHeaderModalOpen(true)}
-                className="block w-full rounded-[20px] bg-[#1C0D17] px-6 py-10 font-sans text-center md:px-10 md:py-14"
+                className="block w-full rounded-[20px] bg-[var(--wz-night)] px-6 py-10 font-sans text-center md:px-10 md:py-14"
               >
                 {headerDraft.badgeText ? (
-                  <div className="mb-6 inline-block rounded-full border border-[#5E4A47] bg-[#211A2533] px-3.5 py-1 shadow-sm">
-                    <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#E68F17]">
+                  <div className="mb-6 inline-block rounded-full border border-[var(--wz-blue)] bg-[#211A2533] px-3.5 py-1 shadow-sm">
+                    <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--wz-accent)]">
                       {headerDraft.badgeText}
                     </span>
                   </div>
@@ -738,9 +738,9 @@ function validateHeader() {
               return (
                 <div
                   key={post.id}
-                  className="group flex flex-col overflow-hidden rounded-[24px] border border-[#3A1B32] bg-[linear-gradient(135deg,#180913_0%,#240d1a_55%,#3e1730_100%)] text-white shadow-[0_12px_36px_rgba(24,9,19,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E68F17]/50 hover:shadow-[0_20px_45px_rgba(24,9,19,0.5)]"
+                  className="group flex flex-col overflow-hidden rounded-[24px] border border-[var(--wz-navy)] bg-[linear-gradient(135deg,#180913_0%,#240d1a_55%,#3e1730_100%)] text-white shadow-[0_12px_36px_rgba(8,19,48,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--wz-accent)]/50 hover:shadow-[0_20px_45px_rgba(8,19,48,0.5)]"
                 >
-                  <div className="relative h-64 w-full overflow-hidden bg-[#180913] border-b border-[#3A1B32]">
+                  <div className="relative h-64 w-full overflow-hidden bg-[var(--wz-night)] border-b border-[var(--wz-navy)]">
                     {imageUrl ? (
                       <img
                         src={imageUrl}
@@ -750,7 +750,7 @@ function validateHeader() {
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_top,#b94f83_0%,#4f1737_45%,#180913_100%)] p-6 text-white">
                         <div className="text-center">
-                          <FileImage className="mx-auto h-8 w-8 text-[#E68F17] opacity-90" />
+                          <FileImage className="mx-auto h-8 w-8 text-[var(--wz-accent)] opacity-90" />
                           <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
                             WiiZ Blog Post
                           </span>
@@ -795,12 +795,12 @@ function validateHeader() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E68F17]">
-                      <CalendarDays className="h-3.5 w-3.5 text-[#E68F17]" />
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--wz-accent)]">
+                      <CalendarDays className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
                       <span>{formatDate(post.updatedAt)}</span>
                     </div>
 
-                    <h3 className="mt-3 text-xl font-bold leading-snug text-white transition-colors group-hover:text-[#E68F17]">
+                    <h3 className="mt-3 text-xl font-bold leading-snug text-white transition-colors group-hover:text-[var(--wz-accent)]">
                       {post.title}
                     </h3>
 
@@ -820,7 +820,7 @@ function validateHeader() {
                       <button
                         type="button"
                         onClick={() => setPreviewPost(post)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E68F17] transition hover:text-amber-300"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--wz-accent)] transition hover:text-amber-300"
                       >
                         Explore post &rarr;
                       </button>

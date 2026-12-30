@@ -1,3 +1,4 @@
+import { houseStyle } from "@/src/lib/house-style";
 import {
   ensurePageSectionsTable,
   getDefaultPageSectionKeys,
@@ -5,7 +6,7 @@ import {
   listPageSectionKeys,
 } from "@/src/lib/admin-page-sections";
 
-export async function getWebsitePageSectionKeys(pageKey: string): Promise<string[]> {
+async function getWebsitePageSectionKeysRaw(pageKey: string): Promise<string[]> {
   try {
     await ensurePageSectionsTable();
     const keys = await listPageSectionKeys(pageKey);
@@ -14,4 +15,7 @@ export async function getWebsitePageSectionKeys(pageKey: string): Promise<string
     console.error(`Failed to fetch website page section order for "${pageKey}":`, error);
     return getFallbackPageSectionKeys(pageKey);
   }
+}
+export async function getWebsitePageSectionKeys(...args: Parameters<typeof getWebsitePageSectionKeysRaw>) {
+  return houseStyle(await getWebsitePageSectionKeysRaw(...args));
 }

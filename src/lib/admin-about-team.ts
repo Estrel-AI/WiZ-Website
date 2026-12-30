@@ -53,7 +53,7 @@ const DEFAULT_LEADERSHIP_MEMBERS = [
     linkedinUrl: "https://www.linkedin.com/in/vishalamalhotra",
   },
   {
-    name: "Mausam Hajela",
+    name: "Mausum Hajela",
     designation: "Co-founder - Chief of Product and Strategy",
     image: "/api/assets/dummy_image/team-images/leadership/Mausam Hajela_.jpg",
     linkedinUrl: "https://www.linkedin.com/in/mausumhajela",

@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useSiteText } from "@/src/components/website/site-text";
 import {
   Dribbble,
   Facebook,
@@ -155,7 +156,8 @@ const DEFAULT_SOCIAL_LINKS: FooterSocialLinkRow[] = [
   },
 ];
 
-export default function WebsiteFooter() {
+export default function WebsiteFooter({ logo = "/api/assets/logos/primary-white-logo.png" }: { logo?: string }) {
+  const tx = useSiteText();
   const [socialLinks, setSocialLinks] = useState<FooterSocialLinkRow[]>(DEFAULT_SOCIAL_LINKS);
   const [resourceLinks, setResourceLinks] = useState<FooterResourceLinkRow[]>(DEFAULT_RESOURCE_LINKS);
 
@@ -186,29 +188,24 @@ export default function WebsiteFooter() {
   }, []);
 
   return (
-    <footer className="bg-[#0F1115] pt-10 md:pt-16 lg:pt-20 pb-8 md:pb-10 font-sans border-t border-white/5">
+    <footer className="wz-edge bg-[var(--wz-night)] pt-10 md:pt-16 lg:pt-20 pb-8 md:pb-10 font-sans border-t border-white/5">
       <div className="container mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-12 lg:gap-8 mb-16 md:mb-16">
           <div className="lg:col-span-2 md:col-span-3 col-span-2 pr-0 lg:pr-12">
-            <Link href="/" className="inline-block mb-0 md:mb-0" aria-label="WiiZ Home">
-              <img src="/api/assets/logos/primary-white-logo.png" alt="" className="h-14 lg:h-16 w-auto" />
+            <Link href="/" className="inline-block mb-0 md:mb-0" aria-label={tx("footer.25ecf59d", "WiiZ Home")}>
+              <img src={logo} alt={tx("footer.703c20cf", "WiiZ")} className="h-14 lg:h-16 w-auto" />
             </Link>
-            <p className="text-[15px] text-gray-300 ml-0 lg:ml-2 leading-relaxed lg:max-w-[340px]">
-              WiiZ is the enterprise platform for AI orchestration, governance, and
-              agent-based automation.
-            </p>
+            <p className="text-[1rem] text-gray-300 ml-0 lg:ml-2 leading-relaxed lg:max-w-[340px]"><T k="footer.c80f7072" d={"WiiZ is the platform to Build, Orchestrate, Connect, Monitor, Govern and Deploy AI agents at scale, for Businesses, Enterprises, Regulated Entities and Governments."} /></p>
           </div>
 
-          <nav aria-label="Explore Navigation" className="order-1">
-            <h3 className="text-[15px] font-semibold text-white mb-2 md:mb-6 tracking-wide">
-              Explore
-            </h3>
+          <nav aria-label={tx("footer.d3c95b02", "Explore Navigation")} className="order-1">
+            <h3 className="text-[1rem] font-semibold text-white mb-2 md:mb-6 tracking-wide"><T k="footer.b965ae66" d={"Explore"} /></h3>
             <ul className="space-y-2">
               {footerExploreLinks.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-[15px] text-gray-400 hover:text-white transition-colors duration-200"
+                    className="text-[1rem] text-gray-400 hover:text-white transition-colors duration-200"
                   >
                     {item.label}
                   </Link>
@@ -217,10 +214,8 @@ export default function WebsiteFooter() {
             </ul>
           </nav>
 
-          <nav className="md:col-span-1 col-span-2 order-3 md:order-2" aria-label="Resources Navigation">
-            <h3 className="text-[15px] font-semibold text-white mb-2 md:mb-6 tracking-wide">
-              Resources
-            </h3>
+          <nav className="md:col-span-1 col-span-2 order-3 md:order-2" aria-label={tx("footer.be8032f0", "Resources Navigation")}>
+            <h3 className="text-[1rem] font-semibold text-white mb-2 md:mb-6 tracking-wide"><T k="footer.87df60de" d={"Resources"} /></h3>
             <ul className="space-y-2 flex justify-start md:gap-0 gap-4 md:flex-col flex-wrap">
               {resourceLinks.map((item) => {
                 const lowerUrl = item.url.toLowerCase();
@@ -231,7 +226,7 @@ export default function WebsiteFooter() {
                     <li key={item.id}>
                       <PolicyModalTrigger
                         policy="cookies"
-                        className="text-[15px] text-gray-400 hover:text-white text-left transition-colors duration-200"
+                        className="text-[1rem] text-gray-400 hover:text-white text-left transition-colors duration-200"
                       >
                         {item.title}
                       </PolicyModalTrigger>
@@ -244,7 +239,7 @@ export default function WebsiteFooter() {
                     <li key={item.id}>
                       <PolicyModalTrigger
                         policy="privacy"
-                        className="text-[15px] text-gray-400 hover:text-white text-left transition-colors duration-200"
+                        className="text-[1rem] text-gray-400 hover:text-white text-left transition-colors duration-200"
                       >
                         {item.title}
                       </PolicyModalTrigger>
@@ -257,7 +252,7 @@ export default function WebsiteFooter() {
                     <li key={item.id}>
                       <PolicyModalTrigger
                         policy="terms"
-                        className="text-[15px] text-gray-400 hover:text-white text-left transition-colors duration-200"
+                        className="text-[1rem] text-gray-400 hover:text-white text-left transition-colors duration-200"
                       >
                         {item.title}
                       </PolicyModalTrigger>
@@ -269,7 +264,7 @@ export default function WebsiteFooter() {
                   <li key={item.id}>
                     <Link
                       href={item.url}
-                      className="text-[15px] text-gray-400 hover:text-white text-left transition-colors duration-200"
+                      className="text-[1rem] text-gray-400 hover:text-white text-left transition-colors duration-200"
                     >
                       {item.title}
                     </Link>
@@ -279,10 +274,8 @@ export default function WebsiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Social Media Navigation" className="order-2 md:order-3">
-            <h3 className="text-[15px] font-semibold text-white mb-2 md:mb-6 tracking-wide">
-              Social
-            </h3>
+          <nav aria-label={tx("footer.0d66dcc9", "Social Media Navigation")} className="order-2 md:order-3">
+            <h3 className="text-[1rem] font-semibold text-white mb-2 md:mb-6 tracking-wide"><T k="footer.41a57508" d={"Social"} /></h3>
             <ul className="space-y-2">
               {socialLinks.map((item) => {
                 const IconComponent = ICON_MAP[item.icon.toLowerCase()] || Globe;
@@ -292,7 +285,7 @@ export default function WebsiteFooter() {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-[15px] text-gray-400 hover:text-white transition-colors duration-200"
+                      className="inline-flex items-center gap-2 text-[1rem] text-gray-400 hover:text-white transition-colors duration-200"
                     >
                       <IconComponent className="h-4 w-4" />
                       {item.platformName}
@@ -305,22 +298,7 @@ export default function WebsiteFooter() {
         </div>
         <div className="w-full h-[1px] bg-[#2a2a2a] mb-4 md:mb-8" aria-hidden="true" />
         <div className="flex flex-col sm:flex-row lg:grid lg:grid-cols-3 items-center justify-between text-center gap-3 pb-20 md:pb-0">
-          <p className="text-[13px] sm:text-[14px] text-gray-400 tracking-wide sm:text-left">
-            &copy; 2026 WiiZ Platform Inc. All rights reserved.
-          </p>
-          <a
-            href="https://pageupsoft.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[13px] sm:text-[14px] text-gray-400 hover:text-white transition-colors tracking-wide inline-flex items-center justify-center sm:justify-end lg:justify-center gap-2 lg:col-start-2"
-          >
-            <span>Designed and developed by</span>
-            <img
-              src="/images/pageup-logo-white.png"
-              alt="Pageup Logo"
-              className="h-4 w-auto object-contain"
-            />
-          </a>
+          <p className="text-[0.875rem] sm:text-[0.875rem] text-gray-400 tracking-wide sm:text-left"><T k="footer.dbc509f7" d={"© 2026 WiiZ AI Inc. All Rights Reserved"} /></p>
           <div className="hidden lg:block" aria-hidden="true" />
         </div>
       </div>

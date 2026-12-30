@@ -1,8 +1,12 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { NextRequest } from "next/server";
 import { updateAboutTeamMembersDisplayOrder } from "@/src/lib/admin-about-team";
 import type { AboutTeamMemberDisplayOrderPayload, ApiResponse } from "@/src/types/admin-api";
 
 export async function POST(request: NextRequest) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const body = (await request.json()) as AboutTeamMemberDisplayOrderPayload;
     if (!Array.isArray(body.items)) {

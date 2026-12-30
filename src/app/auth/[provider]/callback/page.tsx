@@ -71,15 +71,15 @@ export default function OAuthCallbackPage() {
 
   return (
     <main>
-      <section className="bg-[#110a10] text-white py-10 md:py-20 px-4 min-h-screen flex items-center justify-center font-sans relative overflow-hidden">
+      <section className="bg-[var(--wz-night)] text-white py-10 md:py-20 px-4 min-h-screen flex items-center justify-center font-sans relative overflow-hidden">
         <div className="md:block hidden absolute top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 w-1/3 h-[50%] md:h-[88%] bg-quaternary/20 rounded-[50%] blur-[60px] pointer-events-none z-0" />
         <div className="md:block hidden absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2 w-1/3 h-[50%] md:h-[88%] bg-quaternary/20 rounded-[50%] blur-[60px] pointer-events-none z-0" />
 
-        <div className="w-full max-w-xl bg-gradient-to-b to-primary from-[#251321] border border-white/20 rounded-2xl p-6 md:p-8 shadow-2xl relative z-10">
+        <div className="w-full max-w-xl bg-gradient-to-b to-primary from-[var(--wz-navy)] border border-white/20 rounded-2xl p-6 md:p-8 shadow-2xl relative z-10">
           <h1 className="text-2xl text-white">{`Continue with ${provider}`}</h1>
 
           {errorMessage ? (
-            <div className="mt-4 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+            <div className="mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
               {errorMessage}
             </div>
           ) : null}
@@ -98,7 +98,7 @@ export default function OAuthCallbackPage() {
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/register"
-                  className="rounded-xl bg-gradient-to-r from-[#912059] to-[#D87AAA] px-4 py-3 text-center text-sm font-medium text-white transition-all hover:scale-[1.02]"
+                  className="rounded-xl bg-[var(--wz-blue)] px-4 py-3 text-center text-sm font-medium text-white transition-all hover:scale-[1.02]"
                 >
                   Back to Register
                 </Link>

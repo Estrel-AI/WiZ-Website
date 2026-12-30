@@ -91,6 +91,9 @@ if (nextCommand === "dev") {
   process.env.NODE_ENV = "production";
 }
 
+// Refresh the API list shown in the CMS before every build.
+if (process.argv[2] === "build") await import("./api-routes.mjs");
+
 const child = spawn(process.execPath, [nextBin, nextCommand, ...nextArgs], {
   stdio: "inherit",
   env: process.env,

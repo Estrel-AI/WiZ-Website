@@ -1,3 +1,4 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { NextRequest } from "next/server";
 import { deletePartnerBenefit, getPartnerBenefitById } from "@/src/lib/admin-partner-benefits";
 import type { ApiResponse, PartnerBenefitRow } from "@/src/types/admin-api";
@@ -6,6 +7,9 @@ export async function GET(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const { id: rawId } = await context.params;
     const id = Number(rawId);
@@ -57,6 +61,9 @@ export async function DELETE(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const { id: rawId } = await context.params;
     const id = Number(rawId);

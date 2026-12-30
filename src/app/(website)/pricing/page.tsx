@@ -1,5 +1,7 @@
 "use client";
 
+import { recordAcceptance } from "@/src/lib/record-acceptance";
+import { T, useSiteText } from "@/src/components/website/site-text";
 import { useSearchParams } from "next/navigation";
 import { ChangeEvent, FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { X, Zap, Eye, EyeOff } from "lucide-react";
@@ -108,7 +110,7 @@ declare global {
 }
 
 function SkeletonBlock({ className }: { className: string }) {
-  return <div className={`animate-pulse rounded-full bg-white/10 ${className}`} />;
+  return <div className={`animate-pulse rounded-full bg-[var(--wz-tint)] ${className}`} />;
 }
 
 function parseApiPrice(value: number | string | null | undefined): number | null {
@@ -207,7 +209,7 @@ function FeatureList({ items }: { items: string[] }) {
   }
 
   return (
-    <ul className="space-y-1 md:space-y-2 text-sm text-gray-300 flex-1">
+    <ul className="space-y-1 md:space-y-2 text-sm text-[var(--wz-mute)] flex-1">
       {items.map((item, i) => (
         <li key={`${item}-${i}`} className="flex items-start gap-3">
           <svg
@@ -402,6 +404,7 @@ function getCheckoutRedirectUrl(kind: "developer" | "business"): string {
 }
 
 export default function PricingPage() {
+  const tx = useSiteText();
   const { loading: planCodesLoading, codes: dynamicPlanCodes } = usePlanCodes();
 
   const fallbackCodes: Record<string, string> = useMemo(
@@ -829,13 +832,32 @@ export default function PricingPage() {
     [planContentRows],
   );
 
+  const pickCardRow = useCallback(
+    (rows: PlanRow[]) => {
+      if (rows.length > 1 && plansData) {
+        const priced = rows.find((row) => {
+          const code = row.monthlyPlanCode || row.planCode;
+          if (!code) return false;
+          const plan = plansData.plans.find(
+            (p) => normalizePlanCode(p.plan_code) === normalizePlanCode(code),
+          );
+          const price = getPlanDisplayPrice(plan);
+          return price !== null && price > 0;
+        });
+        if (priced) return priced;
+      }
+      return rows[0] ?? null;
+    },
+    [plansData],
+  );
+
   const developerPlanRow = useMemo(() => {
-    return planContentRows.find((row) => row.cardType === "developer" && row.show) ?? planContentRows.find((row) => row.isDeveloper && row.show) ?? null;
-  }, [planContentRows]);
+    return pickCardRow(planContentRows.filter((row) => row.cardType === "developer" && row.show)) ?? pickCardRow(planContentRows.filter((row) => row.isDeveloper && row.show));
+  }, [planContentRows, pickCardRow]);
 
   const businessPlanRow = useMemo(() => {
-    return planContentRows.find((row) => row.cardType === "business" && row.show) ?? planContentRows.find((row) => row.isBusiness && row.show) ?? null;
-  }, [planContentRows]);
+    return pickCardRow(planContentRows.filter((row) => row.cardType === "business" && row.show)) ?? pickCardRow(planContentRows.filter((row) => row.isBusiness && row.show));
+  }, [planContentRows, pickCardRow]);
 
   const enterprisePlanRow = useMemo(() => {
     return planContentRows.find((row) => row.cardType === "enterprise_custom" && row.show) ?? null;
@@ -1307,13 +1329,11 @@ export default function PricingPage() {
 
       const checkoutUrl = `${buildPublicApiUrl(PAYMENTS_API_BASE_URL, "/payments/checkOut")}?${params.toString()}`;
 
-      // Open DevTools > Console to see exactly which plan code is sent.
-      console.info(
-        `[checkout] kind=${target.kind} period=${billingPeriod} plan_code=${target.code}`,
-        checkoutUrl,
-      );
-
       setPendingCheckoutTarget(null);
+      recordAcceptance({
+        event: "checkout_started", email: customerEmail, name: customerName,
+        accountType: target.kind, plan: target.code, method: target.type, ticked: false,
+      });
       window.location.assign(checkoutUrl);
     } catch (error) {
       const message =
@@ -1382,22 +1402,15 @@ export default function PricingPage() {
 
   return (
     <main>
-      <section className="relative bg-primary py-10 md:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 font-sans overflow-hidden">
-        <div className="absolute top-[120px] left-0 -translate-y-1/2 -translate-x-1/2 w-[100%] h-[40%] md:w-[100%] md:h-[60%] lg:w-[100%] lg:h-[66%] xl:w-[94%] xl:h-[94%] bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center, quaternary_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0"></div>
-        <div className="absolute top-[120px] right-0 -translate-y-1/2 translate-x-1/2 w-[100%] h-[40%] md:w-[100%] md:h-[60%] lg:w-[100%] lg:h-[66%] xl:w-[94%] xl:h-[94%] bg-[url('/texture.svg')] bg-cover bg-center pointer-events-none rounded-full [-webkit-mask-image:radial-gradient(circle_at_center,quaternary_0_0%,transparent_50%)] [mask-image:radial-gradient(circle_at_center,black_0%,transparent_50%)] z-0"></div>
-        <div className="absolute -top-1/2 left-1/2 transform -translate-x-1/2 w-[84%] h-[88%] bg-gradient-hero blur-[160px] rounded-full pointer-events-none"></div>
+      <section className="relative bg-[var(--wz-soft)] pb-8 md:pb-12 px-4 sm:px-6 lg:px-8 font-sans overflow-hidden">
 
-        <div className="relative z-10 container mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-8 md:mb-16">
-            <h2 className="text-2xl md:text-4xl font-bold text-white mb-2 md:mb-4 tracking-tight" >
-              Product Plans & Pricing
-            </h2>
-            <p className="text-gray-300 text-base md:text-lg" >
-              Explore and Adopt, we will support you as you grow on the Agentic AI Journey
-            </p>
+          <div className="wz-lightbanner wz-pagehero wz-edge-b -mx-4 sm:-mx-6 lg:-mx-8 px-4 text-center mb-8 md:mb-10">
+            <div className="w-full">
+            <h2 className="text-2xl md:text-4xl font-bold text-[var(--wz-navy)] mb-2 md:mb-4 tracking-tight" ><T k="pricing.afb84229" d={"Product Plans & Pricing"} hl /></h2>
+            <p className="text-[var(--wz-mute)] text-base md:text-lg" ><T k="pricing.4e1de533" d={"Explore and Adopt, we will support you as you grow on the Agentic AI Journey"} /></p>
 
             {loginError ? (
-              <div className="mb-4 flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+              <div className="mb-4 flex items-start gap-3 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
                 <span className="flex-1">{loginError}</span>
                 <button
                   type="button"
@@ -1407,69 +1420,63 @@ export default function PricingPage() {
                     url.searchParams.delete("error");
                     window.history.replaceState({}, "", url.toString());
                   }}
-                  className="text-red-200 hover:text-white"
-                  aria-label="Close"
+                  className="text-red-700 hover:text-[var(--wz-blue)]"
+                  aria-label={tx("pricing.bbfa773e", "Close")}
                 >
                   ×
                 </button>
               </div>
             ) : null}
 
-            <div className="inline-flex items-center mt-4 md:mt-8 bg-[#1E0A14] border border-white/10 rounded-full p-1 shadow-lg transition-all" >
+            <div className="inline-flex items-center mt-4 md:mt-8 bg-white border border-[var(--wz-line)] rounded-full p-1 shadow-lg transition-all" >
               <button
                 onClick={() => setBillingPeriod("monthly")}
-                className={`px-4 md:px-6 py-2 rounded-full text-white text-sm shadow-md transition-all duration-300 ${billingPeriod === "monthly"
-                    ? "bg-gradient-to-r from-tertiary to-quaternary"
-                    : "bg-transparent text-gray-300 hover:text-white"
+                className={`px-4 md:px-6 py-2 rounded-full text-sm shadow-md transition-all duration-300 ${billingPeriod === "monthly"
+                    ? "text-white bg-[var(--wz-blue)]"
+                    : "bg-transparent text-[var(--wz-mute)] hover:text-[var(--wz-blue)]"
                   }`}
-              >
-                Monthly
-              </button>
+              ><T k="pricing.d31edb7b" d={"Monthly"} /></button>
               <button
                 onClick={() => setBillingPeriod("annually")}
                 className={`px-4 md:px-6 py-2 rounded-full text-sm transition-all duration-300 flex items-center gap-1.5 ${billingPeriod === "annually"
-                    ? "bg-gradient-to-r from-tertiary to-quaternary text-white"
-                    : "bg-transparent text-gray-300 hover:text-white"
+                    ? "text-white bg-[var(--wz-blue)]"
+                    : "bg-transparent text-[var(--wz-mute)] hover:text-[var(--wz-blue)]"
                   }`}
-              >
-                Annually
-                <span className="text-secondary text-[12px] font-medium tracking-wider">
-                  (Save 10%)
-                </span>
+              ><T k="pricing.60000f68" d={"Annually"} /><span className="text-[var(--wz-blue2)] text-[0.75rem] font-medium tracking-wider"><T k="pricing.97e30436" d={"(Save 10%)"} /></span>
               </button>
             </div>
 
             {isLoadingPricing ? (
-              <p className="mt-4 text-sm text-gray-400">Loading pricing...</p>
+              <p className="mt-4 text-sm text-[var(--wz-mute)]"><T k="pricing.a34dbaa2" d={"Loading pricing..."} /></p>
             ) : null}
 
             {!isLoadingPricing && pricingError ? (
-              <p className="mt-4 text-sm text-amber-300">{pricingError}</p>
+              <p className="mt-4 text-sm text-[var(--wz-blue2)]">{pricingError}</p>
             ) : null}
 
             {!isLoadingPricing && purchaseError ? (
-              <p className="mt-4 text-sm text-amber-300">{purchaseError}</p>
+              <p className="mt-4 text-sm text-[var(--wz-blue2)]">{purchaseError}</p>
             ) : null}
 
             {!isLoadingPricing && purchaseSuccessMessage ? (
-              <p className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+              <p className="mt-4 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
                 {purchaseSuccessMessage}
               </p>
             ) : null}
+            </div>
           </div>
 
+        <div className="relative z-10 container mx-auto">
           <div className="flex flex-wrap justify-center gap-6 md:px-4">
             {/* Starter Plan - only show if developer plan is visible in CMS */}
           {developerPlanRow ? (
             <div
               key={`${billingPeriod}-starter`}
               style={getPlanCardAnimationStyle()}
-              className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-sm bg-gradient-to-br from-[#240D1A] via-[#240D1A] to-[#9120595d] backdrop-blur-lg border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col shadow-2xl hover:-translate-y-1 transition-transform duration-300"
+              className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-sm backdrop-blur-lg border border-[var(--wz-line)] rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col shadow-[0_14px_36px_rgba(14,30,69,0.10)] hover:-translate-y-1 transition-transform duration-300 bg-white"
             >
               <div className="mb-1 md:mb-2">
-                <h3 className="text-xl md:text-2xl font-bold text-white">
-                  WiiZ For Developer
-                </h3>
+                <h3 className="text-xl md:text-2xl font-bold text-[var(--wz-navy)]"><T k="pricing.c1b4741b" d={"WiiZ For Developer"} /></h3>
               </div>
               <div className="mb-2 md:mb-4 flex items-baseline gap-2">
                 {isLoadingPricing ? (
@@ -1479,48 +1486,46 @@ export default function PricingPage() {
                   </div>
                 ) : (
                   <>
-                    <span className="text-3xl md:text-4xl font-bold text-white">
+                    <span className="text-3xl md:text-4xl font-bold text-[var(--wz-navy)]">
                       {displayPrice(getPlanDisplayPrice(selectedStarterPlan), parseApiPrice(starterAnnualPlan?.annual_billing) ?? getPlanDisplayPrice(starterAnnualPlan))}
                     </span>
-                    <span className="text-gray-400 text-sm line-through decoration-gray-400">
+                    <span className="text-[var(--wz-mute)] text-sm line-through decoration-gray-400">
                       {selectedStarterComparePrice !== null ? `${selectedStarterComparePrice.toFixed(2)}` : ""}
                     </span>
-                    <span className="text-gray-300 text-sm">/mo</span>
+                    <span className="text-[var(--wz-mute)] text-sm"><T k="pricing.e9e0ceb5" d={"/mo"} /></span>
                   </>
                 )}
               </div>
               {billingPeriod === "annually" && starterAnnualPlan ? (
-                <p className="-mt-2 mb-3 text-xs text-gray-400">
+                <p className="-mt-2 mb-3 text-xs text-[var(--wz-mute)]">
                   {getAnnualBillingNote(parseApiPrice(starterAnnualPlan.annual_billing) ?? getPlanDisplayPrice(starterAnnualPlan))}
                 </p>
               ) : null}
-              <p className="text-gray-400 text-sm leading-relaxed mb-3 md:mb-6 min-h-[3rem]">
+              <p className="text-[var(--wz-mute)] text-sm leading-relaxed mb-3 md:mb-6 min-h-[3rem]">
                 {developerPlanRow.shortDescription?.trim() || ""}
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 w-full">
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 w-full">
                 <button
                   type="button"
                   onClick={() => openRegistrationModal("developer", developerPlanRow.id, developerPlanRow.planCode || "Developer Plan")}
-                  className="flex-1 py-2.5 md:py-3.5 px-4 rounded-full border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm transition-all text-center"
-                >
-                  Free Trial
-                </button>
+                  className="flex-1 whitespace-nowrap py-2.5 md:py-3.5 px-4 rounded-full border border-[var(--wz-line)] hover:border-[var(--wz-line)] bg-[var(--wz-soft)] hover:bg-[var(--wz-tint)] text-[var(--wz-navy)] font-semibold text-sm transition-all text-center"
+                ><T k="pricing.11d1f91a" d={"Free Trial"} /></button>
                 <button
                   type="button"
                   onClick={handlePurchasePlan}
                   disabled={isStartingCheckout}
                   data-plan-code={selectedDeveloperPlanCode}
-                  className="flex-1 py-2.5 md:py-3.5 px-4 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(216,69,142,0.3)] text-center disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex-1 whitespace-nowrap py-2.5 md:py-3.5 px-4 rounded-full text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(43,87,196,0.3)] text-center disabled:cursor-not-allowed disabled:opacity-70 bg-[var(--wz-blue)]"
                 >
-                  {isStartingCheckout ? "Redirecting..." : "Purchase Plan"}
+                  {isStartingCheckout ? <T k="pricing.a7e1d420" d={"Redirecting..."} /> : <T k="pricing.da1b4d05" d={"Purchase Plan"} />}
                 </button>
               </div>
 
               {starterHighlightedFeatures.length > 0 || starterPlanFeatures.length > 0 ? (
                 <>
-                  <div className="w-full h-px bg-white/10 my-3"></div>
+                  <div className="w-full h-px bg-[var(--wz-tint)] my-3"></div>
                   {starterHighlightedFeatures.map((item, i) => (
-                    <p key={`${item}-${i}`} className="text-secondary mb-1 flex text-sm md:text-base gap-2">
+                    <p key={`${item}-${i}`} className="text-[var(--wz-blue2)] mb-1 flex text-sm md:text-base gap-2">
                       <span className="flex-shrink-0">
                         <Zap size={16} />
                       </span>
@@ -1529,10 +1534,8 @@ export default function PricingPage() {
                   ))}
                   {starterPlanFeatures.length > 0 ? (
                     <>
-                      <div className="w-full h-px bg-white/10 my-3"></div>
-                      <p className="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4">
-                        Features
-                      </p>
+                      <div className="w-full h-px bg-[var(--wz-tint)] my-3"></div>
+                      <p className="text-xs font-bold text-[var(--wz-mute)] capitalize tracking-wider mb-4"><T k="pricing.fc338f87" d={"Features"} /></p>
                       <FeatureList items={starterPlanFeatures} />
                     </>
                   ) : null}
@@ -1546,12 +1549,10 @@ export default function PricingPage() {
             <div
               key={`${billingPeriod}-business`}
               style={getPlanCardAnimationStyle()}
-              className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-sm bg-gradient-to-br from-[#240D1A] via-[#240D1A] to-[#9120595d] backdrop-blur-lg border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col shadow-2xl hover:-translate-y-1 transition-transform duration-300"
+              className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-sm backdrop-blur-lg border border-[var(--wz-line)] rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col shadow-[0_14px_36px_rgba(14,30,69,0.10)] hover:-translate-y-1 transition-transform duration-300 bg-white"
             >
               <div className="mb-1 md:mb-2">
-                <h3 className="text-xl md:text-2xl font-bold text-white">
-                  WiiZ For Business
-                </h3>
+                <h3 className="text-xl md:text-2xl font-bold text-[var(--wz-navy)]"><T k="pricing.eb382a09" d={"WiiZ For Business"} /></h3>
               </div>
               <div className="mb-2 md:mb-4 flex items-baseline gap-2">
                 {isLoadingPricing ? (
@@ -1561,53 +1562,51 @@ export default function PricingPage() {
                   </div>
                 ) : (
                   <>
-                    <span className="text-3xl md:text-4xl font-bold text-white">
+                    <span className="text-3xl md:text-4xl font-bold text-[var(--wz-navy)]">
                       {displayPrice(
                         getPlanDisplayPrice(selectedBusinessMonthlyPlan),
                         parseApiPrice(selectedBusinessAnnualPlan?.annual_billing) ?? getPlanDisplayPrice(selectedBusinessAnnualPlan),
                       )}
                     </span>
                     {selectedBusinessComparePrice !== null ? (
-                      <span className="text-gray-400 text-sm line-through decoration-gray-400">
+                      <span className="text-[var(--wz-mute)] text-sm line-through decoration-gray-400">
                         ${selectedBusinessComparePrice.toFixed(2)}
                       </span>
                     ) : null}
-                    <span className="text-gray-300 text-sm">/mo</span>
+                    <span className="text-[var(--wz-mute)] text-sm"><T k="pricing.e9e0ceb5" d={"/mo"} /></span>
                   </>
                 )}
               </div>
               {billingPeriod === "annually" && selectedBusinessAnnualPlan ? (
-                <p className="-mt-2 mb-3 text-xs text-gray-400">
+                <p className="-mt-2 mb-3 text-xs text-[var(--wz-mute)]">
                   {getAnnualBillingNote(parseApiPrice(selectedBusinessAnnualPlan.annual_billing) ?? getPlanDisplayPrice(selectedBusinessAnnualPlan))}
                 </p>
               ) : null}
-              <p className="text-gray-400 text-sm leading-relaxed mb-3 md:mb-6 min-h-[3rem]">
+              <p className="text-[var(--wz-mute)] text-sm leading-relaxed mb-3 md:mb-6 min-h-[3rem]">
                 {selectedBusinessPlanContent?.shortDescription?.trim() || ""}
               </p>
 
-              <div className="flex flex-wrap gap-3 w-full">
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 w-full">
                 <button
                   type="button"
                   onClick={() => openRegistrationModal("business", 2, "Business Plan")}
-                  className="w-full sm:w-[calc(50%-6px)] py-2.5 md:py-3.5 px-4 rounded-full border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm transition-all text-center"
-                >
-                  Free Trial
-                </button>
+                  className="flex-1 whitespace-nowrap py-2.5 md:py-3.5 px-4 rounded-full border border-[var(--wz-line)] hover:border-[var(--wz-line)] bg-[var(--wz-soft)] hover:bg-[var(--wz-tint)] text-[var(--wz-navy)] font-semibold text-sm transition-all text-center"
+                ><T k="pricing.11d1f91a" d={"Free Trial"} /></button>
                 <button
                   type="button"
                   onClick={() => handlePurchaseBusinessPlan()}
                   disabled={isStartingCheckout}
                   data-plan-code={selectedBusinessPlanCode}
-                  className="w-full sm:w-[calc(50%-6px)] py-2.5 md:py-3.5 px-4 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(216,69,142,0.3)] text-center disabled:cursor-not-allowed disabled:opacity-70"
+                  className="flex-1 whitespace-nowrap py-2.5 md:py-3.5 px-4 rounded-full text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(43,87,196,0.3)] text-center disabled:cursor-not-allowed disabled:opacity-70 bg-[var(--wz-blue)]"
                 >
-                  {isStartingCheckout ? "Redirecting..." : "Purchase Plan"}
+                  {isStartingCheckout ? <T k="pricing.a7e1d420" d={"Redirecting..."} /> : <T k="pricing.da1b4d05" d={"Purchase Plan"} />}
                 </button>
               </div>
               {businessHighlightedFeatures.length > 0 || businessPlanFeatures.length > 0 ? (
                 <>
-                  <div className="w-full h-px bg-white/10 my-3"></div>
+                  <div className="w-full h-px bg-[var(--wz-tint)] my-3"></div>
                   {businessHighlightedFeatures.map((item, i) => (
-                    <p key={`${item}-${i}`} className="text-secondary mb-1 flex text-sm md:text-base gap-2">
+                    <p key={`${item}-${i}`} className="text-[var(--wz-blue2)] mb-1 flex text-sm md:text-base gap-2">
                       <span className="flex-shrink-0">
                         <Zap size={16} />
                       </span>
@@ -1616,10 +1615,8 @@ export default function PricingPage() {
                   ))}
                   {businessPlanFeatures.length > 0 ? (
                     <>
-                      <div className="w-full h-px bg-white/10 my-3"></div>
-                      <p className="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4">
-                        Features
-                      </p>
+                      <div className="w-full h-px bg-[var(--wz-tint)] my-3"></div>
+                      <p className="text-xs font-bold text-[var(--wz-mute)] capitalize tracking-wider mb-4"><T k="pricing.fc338f87" d={"Features"} /></p>
                       <FeatureList items={businessPlanFeatures} />
                     </>
                   ) : null}
@@ -1633,12 +1630,10 @@ export default function PricingPage() {
             <div
               key={`${billingPeriod}-enterprise`}
               style={getPlanCardAnimationStyle()}
-              className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-sm bg-gradient-to-br from-[#240D1A] via-[#240D1A] to-[#9120595d] backdrop-blur-lg border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col shadow-2xl hover:-translate-y-1 transition-transform duration-300"
+              className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-sm backdrop-blur-lg border border-[var(--wz-line)] rounded-2xl md:rounded-3xl p-6 md:p-8 flex flex-col shadow-[0_14px_36px_rgba(14,30,69,0.10)] hover:-translate-y-1 transition-transform duration-300 bg-white"
             >
               <div className="mb-1 md:mb-2">
-                <h3 className="text-xl md:text-2xl font-bold text-white">
-                  WiiZ For Enterprise
-                </h3>
+                <h3 className="text-xl md:text-2xl font-bold text-[var(--wz-navy)]"><T k="pricing.282053da" d={"WiiZ For Enterprise"} /></h3>
               </div>
               <div className="mb-2 md:mb-4 flex items-baseline gap-2">
                 {isLoadingPricing ? (
@@ -1647,26 +1642,22 @@ export default function PricingPage() {
                     <SkeletonBlock className="h-4 w-12" />
                   </div>
                 ) : (
-                  <span className="text-3xl md:text-4xl font-bold text-white">
-                    Custom
-                  </span>
+                  <span className="text-3xl md:text-4xl font-bold text-[var(--wz-navy)]"><T k="pricing.081ae3fd" d={"Custom"} /></span>
                 )}
               </div>
-              <p className="text-gray-400 text-sm leading-relaxed mb-3 md:mb-6 min-h-[3rem]">
+              <p className="text-[var(--wz-mute)] text-sm leading-relaxed mb-3 md:mb-6 min-h-[3rem]">
                 {enterprisePlanContent?.shortDescription?.trim() || ""}
               </p>
               <Link
                 href="/contact"
-                className="w-full sm:w-fit md:w-full py-2.5 md:py-3.5 px-4 md:px-6 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(216,69,142,0.3)] text-center"
-              >
-                Contact Sales
-              </Link>
+                className="w-full sm:w-fit md:w-full py-2.5 md:py-3.5 px-4 md:px-6 rounded-full text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(43,87,196,0.3)] text-center bg-[var(--wz-blue)]"
+              ><T k="pricing.7a0a9bd1" d={"Contact Sales"} /></Link>
 
               {enterpriseHighlightedFeatures.length > 0 || enterprisePlanFeatures.length > 0 ? (
                 <>
-                  <div className="w-full h-px bg-white/10 my-3"></div>
+                  <div className="w-full h-px bg-[var(--wz-tint)] my-3"></div>
                   {enterpriseHighlightedFeatures.map((item, i) => (
-                    <p key={`${item}-${i}`} className="text-secondary mb-1 flex text-sm md:text-base gap-2">
+                    <p key={`${item}-${i}`} className="text-[var(--wz-blue2)] mb-1 flex text-sm md:text-base gap-2">
                       <span className="flex-shrink-0">
                         <Zap size={16} />
                       </span>
@@ -1675,10 +1666,8 @@ export default function PricingPage() {
                   ))}
                   {enterprisePlanFeatures.length > 0 ? (
                     <>
-                      <div className="w-full h-px bg-white/10 my-3"></div>
-                      <p className="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4">
-                        Features
-                      </p>
+                      <div className="w-full h-px bg-[var(--wz-tint)] my-3"></div>
+                      <p className="text-xs font-bold text-[var(--wz-mute)] capitalize tracking-wider mb-4"><T k="pricing.fc338f87" d={"Features"} /></p>
                       <FeatureList items={enterprisePlanFeatures} />
                     </>
                   ) : null}
@@ -1691,14 +1680,14 @@ export default function PricingPage() {
       </section>
 
       {/*
-      <section className="py-10 md:py-12 bg-primary relative font-sans overflow-hidden">
+      <section className="py-10 md:py-12 bg-white relative font-sans overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-8 md:mb-12">
-            <h2 className="text-2xl md:text-4xl font-bold text-white mb-2 md:mb-4 tracking-tight" data-aos="fade-down"
+            <h2 className="text-2xl md:text-4xl font-bold text-[var(--wz-navy)] mb-2 md:mb-4 tracking-tight" data-aos="fade-down"
               data-aos-duration="1000" data-aos-delay="100">
               Need More Power?
             </h2>
-            <p className="text-gray-300 text-sm md:text-base" data-aos="fade-down"
+            <p className="text-[var(--wz-mute)] text-sm md:text-base" data-aos="fade-down"
             >
               Top up your account with one-time run packs anytime.
             </p>
@@ -1713,13 +1702,13 @@ export default function PricingPage() {
               ? Array.from({ length: 3 }).map((_, index) => (
                 <div
                   key={`addon-skeleton-${index}`}
-                  className="w-full md:w-[calc(50%-12px)] xl:w-[calc(25%-18px)] bg-gradient-to-br from-[#12050B] via-[#240D1A] to-[#9120595d] border border-white/10 rounded-2xl md:rounded-3xl p-4 md:p-6 lg:p-8 flex flex-col shadow-2xl"
+                  className="w-full md:w-[calc(50%-12px)] xl:w-[calc(25%-18px)] border border-[var(--wz-line)] rounded-2xl md:rounded-3xl p-4 md:p-6 lg:p-8 flex flex-col shadow-[0_14px_36px_rgba(14,30,69,0.10)] bg-white"
                 >
                   <SkeletonBlock className="h-7 w-3/4" />
                   <div className="mt-3">
                     <SkeletonBlock className="h-4 w-28" />
                   </div>
-                  <div className="w-full h-px bg-white/5 my-6"></div>
+                  <div className="w-full h-px bg-[var(--wz-soft)] my-6"></div>
                   <SkeletonBlock className="h-10 w-28" />
                   <div className="mt-8">
                     <SkeletonBlock className="h-11 w-full" />
@@ -1734,21 +1723,21 @@ export default function PricingPage() {
                   return (
                     <div
                       key={addon.addon_code ?? addon.plan_code ?? addon.name}
-                      className="w-full md:w-[calc(50%-12px)] xl:w-[calc(25%-18px)] bg-gradient-to-br from-[#12050B] via-[#240D1A] to-[#9120595d] border border-white/10 rounded-2xl md:rounded-3xl p-4 md:p-6 lg:p-8 flex flex-col shadow-2xl transition-transform hover:-translate-y-1 duration-300"
+                      className="w-full md:w-[calc(50%-12px)] xl:w-[calc(25%-18px)] border border-[var(--wz-line)] rounded-2xl md:rounded-3xl p-4 md:p-6 lg:p-8 flex flex-col shadow-[0_14px_36px_rgba(14,30,69,0.10)] transition-transform hover:-translate-y-1 duration-300 bg-white"
                     >
-                      <h3 className="text-xl font-bold text-white leading-snug mb-1 md:mb-2">
+                      <h3 className="text-xl font-bold text-[var(--wz-navy)] leading-snug mb-1 md:mb-2">
                         {addon.name}
                       </h3>
-                      <p className="text-gray-400 text-xs mb-3 md:mb-6">
+                      <p className="text-[var(--wz-mute)] text-xs mb-3 md:mb-6">
                         One-time purchase
                       </p>
-                      <div className="w-full h-px bg-white/5 mb-3 md:mb-6"></div>
+                      <div className="w-full h-px bg-[var(--wz-soft)] mb-3 md:mb-6"></div>
                       <div className="mb-4 md:mb-8 flex items-baseline gap-2">
-                        <span className="text-3xl md:text-4xl font-bold text-white">
+                        <span className="text-3xl md:text-4xl font-bold text-[var(--wz-navy)]">
                           {displayPrice(addonPrice)}
                         </span>
                         {addonComparePrice !== null ? (
-                          <span className="text-gray-400 text-sm line-through decoration-gray-400">
+                          <span className="text-[var(--wz-mute)] text-sm line-through decoration-gray-400">
                             {displayPrice(addonComparePrice)}
                           </span>
                         ) : null}
@@ -1763,7 +1752,7 @@ export default function PricingPage() {
                           handlePurchaseAddon(addonCode);
                         }}
                         disabled={isStartingCheckout}
-                        className="md:w-full sm:w-fit w-full px-8 py-2.5 md:py-3 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-medium text-sm hover:opacity-90 transition-opacity mt-auto shadow-[0_0_20px_rgba(216,69,142,0.2)] text-center disabled:cursor-not-allowed disabled:opacity-70"
+                        className="md:w-full sm:w-fit w-full px-8 py-2.5 md:py-3 rounded-full text-white font-medium text-sm hover:opacity-90 transition-opacity mt-auto shadow-[0_0_20px_rgba(43,87,196,0.2)] text-center disabled:cursor-not-allowed disabled:opacity-70 bg-[var(--wz-blue)]"
                       >
                         {isStartingCheckout ? "Redirecting..." : "Buy Pack"}
                       </button>
@@ -1772,23 +1761,23 @@ export default function PricingPage() {
                 }),
                 <div
                   key="custom-addon-pack"
-                  className="w-full md:w-[calc(50%-12px)] xl:w-[calc(25%-18px)] bg-gradient-to-br from-[#12050B] via-[#240D1A] to-[#9120595d] border border-white/10 rounded-2xl md:rounded-3xl p-4 md:p-6 lg:p-8 flex flex-col shadow-2xl transition-transform hover:-translate-y-1 duration-300"
+                  className="w-full md:w-[calc(50%-12px)] xl:w-[calc(25%-18px)] border border-[var(--wz-line)] rounded-2xl md:rounded-3xl p-4 md:p-6 lg:p-8 flex flex-col shadow-[0_14px_36px_rgba(14,30,69,0.10)] transition-transform hover:-translate-y-1 duration-300 bg-white"
                 >
-                  <h3 className="text-xl font-bold text-white leading-snug mb-1 md:mb-2">
+                  <h3 className="text-xl font-bold text-[var(--wz-navy)] leading-snug mb-1 md:mb-2">
                     WiiZ Custom AddOn Pack
                   </h3>
-                  <p className="text-gray-400 text-xs mb-3 md:mb-6">
+                  <p className="text-[var(--wz-mute)] text-xs mb-3 md:mb-6">
                     One-time purchase
                   </p>
-                  <div className="w-full h-px bg-white/5 mb-3 md:mb-6"></div>
+                  <div className="w-full h-px bg-[var(--wz-soft)] mb-3 md:mb-6"></div>
                   <div className="mb-4 md:mb-8 flex items-baseline gap-2">
-                    <span className="text-3xl md:text-4xl font-bold text-white">
+                    <span className="text-3xl md:text-4xl font-bold text-[var(--wz-navy)]">
                       Custom
                     </span>
                   </div>
                   <Link
                     href="/contact"
-                    className="md:w-full sm:w-fit w-full px-8 py-2.5 md:py-3 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-medium text-sm hover:opacity-90 transition-opacity mt-auto shadow-[0_0_20px_rgba(216,69,142,0.2)] text-center"
+                    className="md:w-full sm:w-fit w-full px-8 py-2.5 md:py-3 rounded-full text-white font-medium text-sm hover:opacity-90 transition-opacity mt-auto shadow-[0_0_20px_rgba(43,87,196,0.2)] text-center bg-[var(--wz-blue)]"
                   >
                     Contact Sales
                   </Link>
@@ -1797,7 +1786,7 @@ export default function PricingPage() {
           </div>
 
           {!isLoadingPricing && !pricingError && addonPlans.length === 0 ? (
-            <p className="mt-6 text-center text-sm text-gray-400">
+            <p className="mt-6 text-center text-sm text-[var(--wz-mute)]">
               No add-on packs are available right now.
             </p>
           ) : null}
@@ -1805,30 +1794,23 @@ export default function PricingPage() {
       </section>
       */}
 
-      <section className="relative bg-primary py-10 md:py-12 xl:py-16  font-sans  px-4 overflow-hidden" >
+      <section className="relative bg-white py-10 md:py-12 xl:py-16  font-sans  px-4 overflow-hidden" >
         <div className="container mx-auto px-0 sm:px-6 lg:px-8 relative z-10">
-          <div className="w-full rounded-[1.5rem] md:rounded-[2.5rem] p-6 md:p-8 lg:p-16 flex flex-col md:flex-row items-center justify-between border border-white/10 bg-gradient-to-b from-[#12050B] via-[#240D1A] via-[#3B16299C] to-[#912059C4] shadow-2xl overflow-hidden" data-aos="fade-down" data-aos-duration="700">
+          <div className="w-full rounded-[1.5rem] md:rounded-[2.5rem] p-6 md:p-8 lg:p-16 flex flex-col md:flex-row items-center justify-between border border-[var(--wz-line)] shadow-2xl overflow-hidden bg-white" data-aos="fade-down" data-aos-duration="700">
             <div className="text-center md:text-left w-full md:max-w-2xl mb-6 md:mb-0 pr-0 md:pr-10">
               <h2 className="text-3xl md:text-4xl font-bold mb-2 tracking-tight leading-tight">
-                <span className="text-white">
-                 Start Building Enterprise
-
-                </span>
+                <span className="text-[var(--wz-navy)]"><T k="pricing.304cdd99" d={"Start Building Enterprise"} /></span>
                 <br></br>
-                <span className="text-secondary">AI Agents Today</span>
+                <span className="wz-grad-text"><T k="pricing.25905287" d={"AI Agents Today"} /></span>
               </h2>
-              <p className="text-base text-gray-300 md:leading-relaxed max-w-xl">
-               Join teams using WiiZ to design, deploy, and scale enterprise AI systems with confidence.
-              </p>
+              <p className="text-base text-[var(--wz-mute)] md:leading-relaxed max-w-xl"><T k="pricing.9db46559" d={"Join teams using WiiZ to design, deploy, and scale enterprise AI systems with confidence."} /></p>
             </div>
 
             <div className="flex-shrink-0 md:ml-auto">
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white px-8  py-2.5 md:py-4 rounded-full text-base font-semibold transition-all hover:scale-105 hover:shadow-2xl hover:shadow-[#912059]/60 duration-300 shadow-xl shadow-[#912059]/50"
-              >
-               Get Started
-              </Link>
+                className="inline-flex items-center justify-center text-white px-8  py-2.5 md:py-4 rounded-full text-base font-semibold transition-all hover:scale-105 hover:shadow-2xl hover:shadow-[var(--wz-blue)]/60 duration-300 shadow-xl shadow-[var(--wz-blue)]/50 bg-[var(--wz-blue)]"
+              ><T k="pricing.bd2cb051" d={"Get Started"} /></Link>
             </div>
           </div>
         </div>
@@ -1858,30 +1840,30 @@ export default function PricingPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="pricing-login-modal-title"
-            className="relative w-full max-w-lg overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#150b12] shadow-2xl"
+            className="relative w-full max-w-lg overflow-hidden rounded-[1.5rem] border border-[var(--wz-line)] bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 md:px-6">
+            <div className="flex items-center justify-between border-b border-[var(--wz-line)] px-5 py-4 md:px-6">
               <div>
-                <p className="text-xs uppercase tracking-[0.24em] text-secondary">
-                  {pendingRegistrationType === "business" ? "WiiZ for Business" : "WiiZ for Developer"}
+                <p className="text-xs capitalize tracking-[0.08em] text-[var(--wz-blue2)]">
+                  {pendingRegistrationType === "business" ? <T k="pricing.fc870a13" d={"WiiZ for Business"} /> : <T k="pricing.b26bc867" d={"WiiZ for Developer"} />}
                 </p>
                 <h2
                   id="pricing-login-modal-title"
-                  className="mt-2 text-xl font-semibold text-white"
+                  className="mt-2 text-xl font-semibold text-[var(--wz-navy)]"
                 >
                   {modalView === "login-success"
-                    ? "Login Successful!"
+                    ? <T k="pricing.1d38162c" d={"Login Successful!"} />
                     : modalView === "reset"
-                      ? "Reset Password"
-                      : "Login to purchase plans"}
+                      ? <T k="pricing.3fb75e3b" d={"Reset Password"} />
+                      : <T k="pricing.cfbcb6f4" d={"Login to purchase plans"} hl />}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={closeLoginModal}
-                aria-label="Close login modal"
-                className="flex h-10 w-10 items-center justify-center rounded-full text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
+                aria-label={tx("pricing.0d191b86", "Close login modal")}
+                className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--wz-mute)] transition-colors hover:bg-[var(--wz-tint)] hover:text-[var(--wz-blue)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1890,13 +1872,11 @@ export default function PricingPage() {
             <div className="px-5 py-5 md:px-6 md:py-6">
               {modalView === "login-success" ? (
                 <div className="space-y-6">
-                  <p className="text-sm leading-7 text-gray-300">
-                    Now please select the plan you want to purchase.
-                  </p>
+                  <p className="text-sm leading-7 text-[var(--wz-mute)]"><T k="pricing.5d327d3a" d={"Now please select the plan you want to purchase."} /></p>
                   {/* <div className="flex flex-col gap-3">
                     <a
                       href={HUB_LOGIN_URL}
-                      className="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                      className="inline-flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 bg-[var(--wz-blue)]"
                     >
                       Go to Hub at WiiZ Atlas 2.0
                     </a>
@@ -1904,30 +1884,27 @@ export default function PricingPage() {
                 </div>
               ) : modalView === "reset" ? (
                 <form className="space-y-4" onSubmit={handleResetPassword}>
-                  <p className="text-sm leading-7 text-gray-300">
-                    Enter your email and we&apos;ll send you a reset link.
-                  </p>
+                  <p className="text-sm leading-7 text-[var(--wz-mute)]"><T k="pricing.85d18d77" d={"Enter your email and we'll send you a reset link."} /></p>
 
                   <div>
-                    <label className="mb-2 block text-sm text-gray-300">
-                      Email Address <span className="text-white">*</span>
+                    <label className="mb-2 block text-sm text-[var(--wz-mute)]"><T k="pricing.09ba557f" d={"Email Address"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
                     </label>
                     <input
                       type="email"
                       value={resetEmail}
                       onChange={(event) => setResetEmail(event.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-gray-500 focus:border-[#ab386a] focus:outline-none"
+                      className="w-full rounded-xl border border-[var(--wz-line)] bg-[var(--wz-soft)] px-4 py-3 text-sm text-[var(--wz-navy)] placeholder:text-gray-500 focus:border-[var(--wz-blue2)] focus:outline-none"
                     />
                   </div>
 
                   {resetError ? (
-                    <div className="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                    <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
                       {resetError}
                     </div>
                   ) : null}
 
                   {resetSuccessMessage ? (
-                    <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+                    <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
                       {resetSuccessMessage}
                     </div>
                   ) : null}
@@ -1936,42 +1913,38 @@ export default function PricingPage() {
                     <button
                       type="submit"
                       disabled={isSendingResetLink}
-                      className="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+                      className="inline-flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70 bg-[var(--wz-blue)]"
                     >
-                      {isSendingResetLink ? "Sending..." : "Send reset link"}
+                      {isSendingResetLink ? <T k="pricing.c338c191" d={"Sending..."} /> : <T k="pricing.b8ec5543" d={"Send reset link"} />}
                     </button>
                     <button
                       type="button"
                       onClick={switchToLoginView}
-                      className="inline-flex w-full items-center justify-center rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-gray-200 transition-colors hover:bg-white/10 hover:text-white"
-                    >
-                      Back to Login
-                    </button>
+                      className="inline-flex w-full items-center justify-center rounded-full border border-[var(--wz-line)] px-5 py-3 text-sm font-semibold text-[var(--wz-mute)] transition-colors hover:bg-[var(--wz-tint)] hover:text-[var(--wz-blue)]"
+                    ><T k="pricing.b5cd3215" d={"Back to Login"} /></button>
                   </div>
                 </form>
               ) : (
                 <form className="space-y-4" onSubmit={handleLoginSubmit}>
                   <div>
-                    <label className="mb-2 block text-sm text-gray-300">
-                      Username <span className="text-white">*</span>
+                    <label className="mb-2 block text-sm text-[var(--wz-mute)]"><T k="pricing.84c29015" d={"Username"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
                     </label>
                     <input
                       type="text"
                       value={loginForm.username}
                       onChange={handleLoginChange("username")}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-gray-500 focus:border-[#ab386a] focus:outline-none"
+                      className="w-full rounded-xl border border-[var(--wz-line)] bg-[var(--wz-soft)] px-4 py-3 text-sm text-[var(--wz-navy)] placeholder:text-gray-500 focus:border-[var(--wz-blue2)] focus:outline-none"
                     />
                   </div>
 
-                  <label className="mb-2 block text-sm text-gray-300">
-                    Password <span className="text-white">*</span>
+                  <label className="mb-2 block text-sm text-[var(--wz-mute)]"><T k="pricing.8be3c943" d={"Password"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
                   </label>
                   <div className="relative">
                     <input
                       type={showPassword ? "text" : "password"}
                       value={loginForm.password}
                       onChange={handleLoginChange("password")}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-gray-500 focus:border-[#ab386a] focus:outline-none pr-12"
+                      className="w-full rounded-xl border border-[var(--wz-line)] bg-[var(--wz-soft)] px-4 py-3 text-sm text-[var(--wz-navy)] placeholder:text-gray-500 focus:border-[var(--wz-blue2)] focus:outline-none pr-12"
                     />
                     <button
                       type="button"
@@ -1985,8 +1958,7 @@ export default function PricingPage() {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm text-gray-300">
-                      Verify you are human <span className="text-white">*</span>
+                    <label className="mb-2 block text-sm text-[var(--wz-mute)]"><T k="pricing.f098a2b9" d={"Verify you are human"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
                     </label>
                     <div className="w-full overflow-hidden">
                       <div
@@ -1997,7 +1969,7 @@ export default function PricingPage() {
                   </div>
 
                   {loginError ? (
-                    <div className="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                    <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
                       {loginError}
                     </div>
                   ) : null}
@@ -2005,33 +1977,28 @@ export default function PricingPage() {
                   <button
                     type="submit"
                     disabled={isLoggingIn || isStartingCheckout}
-                    className="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+                    className="inline-flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70 bg-[var(--wz-blue)]"
                   >
                     {isLoggingIn
-                      ? "Logging in..."
+                      ? <T k="pricing.2b01abd3" d={"Logging in..."} />
                       : isStartingCheckout
-                        ? "Redirecting..."
-                        : "Login"}
+                        ? <T k="pricing.a7e1d420" d={"Redirecting..."} />
+                        : <T k="pricing.4e5a2893" d={"Login"} />}
                   </button>
 
-                  <div className="space-y-2 pt-1 text-sm text-gray-300">
-                    <p>
-                      Don&apos;t have an account?{" "}
+                  <div className="space-y-2 pt-1 text-sm text-[var(--wz-mute)]">
+                    <p><T k="pricing.f838dc11" d={"Don't have an account?"} />{" "}
                       <Link
                         href={`/register?user_type=${pendingRegistrationType}`}
-                        className="font-semibold text-secondary hover:text-white"
-                      >
-                        Create a new account
-                      </Link>
+                        className="font-semibold text-[var(--wz-blue2)] hover:text-[var(--wz-blue)]"
+                      ><T k="pricing.19e93057" d={"Create a new account"} /></Link>
                     </p>
                     <p>
                       <button
                         type="button"
                         onClick={switchToResetView}
-                        className="font-semibold text-secondary hover:text-white"
-                      >
-                        Forgot password?
-                      </button>
+                        className="font-semibold text-[var(--wz-blue2)] hover:text-[var(--wz-blue)]"
+                      ><T k="pricing.4c29f7f0" d={"Forgot password?"} /></button>
                     </p>
                   </div>
                 </form>
@@ -2048,26 +2015,26 @@ export default function PricingPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="registration-modal-title"
-            className="relative w-full max-w-2xl lg:max-w-3xl overflow-hidden rounded-[1.5rem] md:rounded-[2rem] border border-white/20 bg-gradient-to-b from-[#251321] to-primary px-6 py-7 sm:px-10 sm:py-9 md:px-12 md:py-10 shadow-2xl my-auto max-h-[92vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            className="relative w-full max-w-2xl lg:max-w-3xl overflow-hidden rounded-[1.5rem] md:rounded-[2rem] border border-[var(--wz-line)] px-6 py-7 sm:px-10 sm:py-9 md:px-12 md:py-10 shadow-2xl my-auto max-h-[92vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden bg-[var(--wz-soft)]"
           >
             <button
               type="button"
               onClick={closeRegistrationModal}
-              className="absolute top-5 right-5 z-10 p-2 rounded-full bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition-colors"
-              aria-label="Close modal"
+              className="absolute top-5 right-5 z-10 p-2 rounded-full bg-[var(--wz-soft)] hover:bg-[var(--wz-tint)] text-[var(--wz-mute)] hover:text-[var(--wz-blue)] transition-colors"
+              aria-label={tx("pricing.70d3a544", "Close modal")}
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex justify-center mb-4">
-              <img src="/api/assets/logos/primary-white-logo.png" alt="WiiZ Logo" className="h-12 sm:h-14 w-auto" />
+              <img src="/api/assets/logos/primary-white-logo.png" alt={tx("pricing.50045aaa", "WiiZ Logo")} className="h-12 sm:h-14 w-auto" />
             </div>
 
             <div className="text-center mb-6">
-              <h2 id="registration-modal-title" className="text-2xl md:text-3xl font-bold text-white mb-1 tracking-tight">
+              <h2 id="registration-modal-title" className="text-2xl md:text-3xl font-bold text-[var(--wz-navy)] mb-1 tracking-tight">
                 {registrationModal.userType === "business"
-                  ? "Create a Business Account"
-                  : "Create a Developer Account"}
+                  ? <T k="pricing.124c4d0e" d={"Create a Business Account"} />
+                  : <T k="pricing.b2feb7f4" d={"Create a Developer Account"} hl />}
               </h2>
             </div>
 

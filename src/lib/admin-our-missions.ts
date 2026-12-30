@@ -33,7 +33,7 @@ function mapMissionRow(row: OurMissionDbRow): OurMissionRow {
 }
 
 const DEFAULT_MISSIONS = [
-  "To empower enterprises to design, deploy, and orchestrate AI agents that automate complex workflows and unlock new levels of productivity.",
+  "To empower enterprises to design, deploy, and orchestrate AI agents that agentify complex workflows and unlock new levels of productivity.",
   "To ensure that AI systems operate with trust, governance, and transparency so organizations can scale AI responsibly.",
   "To create a unified platform where humans and AI agents collaborate seamlessly to transform how businesses operate and innovate.",
 ];

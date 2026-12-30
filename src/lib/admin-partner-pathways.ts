@@ -70,7 +70,7 @@ const DEFAULT_PATHWAYS = [
     buttonText: "Register Now",
     points: JSON.stringify([
       "Embed WiiZ's engine directly into your platform.",
-      "Offer unparalleled automation to your customers.",
+      "Offer unparalleled Agentification to your customers.",
       "Create new value with a seamless, integrated experience.",
       "Unlock new joint revenue and marketing models.",
     ]),

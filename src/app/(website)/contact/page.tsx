@@ -1,5 +1,8 @@
 "use client";
 
+import PageHero from "@/src/components/website/page-hero";
+import { recordEnquiry } from "@/src/lib/record-enquiry";
+import { T, useSiteText } from "@/src/components/website/site-text";
 import "leaflet/dist/leaflet.css";
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
 import { Instagram, Linkedin, Youtube } from "lucide-react";
@@ -90,6 +93,7 @@ function getErrorMessage(error: unknown) {
 }
 
 export default function ContactPage() {
+  const tx = useSiteText();
   const [formData, setFormData] = useState<ContactForm>(initialFormData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -326,6 +330,7 @@ export default function ContactPage() {
     setErrorMessage("");
     setSuccessMessage("");
 
+    let recorded = false;
     try {
       const response = await fetch(
         buildPublicApiUrl(UTILITY_API_BASE_URL, "/contactMessage"),
@@ -339,6 +344,8 @@ export default function ContactPage() {
       );
 
       const payload = await response.json().catch(() => null);
+      recordEnquiry("contact", data, response.ok);
+      recorded = true;
 
       if (!response.ok) {
         throw new Error(
@@ -357,6 +364,7 @@ export default function ContactPage() {
         window.grecaptcha.reset(recaptchaWidgetIdRef.current);
       }
     } catch (error) {
+      if (!recorded) recordEnquiry("contact", data, false);
       setErrorMessage(getErrorMessage(error));
       setRecaptchaToken("");
 
@@ -370,93 +378,75 @@ export default function ContactPage() {
 
   return (
     <main>
-      <section className="bg-primary text-white py-8 md:py-12 lg:py-20 px-4 md:px-6 lg:px-4 font-sans min-h-screen font-sans">
+      <PageHero center eyebrow={<T k="contact.9ad0ccff" d={"Contact Us"} />} title={<T k="contact.26e00b08" d={"Get In Touch"} hl />} text={<T k="contact.4ea68a64" d={"Please submit the below form to connect with the WiiZ team."} />} />
+      <section className="bg-[var(--wz-soft)] text-[var(--wz-navy)] py-8 md:py-12 px-4 md:px-6 lg:px-4 font-sans">
         <div className="container mx-auto md:px-6 lg:px-8">
-          <div className="mb-8 md:mb-12">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 md:mb-4">
-              Get In Touch
-            </h2>
-            <p className="text-gray-300  md:text-base">
-              Please submit the below form to connect with the WiiZ team.
-            </p>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-12 lg:gap-6  xl:gap-16">
             <div className="lg:col-span-3">
-              <div className="bg-gradient-to-b to-primary from-[#251321] border border-white/20  rounded-xl md:rounded-[2rem] p-4 md:p-6 lg:p-10 shadow-2xl">
+              <div className="wz-form p-5 md:p-8">
                 <form
                   className="space-y-4 md:space-y-6"
                   onSubmit={handleSubmit}
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                     <div>
-                      <label className="block  text-sm text-gray-300 mb-2">
-                        Full Name
-                      </label>
+                      <label className="block  text-sm text-[var(--wz-mute)] mb-2"><T k="contact.64346b48" d={"Full Name"} /></label>
                       <input
                         type="text"
                         value={formData.name}
                         onChange={handleChange("name")}
-                        placeholder="John"
-                        className="w-full bg-[#FFFFFF0D] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-[#ab386a] transition-colors  placeholder:text-gray-300"
+                        placeholder={tx("contact.5753a498", "John")}
+                        className="w-full bg-[#FFFFFF0D] border border-[var(--wz-line)] rounded-xl px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-[var(--wz-blue2)] transition-colors  placeholder:text-[var(--wz-mute)]"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm  text-gray-300 mb-2">
-                        Email
-                      </label>
+                      <label className="block text-sm  text-[var(--wz-mute)] mb-2"><T k="contact.84add5b2" d={"Email"} /></label>
                       <input
                         type="email"
                         value={formData.email}
                         onChange={handleChange("email")}
-                        placeholder="example@gmail.com"
-                        className="w-full bg-[#FFFFFF0D] border border-white/10  rounded-xl  px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-[#ab386a] transition-colors placeholder:text-gray-300"
+                        placeholder={tx("contact.5d59f22e", "example@gmail.com")}
+                        className="w-full bg-[#FFFFFF0D] border border-[var(--wz-line)]  rounded-xl  px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-[var(--wz-blue2)] transition-colors placeholder:text-[var(--wz-mute)]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm  text-gray-300 mb-2">
-                      Subject
-                    </label>
+                    <label className="block text-sm  text-[var(--wz-mute)] mb-2"><T k="contact.8d183dbd" d={"Subject"} /></label>
                     <input
                       type="text"
                       value={formData.subject}
                       onChange={handleChange("subject")}
-                      placeholder="How can we help?"
-                      className="w-full bg-[#FFFFFF0D] border border-white/10  rounded-xl  px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-[#ab386a] transition-colors placeholder:text-gray-300"
+                      placeholder={tx("contact.d9961547", "How can we help?")}
+                      className="w-full bg-[#FFFFFF0D] border border-[var(--wz-line)]  rounded-xl  px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-[var(--wz-blue2)] transition-colors placeholder:text-[var(--wz-mute)]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm  text-gray-300 mb-2">
-                      Message
-                    </label>
+                    <label className="block text-sm  text-[var(--wz-mute)] mb-2"><T k="contact.68f4145f" d={"Message"} /></label>
                     <textarea
                       rows={4}
                       value={formData.message}
                       onChange={handleChange("message")}
-                      placeholder="Tell us more about your project..."
-                      className="w-full bg-[#FFFFFF0D] border border-white/10 font-light rounded-xl  px-3 md:px-4 py-2 md:py-3 text-white focus:outline-none focus:border-[#ab386a] transition-colors resize-none placeholder:text-gray-300"
+                      placeholder={tx("contact.ac5157b5", "Tell us more about your project...")}
+                      className="w-full bg-[#FFFFFF0D] border border-[var(--wz-line)] font-light rounded-xl  px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] focus:outline-none focus:border-[var(--wz-blue2)] transition-colors resize-none placeholder:text-[var(--wz-mute)]"
                     ></textarea>
                   </div>
 
                   {errorMessage ? (
-                    <p className="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                    <p className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
                       {errorMessage}
                     </p>
                   ) : null}
 
                   {successMessage ? (
-                    <p className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+                    <p className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
                       {successMessage}
                     </p>
                   ) : null}
 
                   <div>
-                    <label className="block text-sm font-light text-gray-300 mb-2">
-                      Verify you are human
-                    </label>
+                    <label className="block text-sm font-light text-[var(--wz-mute)] mb-2"><T k="contact.f098a2b9" d={"Verify you are human"} /></label>
                     <div className="w-full overflow-hidden">
                       <div
                         ref={recaptchaContainerRef}
@@ -469,17 +459,17 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="bg-gradient-to-r from-[#912059] to-[#D87AAA] disabled:cursor-not-allowed disabled:opacity-70 hover:scale-105 text-white px-4 md:px-6 lg:px-8 py-2.5 md:py-3.5 rounded-full text-sm md:text-base font-medium transition-all shadow-lg hover:shadow-xl"
+                      className="disabled:cursor-not-allowed disabled:opacity-70 hover:scale-105 text-white px-4 md:px-6 lg:px-8 py-2.5 md:py-3.5 rounded-full text-sm md:text-base font-medium transition-all shadow-lg hover:shadow-xl bg-[var(--wz-blue)]"
                     >
-                      {isSubmitting ? "Submitting..." : "Submit"}
+                      {isSubmitting ? <T k="contact.46a1a691" d={"Submitting..."} /> : <T k="contact.2dacf659" d={"Submit"} />}
                     </button>
                   </div>
                 </form>
               </div>
             </div>
 
-            <div className="lg:col-span-2 flex flex-col pt-4">
-              <h3 className="text-xl font-semibold mb-4 md:mb-8">Contact Us</h3>
+            <div className="lg:col-span-2 flex flex-col rounded-[20px] border border-[var(--wz-line)] bg-white p-5 md:p-7">
+              <h3 className="text-xl font-semibold mb-4 md:mb-8"><T k="contact.9ad0ccff" d={"Contact Us"} /></h3>
 
               <a
                 data-aos="fade-left"
@@ -487,9 +477,9 @@ export default function ContactPage() {
                 href="https://maps.app.goo.gl/pVmcqY4Ao14z44om9"
                 target="_blank"
                 rel="noreferrer"
-                className="flex gap-5 mb-8"
+                className="flex gap-4 mb-5"
               >
-                <div className="flex-shrink-0 w-8 md:w-12 h-8 md:h-12 bg-white/10 border border-white/10 rounded-xl flex items-center justify-center text-gray-200">
+                <div className="flex-shrink-0 w-8 md:w-12 h-8 md:h-12 bg-[var(--wz-tint)] border border-[var(--wz-line)] rounded-xl flex items-center justify-center text-[var(--wz-mute)]">
                   <svg
                     className="md:w-5 md:h-5 w-4 h-4"
                     fill="none"
@@ -511,14 +501,8 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold text-secondary uppercase tracking-wider mb-1 md:mb-2">
-                    Middle East Headquarters
-                  </h4>
-                  <p className="text-gray-300 hover:text-white text-sm leading-relaxed">
-                    Unit 102 Office, Level 01, Innovation One, DIFC
-                    <br />
-                    Dubai, UAE. P.O. Box 507211
-                  </p>
+                  <h4 className="text-xs font-semibold text-[var(--wz-blue2)] capitalize tracking-wider mb-1 md:mb-2"><T k="contact.ed120378" d={"Middle East Headquarters"} /></h4>
+                  <p className="text-[var(--wz-mute)] hover:text-[var(--wz-blue)] text-sm leading-relaxed"><T k="contact.2720570c" d={"Unit 102 Office, Level 01, Innovation One, DIFC"} /><br /><T k="contact.900ad38e" d={"Dubai, UAE. P.O. Box 507211"} /></p>
                 </div>
               </a>
 
@@ -528,9 +512,9 @@ export default function ContactPage() {
                 href="https://maps.app.goo.gl/Tv1zo6tzLoVBxbc56"
                 target="_blank"
                 rel="noreferrer"
-                className="flex gap-5 mb-8"
+                className="flex gap-4 mb-5"
               >
-                <div className="flex-shrink-0 w-8 md:w-12 h-8 md:h-12 bg-white/10 border border-white/10 rounded-xl flex items-center justify-center text-gray-200">
+                <div className="flex-shrink-0 w-8 md:w-12 h-8 md:h-12 bg-[var(--wz-tint)] border border-[var(--wz-line)] rounded-xl flex items-center justify-center text-[var(--wz-mute)]">
                   <svg
                     className="md:w-5 md:h-5 w-4 h-4"
                     fill="none"
@@ -552,18 +536,8 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold text-secondary uppercase tracking-wider mb-1 md:mb-2">
-                    India Headquarters
-                  </h4>
-                  <p className="text-gray-300 hover:text-white text-sm leading-relaxed">
-                    Floor No. 12, Flat No. 1206, Marathon Icon,
-                    <br />
-                    Ganpatrao Kadam Marg,
-                    <br />
-                    Opp. Peninsula Corporate Park,
-                    <br />
-                    Lower Parel West, Mumbai, Maharashtra – 400013
-                  </p>
+                  <h4 className="text-xs font-semibold text-[var(--wz-blue2)] capitalize tracking-wider mb-1 md:mb-2"><T k="contact.28746e8a" d={"India Headquarters"} /></h4>
+                  <p className="text-[var(--wz-mute)] hover:text-[var(--wz-blue)] text-sm leading-relaxed"><T k="contact.74013ec7" d={"Floor No. 12, Flat No. 1206, Marathon Icon,"} /><br /><T k="contact.a3152c67" d={"Ganpatrao Kadam Marg,"} /><br /><T k="contact.b2fd9283" d={"Opp. Peninsula Corporate Park,"} /><br /><T k="contact.988dcbd5" d={"Lower Parel West, Mumbai, Maharashtra – 400013"} /></p>
                 </div>
               </a>
               <a
@@ -572,9 +546,9 @@ export default function ContactPage() {
                 href="https://www.google.com/maps/search/?api=1&query=108+West+13th+Street%2C+Wilmington%2C+New+Castle%2C+19801%2C+DE%2C+USA"
                 target="_blank"
                 rel="noreferrer"
-                className="flex gap-5 mb-8"
+                className="flex gap-4 mb-5"
               >
-                <div className="flex-shrink-0 w-8 md:w-12 h-8 md:h-12 bg-white/10 border border-white/10 rounded-xl flex items-center justify-center text-gray-200">
+                <div className="flex-shrink-0 w-8 md:w-12 h-8 md:h-12 bg-[var(--wz-tint)] border border-[var(--wz-line)] rounded-xl flex items-center justify-center text-[var(--wz-mute)]">
                   <svg
                     className="md:w-5 md:h-5 w-4 h-4"
                     fill="none"
@@ -596,16 +570,8 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold text-secondary uppercase tracking-wider mb-1 md:mb-2">
-                    USA Headquarters
-                  </h4>
-                  <p className="text-gray-300 hover:text-white text-sm leading-relaxed">
-                    108, West 13th Street,
-                    <br />
-                    Wilmington, New Castle
-                    <br />
-                    19801, DE, USA
-                  </p>
+                  <h4 className="text-xs font-semibold text-[var(--wz-blue2)] capitalize tracking-wider mb-1 md:mb-2"><T k="contact.1692f18b" d={"USA Headquarters"} /></h4>
+                  <p className="text-[var(--wz-mute)] hover:text-[var(--wz-blue)] text-sm leading-relaxed"><T k="contact.1958e22f" d={"108, West 13th Street,"} /><br /><T k="contact.8104751f" d={"Wilmington, New Castle"} /><br /><T k="contact.2ecb6ef9" d={"19801, DE, USA"} /></p>
                 </div>
               </a>
 
@@ -615,9 +581,9 @@ export default function ContactPage() {
                 href="https://maps.app.goo.gl/dvGYut9Ycdge3S6E8"
                 target="_blank"
                 rel="noreferrer"
-                className="flex gap-5 mb-8"
+                className="flex gap-4 mb-5"
               >
-                <div className="flex-shrink-0 w-8 md:w-12 h-8 md:h-12 bg-white/10 border border-white/10 rounded-xl flex items-center justify-center text-gray-200">
+                <div className="flex-shrink-0 w-8 md:w-12 h-8 md:h-12 bg-[var(--wz-tint)] border border-[var(--wz-line)] rounded-xl flex items-center justify-center text-[var(--wz-mute)]">
                   <svg
                     className="md:w-5 md:h-5 w-4 h-4"
                     fill="none"
@@ -639,22 +605,18 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold text-secondary uppercase tracking-wider mb-1 md:mb-2">
-                    Product R&D Center
-                  </h4>
-                  <p className="text-gray-300 hover:text-white text-sm leading-relaxed">
-                    Bangalore, India
-                  </p>
+                  <h4 className="text-xs font-semibold text-[var(--wz-blue2)] capitalize tracking-wider mb-1 md:mb-2"><T k="contact.1570afa0" d={"Product R&D Center"} /></h4>
+                  <p className="text-[var(--wz-mute)] hover:text-[var(--wz-blue)] text-sm leading-relaxed"><T k="contact.bf984a20" d={"Bangalore, India"} /></p>
                 </div>
               </a>
 
               <a
                 data-aos="fade-left"
                 data-aos-delay="150"
-                href="mailto:sales@estrel.ai"
-                className="flex gap-5 mb-6 md:mb-10"
+                href="mailto:sales@wiiz.it"
+                className="flex gap-4 mb-5"
               >
-                <div className="flex-shrink-0 w-8 h-8 md:w-12 md:h-12 bg-white/10 border border-white/10 rounded-xl flex items-center justify-center text-gray-200">
+                <div className="flex-shrink-0 w-8 h-8 md:w-12 md:h-12 bg-[var(--wz-tint)] border border-[var(--wz-line)] rounded-xl flex items-center justify-center text-[var(--wz-mute)]">
                   <svg
                     className="md:w-5 md:h-5 w-4 h-4"
                     fill="none"
@@ -670,12 +632,8 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold text-secondary uppercase tracking-wider mb-2">
-                    Email Address
-                  </h4>
-                  <div className="text-gray-300 text-sm hover:text-white transition-colors">
-                    sales@estrel.ai
-                  </div>
+                  <h4 className="text-xs font-semibold text-[var(--wz-blue2)] capitalize tracking-wider mb-2"><T k="contact.09ba557f" d={"Email Address"} /></h4>
+                  <div className="text-[var(--wz-mute)] text-sm hover:text-[var(--wz-blue)] transition-colors"><T k="contact.80e71fe7" d={"sales@wiiz.it"} /></div>
                 </div>
               </a>
               <div
@@ -683,9 +641,7 @@ export default function ContactPage() {
                 data-aos-delay="180"
                 className="mb-8 md:mb-10"
               >
-                <h4 className="text-xs font-semibold text-secondary uppercase tracking-wider mb-3">
-                  Follow Us
-                </h4>
+                <h4 className="text-xs font-semibold text-[var(--wz-blue2)] capitalize tracking-wider mb-3"><T k="contact.cca2bfb1" d={"Follow Us"} /></h4>
                 <div className="flex flex-wrap items-center gap-3">
                   {contactSocialLinks.map(({ label, href, Icon }) => (
                     <a
@@ -693,7 +649,7 @@ export default function ContactPage() {
                       href={href}
                       aria-label={label}
                       title={label}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-gray-200 transition-all hover:-translate-y-0.5 hover:border-secondary/50 hover:bg-white/15 hover:text-white"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--wz-line)] bg-[var(--wz-tint)] text-[var(--wz-mute)] transition-all hover:-translate-y-0.5 hover:border-secondary/50 hover:bg-[var(--wz-tint)] hover:text-[var(--wz-blue)]"
                     >
                       <Icon className="h-5 w-5" />
                     </a>
@@ -706,7 +662,7 @@ export default function ContactPage() {
             {/* <div
               data-aos="fade-up"
               data-aos-delay="200"
-              className="lg:col-span-5 w-full rounded-2xl overflow-hidden border border-white/10 shadow-lg bg-white p-2"
+              className="lg:col-span-5 w-full rounded-2xl overflow-hidden border border-[var(--wz-line)] shadow-lg bg-white p-2"
             >
               <div
                 ref={mapContainerRef}

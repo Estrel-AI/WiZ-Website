@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/src/components/website/site-text";
+
 type SocialAuthButtonsProps = {
   intent: "login" | "signup";
   variant?: "full" | "icons";
@@ -50,7 +52,7 @@ function GoogleIcon() {
 function GitHubIcon() {
   return (
     <svg
-      className="h-5 w-5 text-white"
+      className="h-5 w-5 text-[#181717]"
       fill="currentColor"
       viewBox="0 0 24 24"
       aria-hidden="true"
@@ -97,7 +99,7 @@ export default function SocialAuthButtons({
               href={authUrl(provider.id)}
               aria-label={`Continue with ${provider.label}`}
               title={`Continue with ${provider.label}`}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-colors hover:bg-white/10"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--wz-line)] bg-white transition-colors hover:border-[var(--wz-blue2)] hover:bg-[var(--wz-soft)]"
             >
               <Icon />
             </a>
@@ -117,19 +119,19 @@ export default function SocialAuthButtons({
             <a
               key={provider.id}
               href={authUrl(provider.id)}
-              className="flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
+              className="flex items-center justify-center gap-3 rounded-xl border border-[var(--wz-line)] bg-white px-4 py-3 text-sm font-medium text-[var(--wz-navy)] transition-colors hover:border-[var(--wz-blue2)] hover:bg-[var(--wz-soft)]"
             >
               <Icon />
-              <span>Continue with {provider.label}</span>
+              <span><T k="login.6433fa54" d={"Continue with"} />{" "}{provider.label}</span>
             </a>
           );
         })}
       </div>
 
-      <div className="flex items-center gap-3 text-xs uppercase tracking-[0.24em] text-gray-400">
-        <span className="h-px flex-1 bg-white/10" />
-        <span>Or</span>
-        <span className="h-px flex-1 bg-white/10" />
+      <div className="flex items-center gap-3 text-xs capitalize tracking-[0.08em] text-gray-400">
+        <span className="h-px flex-1 bg-[var(--wz-line)]" />
+        <span><T k="login.e72184f5" d={"Or"} /></span>
+        <span className="h-px flex-1 bg-[var(--wz-line)]" />
       </div>
     </div>
   );

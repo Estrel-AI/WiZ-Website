@@ -83,7 +83,7 @@ function OverlayButton({
       )}
     >
       <span className="pointer-events-none absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus:opacity-100 shadow-md">
-        <Edit3 className="h-3.5 w-3.5 text-[#E68F17]" />
+        <Edit3 className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
         {label}
       </span>
       {children}
@@ -540,17 +540,17 @@ export default function AdminHomeUseCasesPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-[24px] border border-[#2B1826] bg-[#1C0D17] p-2 shadow-inner">
+            <div className="overflow-hidden rounded-[24px] border border-[var(--wz-navy)] bg-[var(--wz-night)] p-2 shadow-inner">
               <OverlayButton
                 label="Edit Section Header"
                 active={headerModalOpen}
                 onClick={() => setHeaderModalOpen(true)}
-                className="block w-full rounded-[20px] bg-[#1C0D17] px-6 py-10 font-sans md:px-12 md:py-14"
+                className="block w-full rounded-[20px] bg-[var(--wz-night)] px-6 py-10 font-sans md:px-12 md:py-14"
               >
                 <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                   <div className="flex flex-col items-start max-w-3xl">
-                    <div className="mb-4 inline-block rounded-full border border-[#5E4A47] bg-[#211A2533] px-4 py-1">
-                      <span className="text-[12px] font-bold uppercase tracking-widest text-[#E68F17]">
+                    <div className="mb-4 inline-block rounded-full border border-[var(--wz-blue)] bg-[#211A2533] px-4 py-1">
+                      <span className="text-[12px] font-bold uppercase tracking-widest text-[var(--wz-accent)]">
                         {draft.badgeText || "USE CASES"}
                       </span>
                     </div>
@@ -565,10 +565,10 @@ export default function AdminHomeUseCasesPage() {
                   <Link
                     href={draft.buttonUrl || "#"}
                     onClick={(e) => e.preventDefault()}
-                    className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#E68F17] px-6 py-2.5 text-sm font-semibold text-[#E68F17] transition-all group hover:bg-[#E68F17] hover:text-[#1C0D17]"
+                    className="inline-flex shrink-0 items-center justify-center rounded-full border border-[var(--wz-accent)] px-6 py-2.5 text-sm font-semibold text-[var(--wz-accent)] transition-all group hover:bg-[var(--wz-accent)] hover:text-[var(--wz-night)]"
                   >
                     {draft.buttonText || "View All Agents"}
-                    <ArrowRight className="ml-2 h-4 w-4 text-[#E68F17] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1C0D17]" />
+                    <ArrowRight className="ml-2 h-4 w-4 text-[var(--wz-accent)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--wz-night)]" />
                   </Link>
                 </div>
               </OverlayButton>

@@ -164,7 +164,7 @@ export function WaterDropCursor() {
               transform: "translate(-50%, -50%)",
               animation: "waterRipple 800ms cubic-bezier(0.1, 0.8, 0.3, 1) forwards",
             }}
-            className="absolute rounded-full border border-cyan-400/80 bg-[#98235f]/10 backdrop-blur-xs shadow-[0_0_15px_rgba(230,143,23,0.5)]"
+            className="absolute rounded-full border border-cyan-400/80 bg-[var(--wz-blue)]/10 backdrop-blur-xs shadow-[0_0_15px_rgba(252,175,23,0.5)]"
           />
         ))}
 
@@ -172,10 +172,10 @@ export function WaterDropCursor() {
         <div
           className={`absolute flex items-center justify-center transition-all duration-75 ease-out ${
             isHovered
-              ? "h-10 w-10 bg-white/20 backdrop-blur-md border border-white/60 shadow-[inset_0_2px_6px_rgba(255,255,255,0.9),0_6px_25px_rgba(152,35,95,0.4)]"
+              ? "h-10 w-10 bg-white/20 backdrop-blur-md border border-white/60 shadow-[inset_0_2px_6px_rgba(255,255,255,0.9),0_6px_25px_rgba(30,67,152,0.4)]"
               : isPressed
-              ? "h-7 w-7 bg-cyan-200/30 backdrop-blur-md border border-white/80 shadow-[inset_0_2px_8px_rgba(255,255,255,1),0_4px_20px_rgba(230,143,23,0.5)]"
-              : "h-8 w-8 bg-white/15 backdrop-blur-md border border-white/50 shadow-[inset_0_2px_5px_rgba(255,255,255,0.85),0_4px_16px_rgba(152,35,95,0.3)]"
+              ? "h-7 w-7 bg-cyan-200/30 backdrop-blur-md border border-white/80 shadow-[inset_0_2px_8px_rgba(255,255,255,1),0_4px_20px_rgba(252,175,23,0.5)]"
+              : "h-8 w-8 bg-white/15 backdrop-blur-md border border-white/50 shadow-[inset_0_2px_5px_rgba(255,255,255,0.85),0_4px_16px_rgba(30,67,152,0.3)]"
           }`}
           style={{
             left: followerPos.x,
@@ -199,7 +199,7 @@ export function WaterDropCursor() {
             transform: "translate(-50%, -50%)",
           }}
           className={`absolute rounded-full transition-transform duration-100 ${
-            isHovered ? "h-3 w-3 bg-[#E68F17] shadow-[0_0_10px_#E68F17]" : "h-2 w-2 bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]"
+            isHovered ? "h-3 w-3 bg-[var(--wz-accent)] shadow-[0_0_10px_#FCAF17]" : "h-2 w-2 bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]"
           }`}
         />
       </div>

@@ -58,6 +58,7 @@ const DB_CONFIG = {
   password: process.env.MYSQL_PASSWORD || process.env.DB_PASSWORD || "",
   database: process.env.MYSQL_DATABASE || process.env.DB_NAME || "wiiz_website",
   multipleStatements: true,
+  allowPublicKeyRetrieval: process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL !== "false",
 };
 
 function splitSqlStatements(sqlContent) {

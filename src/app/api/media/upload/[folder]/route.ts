@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { assertAdmin } from "@/src/lib/admin-api";
 import { saveGeneralAdminMediaFile } from "@/src/lib/admin-media";
 import type { ApiResponse } from "@/src/types/admin-api";
 
@@ -8,6 +9,11 @@ export async function POST(
   request: NextRequest,
   context: { params: Promise<{ folder: string }> },
 ) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) {
+    return unauthorized;
+  }
+
   try {
     const { folder } = await context.params;
     const formData = await request.formData();

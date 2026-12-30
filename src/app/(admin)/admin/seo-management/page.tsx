@@ -192,11 +192,11 @@ export default function AdminSeoManagementPage() {
       render: (row: SeoMetadataRow) => (
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700">
-            <Globe className="h-4 w-4 text-[#98235f]" />
+            <Globe className="h-4 w-4 text-[var(--wz-blue)]" />
           </div>
           <div>
             <div className="font-semibold text-slate-900">{row.pageName}</div>
-            <div className="text-xs text-[#98235f] font-mono bg-pink-50 px-1.5 py-0.5 rounded w-fit">
+            <div className="text-xs text-[var(--wz-blue)] font-mono bg-pink-50 px-1.5 py-0.5 rounded w-fit">
               key: {row.pageKey}
             </div>
           </div>
@@ -384,7 +384,7 @@ export default function AdminSeoManagementPage() {
               rows={3}
               placeholder="Summary of page content for Google search results..."
               className={cn(
-                "w-full rounded-2xl border border-slate-200 bg-white p-3 text-xs text-slate-900 shadow-2xs focus:border-[#98235f] focus:outline-none focus:ring-2 focus:ring-[#98235f]/20 leading-relaxed",
+                "w-full rounded-2xl border border-slate-200 bg-white p-3 text-xs text-slate-900 shadow-2xs focus:border-[var(--wz-blue)] focus:outline-none focus:ring-2 focus:ring-[var(--wz-blue)]/20 leading-relaxed",
                 errors.metaDescription && "border-rose-500 focus:border-rose-500 focus:ring-rose-500/20",
               )}
             />
@@ -407,7 +407,7 @@ export default function AdminSeoManagementPage() {
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleTagKeyDown}
                   placeholder="Type keyword and press Enter or comma..."
-                  className="flex-1 text-xs rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-2xs focus:border-[#98235f] focus:outline-none"
+                  className="flex-1 text-xs rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 shadow-2xs focus:border-[var(--wz-blue)] focus:outline-none"
                 />
                 <AdminButton variant="secondary" onClick={handleAddTag} className="text-xs py-2">
                   <Plus className="mr-1 h-3.5 w-3.5" />
@@ -420,7 +420,7 @@ export default function AdminSeoManagementPage() {
                   form.keywords.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-pink-200 bg-pink-50 px-2.5 py-1 text-xs font-medium text-[#98235f] shadow-2xs"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-pink-200 bg-pink-50 px-2.5 py-1 text-xs font-medium text-[var(--wz-blue)] shadow-2xs"
                     >
                       <Tag className="h-3 w-3" />
                       {tag}

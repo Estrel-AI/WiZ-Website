@@ -455,12 +455,12 @@ function AdminHomePageInner() {
       <AdminCard className="overflow-hidden p-4 md:p-6 backdrop-blur-xl bg-white/80 border border-white/80 shadow-[0_12px_40px_rgba(15,23,42,0.06)]">
         <div className="mb-5 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.24em] text-[#98235f]">Hero Preview</div>
+            <div className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--wz-blue)]">Hero Preview</div>
             <h3 className="mt-1.5 text-2xl font-bold text-slate-950">Edit the sales bar and hero section only</h3>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 backdrop-blur-md px-4 py-2 text-xs font-semibold text-slate-700 shadow-xs">
-              <Layers3 className="h-4 w-4 text-[#98235f]" />
+              <Layers3 className="h-4 w-4 text-[var(--wz-blue)]" />
               API-backed hero
             </span>
             {/* <span className="inline-flex items-center gap-2 rounded-full border border-pink-200/60 bg-pink-50/70 backdrop-blur-md px-4 py-2 text-xs font-semibold text-pink-700 shadow-xs">
@@ -470,8 +470,8 @@ function AdminHomePageInner() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[30px] border border-white/40 bg-[#120711] shadow-2xl">
-          <section className="relative overflow-hidden bg-[#1D0612] font-sans">
+        <div className="overflow-hidden rounded-[30px] border border-white/40 bg-[var(--wz-night)] shadow-2xl">
+          <section className="relative overflow-hidden bg-[var(--wz-night)] font-sans">
             <OverlayButton
               label="Sales Bar"
               active={activeEditor === "salesBar"}
@@ -504,7 +504,7 @@ function AdminHomePageInner() {
                         sizes="100vw"
                       />
                     )}
-                    <div className="absolute inset-0 bg-[#1D0612]/50" />
+                    <div className="absolute inset-0 bg-[var(--wz-night)]/50" />
                   </div>
                 ) : null}
                 <div className="absolute -top-1/2 left-1/2 h-[800px] w-[800px] -translate-x-1/2 rounded-full bg-gradient-hero blur-[160px] pointer-events-none" />
@@ -512,7 +512,7 @@ function AdminHomePageInner() {
                   <h1 className="mb-3 text-4xl font-bold leading-tight tracking-tight text-white md:mb-6 md:text-6xl md:leading-[1.1] lg:text-[4.5rem] xl:text-[5.5rem]">
                     {workingHero.data.heroHeading || "Hero heading"}
                     <br />
-                    <span className="bg-gradient-to-r from-secondary to-[#E68F17] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-secondary to-[var(--wz-accent)] bg-clip-text text-transparent">
                       {workingHero.data.highlightedHeading || "Highlighted heading"}
                     </span>
                   </h1>
@@ -523,7 +523,7 @@ function AdminHomePageInner() {
                     <span className="inline-flex w-fit items-center justify-center rounded-full border border-white/50 bg-transparent px-4 py-2 font-semibold text-white md:rounded-lg md:px-8 md:py-3 md:text-lg">
                       {workingHero.data.buttonText || "Button text"}
                     </span>
-                    <span className="inline-flex w-fit items-center justify-center rounded-full bg-gradient-to-r from-quaternary to-[#AD2D45] px-4 py-2 font-semibold text-white md:rounded-lg md:px-8 md:py-3 md:text-lg">
+                    <span className="inline-flex w-fit items-center justify-center rounded-full bg-gradient-to-r from-quaternary to-[var(--wz-blue2)] px-4 py-2 font-semibold text-white md:rounded-lg md:px-8 md:py-3 md:text-lg">
                       {workingHero.data.buttonText2 || "Button text 2"}
                     </span>
                   </div>

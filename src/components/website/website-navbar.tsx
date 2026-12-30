@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useSiteText } from "@/src/components/website/site-text";
 import {
   AUTH_EVENT_NAME,
   AUTH_TOKEN_KEY,
@@ -17,15 +18,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import SalesBannerStrip from "@/src/components/website/sales-banner-strip";
 
-const navLinks = [
-  { label: "Home", href: "/", title: "WiiZ" },
-  { label: "About", href: "/about", title: "Learn more about us" },
-  { label: "Partner", href: "/partner", title: "Partner with us" },
-  { label: "AI Agents", href: "/ai-agents", title: "Explore AI Agents" },
-  { label: "Pricing", href: "/pricing", title: "View pricing plans" },
-  { label: "Contact", href: "/contact", title: "Contact Us" },
-  { label: "Blog", href: "/blog", title: "Read our blog" },
-];
 
 const isNavLinkActive = (pathname: string, href: string) => {
   if (href === "/") {
@@ -37,10 +29,16 @@ const isNavLinkActive = (pathname: string, href: string) => {
 
 type WebsiteNavbarProps = {
   salesBarText?: string | null;
+  menu: { label: string; href: string; visible: boolean }[];
+  logo: string;
+  logoAlt: string;
 };
 
-export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
+export default function WebsiteNavbar({ salesBarText, menu, logo, logoAlt }: WebsiteNavbarProps) {
+  const tx = useSiteText();
+  const navLinks = menu.filter((item) => item.visible && item.label && item.href);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [hubUrl, setHubUrl] = useState<string | null>(null);
@@ -111,15 +109,15 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex h-16 items-center justify-between md:h-18">
               <Link href="/" className="flex flex-shrink-0 items-center cursor-pointer">
-                <img src="/api/assets/logos/primary-logo.png" alt="WiZ Logo" className="lg:h-16 h-12 w-auto" />
+                <img src={logo} alt={logoAlt} className="lg:h-16 h-12 w-auto" />
               </Link>
-              <div className="hidden lg:flex items-center space-x-4 md:space-x-8">
+              <div className="hidden xl:flex items-center space-x-6 2xl:space-x-8 whitespace-nowrap">
                 {navLinks.map((nav) => (
                   <Link
                     key={nav.label}
                     href={nav.href}
-                    title={nav.title}
-                    className={`md:text-base text-sm font-semibold transition ${isNavLinkActive(pathname, nav.href) ? "text-tertiary border-b-2 border-tertiary pb-1" : "text-gray-600 hover:text-gray-900"}`}
+                    title={nav.label}
+                    className={`md:text-base text-sm font-semibold transition ${isNavLinkActive(pathname, nav.href) ? "text-tertiary wz-underline pb-1.5" : "text-gray-600 hover:text-gray-900"}`}
                   >
                     {nav.label}
                   </Link>
@@ -143,10 +141,8 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="bg-gradient-to-r from-tertiary to-quaternary rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:scale-105 hover:bg-opacity-90 md:text-base"
-                    >
-                      Sign Out
-                    </button>
+                      className="rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:scale-105 hover:bg-opacity-90 md:text-base bg-[var(--wz-blue)]"
+                    ><T k="header.61fd08ff" d={"Sign Out"} /></button>
                   </>
                 ) : (
                   <>
@@ -154,43 +150,39 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
                       key="register"
                       href="/register"
                       title="Create an account"
-                      className={`md:text-base text-sm font-bold transition ${pathname === "/register" ? "text-tertiary border-b-2 border-tertiary pb-1" : "text-gray-600 hover:opacity-80"}`}
-                    >
-                      Sign up
-                    </a>
-                    <div className="group relative">
+                      className={`md:text-base text-sm font-bold transition ${pathname === "/register" ? "text-tertiary wz-underline pb-1.5" : "text-gray-600 hover:opacity-80"}`}
+                    ><T k="header.0b81497c" d={"Sign up"} /></a>
+                    <div className="group relative" data-open={loginOpen} onMouseLeave={() => setLoginOpen(false)}>
                       <button
                         type="button"
-                        className={`inline-flex items-center gap-2 bg-gradient-to-r from-tertiary to-quaternary rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:scale-105 hover:bg-opacity-90 md:text-base ${pathname === "/login" ? "ring-2 ring-tertiary/30" : ""}`}
-                      >
-                        Login
-                        <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180" />
+                        data-login=""
+                        aria-haspopup="true"
+                        aria-expanded={loginOpen}
+                        onClick={() => setLoginOpen((open) => !open)}
+                        className={`bg-[var(--wz-blue)] inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:scale-105 hover:bg-opacity-90 md:text-base ${pathname === "/login" ? "ring-2 ring-tertiary/30" : ""}`}
+                      ><T k="header.4e5a2893" d={"Login"} /><ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180" />
                       </button>
-                      <div className="invisible absolute right-0 top-full z-30 mt-3 w-52 translate-y-2 rounded-2xl border border-gray-100 bg-white p-2 opacity-0 shadow-[0_20px_45px_rgba(15,23,42,0.12)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                      <div className="invisible absolute right-0 top-full z-30 mt-3 w-52 translate-y-2 rounded-2xl border border-gray-100 bg-white p-2 opacity-0 shadow-[0_20px_45px_rgba(15,23,42,0.12)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-[open=true]:visible group-data-[open=true]:translate-y-0 group-data-[open=true]:opacity-100">
                         <Link
                           href={DEVELOPER_LOGIN_URL}
                           target="_blank"
                           rel="noreferrer"
                           title="Log in to the developer hub"
                           className="block rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 hover:text-gray-900"
-                        >
-                          WiiZ for Developer
-                        </Link>
+                        ><T k="header.b26bc867" d={"WiiZ for Developer"} /></Link>
                         <Link
                           href={BUSINESS_LOGIN_URL}
                           target="_blank"
                           rel="noreferrer"
                           title="Log in to the business hub"
                           className="block rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 hover:text-gray-900"
-                        >
-                          WiiZ for Business
-                        </Link>
+                        ><T k="header.fc870a13" d={"WiiZ for Business"} /></Link>
                       </div>
                     </div>
                   </>
                 )}
               </div>
-              <div className="lg:hidden flex items-center">
+              <div className="xl:hidden flex items-center">
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
@@ -209,7 +201,7 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
         onClick={() => setMobileMenuOpen(false)}
       />
       <div
-        className={`fixed top-0 right-0 z-[70] flex h-full w-full transform flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out sm:w-80 ${mobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`fixed top-0 right-0 z-[70] flex h-full w-full transform flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out sm:w-80 xl:hidden ${mobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between border-b border-gray-100 p-6">
           <Link
@@ -217,7 +209,7 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
             className="flex flex-shrink-0 items-center cursor-pointer"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <img src="/api/assets/logos/primary-logo.png" alt="WiZ Logo" className="h-12 w-auto" />
+            <img src={logo} alt={logoAlt} className="h-12 w-auto" />
           </Link>
 
           <button
@@ -233,7 +225,7 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
             <Link
               key={nav.label}
               href={nav.href}
-              title={nav.title}
+              title={nav.label}
               onClick={() => setMobileMenuOpen(false)}
               className={`text-lg font-semibold transition ${isNavLinkActive(pathname, nav.href) ? "text-tertiary" : "text-gray-800 hover:text-gray-500"}`}
             >
@@ -246,9 +238,7 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
               href="/register"
               onClick={() => setMobileMenuOpen(false)}
               className="text-lg font-bold text-tertiary transition hover:opacity-80"
-            >
-              Sign Up
-            </a>
+            ><T k="header.2ba4023d" d={"Sign Up"} /></a>
           ) : null}
           <div className="space-y-3">
             {isAuthenticated ? (
@@ -270,10 +260,8 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="block w-full rounded-full bg-gradient-to-r from-tertiary to-quaternary px-6 py-3 text-center text-base font-semibold text-white shadow-sm transition hover:bg-opacity-90"
-                >
-                  Sign Out
-                </button>
+                  className="block w-full rounded-full px-6 py-3 text-center text-base font-semibold text-white shadow-sm transition hover:bg-opacity-90 bg-[var(--wz-blue)]"
+                ><T k="header.61fd08ff" d={"Sign Out"} /></button>
               </>
             ) : (
               <>
@@ -282,19 +270,15 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block bg-gradient-to-r from-tertiary to-quaternary rounded-full px-6 py-3 text-center text-base font-semibold text-white shadow-sm transition hover:bg-opacity-90"
-                >
-                  WiiZ for Developer
-                </Link>
+                  className="block rounded-full px-6 py-3 text-center text-base font-semibold text-white shadow-sm transition hover:bg-opacity-90 bg-[var(--wz-blue)]"
+                ><T k="header.b26bc867" d={"WiiZ for Developer"} /></Link>
                 <Link
                   href={BUSINESS_LOGIN_URL}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block bg-gradient-to-r from-tertiary to-quaternary rounded-full px-6 py-3 text-center text-base font-semibold text-white shadow-sm transition hover:bg-opacity-90"
-                >
-                  WiiZ for Business
-                </Link>
+                  className="block rounded-full px-6 py-3 text-center text-base font-semibold text-white shadow-sm transition hover:bg-opacity-90 bg-[var(--wz-blue)]"
+                ><T k="header.fc870a13" d={"WiiZ for Business"} /></Link>
               </>
             )}
           </div>
@@ -303,9 +287,9 @@ export default function WebsiteNavbar({ salesBarText }: WebsiteNavbarProps) {
 
       <button
         type="button"
-        aria-label="Back to top"
+        aria-label={tx("header.d9c883a9", "Back to top")}
         onClick={scrollToTop}
-        className={`fixed bottom-20 right-4 z-40 group flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-gradient-to-br from-[#912059] via-[#b54176] to-[#d87aaa] text-white shadow-[0_14px_35px_rgba(145,32,89,0.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(145,32,89,0.45)] md:bottom-24 md:right-6 md:h-12 md:w-12 ${showScrollTop ? "translate-y-0 pointer-events-auto opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
+        className={`wz-float bg-[var(--wz-blue)] fixed bottom-20 right-4 z-40 group flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white shadow-[0_14px_35px_rgba(30,67,152,0.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(30,67,152,0.45)] md:bottom-24 md:right-6 md:h-12 md:w-12 ${showScrollTop ? "translate-y-0 pointer-events-auto opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
       >
         <span className="absolute inset-0 rounded-2xl bg-white/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <span className="absolute -inset-2 -z-10 rounded-[1.25rem] bg-quaternary/20 blur-xl" />

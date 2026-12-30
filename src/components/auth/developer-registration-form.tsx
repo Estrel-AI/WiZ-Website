@@ -1,5 +1,7 @@
 "use client";
 
+import { recordAcceptance } from "@/src/lib/record-acceptance";
+import { T, useSiteText } from "@/src/components/website/site-text";
 import PolicyModalTrigger from "@/src/components/website/policy-modal-trigger";
 import SocialAuthButtons from "@/src/components/website/social-auth-buttons";
 import { RECAPTCHA_SITE_KEY, DEVELOPER_FREE_PLAN_CODE } from "@/src/config/public-env";
@@ -90,6 +92,7 @@ export default function DeveloperRegistrationForm({
   initialEmail = "",
   onStepChange,
 }: DeveloperRegistrationFormProps) {
+  const tx = useSiteText();
   const searchParams = useSearchParams();
   const { defaults: planDefaults } = usePlanCodes();
   const [step, setStep] = useState<RegisterStep>("email");
@@ -388,6 +391,10 @@ export default function DeveloperRegistrationForm({
       });
 
       const method = isOAuthSignup ? "social" : "email";
+      recordAcceptance({
+        event: "signup", email: email.trim(), name: `${formData.first_name} ${formData.last_name}`,
+        accountType: "developer", plan: planName, method, ticked: true,
+      });
       const teamId =
         (signupResponse as { team_id?: string | number })?.team_id ??
         ((signupResponse as { data?: { team_id?: string | number } })?.data?.team_id ?? null);
@@ -440,15 +447,15 @@ export default function DeveloperRegistrationForm({
   };
 
   const inputClassName =
-    "w-full bg-[#FFFFFF05] border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder:text-gray-400 text-base sm:text-sm focus:outline-none focus:border-[#ab386a] transition-colors";
+    "w-full bg-[#FFFFFF05] border border-[var(--wz-line)] rounded-xl px-3.5 py-2.5 text-[var(--wz-navy)] placeholder:text-[var(--wz-mute)] text-base sm:text-sm focus:outline-none focus:border-[var(--wz-blue2)] transition-colors";
   const otpHintClassName =
-    "w-full bg-[#FFFFFF05] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder:text-gray-500 text-center text-xl sm:text-2xl tracking-[0.35em] font-mono focus:outline-none focus:border-[#ab386a] transition-colors";
-  const usernameInputClassName = `${inputClassName} border-white/5 bg-white/[0.03] text-gray-300 cursor-default`;
+    "w-full bg-[#FFFFFF05] border border-[var(--wz-line)] rounded-xl px-4 py-2.5 text-[var(--wz-navy)] placeholder:text-gray-500 text-center text-xl sm:text-2xl tracking-[0.08em] font-mono focus:outline-none focus:border-[var(--wz-blue2)] transition-colors";
+  const usernameInputClassName = `${inputClassName} border-[var(--wz-line)] bg-[var(--wz-soft)] text-[var(--wz-mute)] cursor-default`;
   const passwordStrength = getPasswordStrength(formData.password);
   const passwordStrengthConfig = {
-    weak: { label: "Weak", textClassName: "text-red-300" },
+    weak: { label: "Weak", textClassName: "text-red-700" },
     moderate: { label: "Moderate", textClassName: "text-orange-300" },
-    strong: { label: "Strong", textClassName: "text-emerald-300" },
+    strong: { label: "Strong", textClassName: "text-emerald-700" },
   } as const;
   const activePasswordStrength = passwordStrengthConfig[passwordStrength];
   const passwordStrengthText = formData.password
@@ -465,20 +472,19 @@ export default function DeveloperRegistrationForm({
     <div className="w-full">
       {showPlanBadge && (
         <div className="mb-4 flex items-center justify-center">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#912059]/30 border border-[#D87AAA]/40 text-[#D87AAA] text-xs sm:text-sm font-semibold tracking-wide">
-            Selected Plan: {planName}
+          <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[var(--wz-blue)]/30 border border-[var(--wz-blue-light)]/40 text-[var(--wz-blue2)] text-xs sm:text-sm font-semibold tracking-wide"><T k="register-developer.913daae7" d={"Selected Plan:"} />{" "}{planName}
           </span>
         </div>
       )}
 
       {errorMessage ? (
-        <div className="mb-4 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+        <div className="mb-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
           {errorMessage}
         </div>
       ) : null}
 
       {successMessage && step !== "success" ? (
-        <div className="mb-4 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <div className="mb-4 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
           {successMessage}
         </div>
       ) : null}
@@ -486,8 +492,7 @@ export default function DeveloperRegistrationForm({
       {step === "email" ? (
         <form className="space-y-4 sm:space-y-5 py-2" onSubmit={handleEmailSubmit}>
           <div>
-            <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
-              Verify your Email ID <span className="text-white">*</span>
+            <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)] mb-1.5"><T k="register-developer.cbd50813" d={"Verify your Email ID"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
             </label>
             <input
               type="email"
@@ -497,41 +502,32 @@ export default function DeveloperRegistrationForm({
                 setEmail(event.target.value);
                 clearFieldError("email");
               }}
-              placeholder="Verify your Email ID"
+              placeholder={tx("register-developer.cbd50813", "Verify your Email ID")}
               className={inputClassName}
             />
             {fieldErrors.email ? (
-              <p className="mt-1.5 text-xs text-red-300">{fieldErrors.email}</p>
+              <p className="mt-1.5 text-xs text-red-700">{fieldErrors.email}</p>
             ) : null}
           </div>
 
           <button
             type="submit"
             disabled={loading === "otp" || !email.trim()}
-            className="w-full bg-gradient-to-r from-[#912059] to-[#D87AAA] disabled:opacity-70 disabled:cursor-not-allowed hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
+            className="w-full bg-[var(--wz-blue)] disabled:opacity-70 disabled:cursor-not-allowed hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
           >
-            {loading === "otp" ? "Sending OTP..." : "Send OTP"}
+            {loading === "otp" ? <T k="register-developer.adf8e8ba" d={"Sending OTP..."} /> : <T k="register-developer.6de63473" d={"Send OTP"} />}
           </button>
 
           <SocialAuthButtons intent="signup" userType="developer" variant="icons" />
 
-          <p className="text-center text-sm text-gray-400 pt-1">
-            Already have an account?{" "}
-            <a href={DEVELOPER_LOGIN_URL} className="text-[#D87AAA] hover:underline font-medium">
-              Log in
-            </a>
+          <p className="text-center text-sm text-[var(--wz-mute)] pt-1"><T k="register-developer.8559034a" d={"Already have an account?"} />{" "}
+            <a href={DEVELOPER_LOGIN_URL} className="text-[var(--wz-blue2)] hover:underline font-medium"><T k="register-developer.f7c400ed" d={"Log in"} /></a>
           </p>
 
-          <p className="text-center text-xs text-gray-500">
-            By continuing, you agree to our{" "}
-            <PolicyModalTrigger policy="terms" className="text-gray-300 underline hover:text-white">
-              Terms and Conditions
-            </PolicyModalTrigger>{" "}
-            and{" "}
-            <PolicyModalTrigger policy="privacy" className="text-gray-300 underline hover:text-white">
-              Privacy Policy
-            </PolicyModalTrigger>{" "}
-            <span className="text-white">*</span>
+          <p className="text-center text-xs text-gray-500"><T k="register-developer.fda4fac5" d={"By continuing, you agree to our"} />{" "}
+            <PolicyModalTrigger policy="terms" className="text-[var(--wz-mute)] underline hover:text-[var(--wz-blue)]"><T k="register-developer.894031ed" d={"Terms and Conditions"} /></PolicyModalTrigger>{" "}<T k="register-developer.cffa50a3" d={"and"} />{" "}
+            <PolicyModalTrigger policy="privacy" className="text-[var(--wz-mute)] underline hover:text-[var(--wz-blue)]"><T k="register-developer.9db108ba" d={"Privacy Policy"} /></PolicyModalTrigger>{" "}
+            <span className="text-[var(--wz-navy)]">*</span>
           </p>
         </form>
       ) : null}
@@ -539,24 +535,22 @@ export default function DeveloperRegistrationForm({
       {step === "otp" ? (
         <form className="space-y-4 sm:space-y-5 py-2" onSubmit={handleOtpSubmit}>
           <div>
-            <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
-              Verify your Email ID <span className="text-white">*</span>
+            <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)] mb-1.5"><T k="register-developer.cbd50813" d={"Verify your Email ID"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
             </label>
             <input type="email" value={email} readOnly className={`${inputClassName} opacity-70`} />
           </div>
 
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="block text-xs sm:text-sm font-medium text-gray-300">
-                Verification Code <span className="text-white">*</span>
+              <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)]"><T k="register-developer.50cdc18b" d={"Verification Code"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
               </label>
               <button
                 type="button"
                 onClick={sendOtp}
                 disabled={loading === "otp" || resendCountdown > 0}
-                className="text-xs text-[#D87AAA] hover:underline disabled:no-underline disabled:opacity-60 disabled:cursor-not-allowed"
+                className="text-xs text-[var(--wz-blue2)] hover:underline disabled:no-underline disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {loading === "otp" ? "Sending..." : resendLabel}
+                {loading === "otp" ? <T k="register-developer.c338c191" d={"Sending..."} /> : resendLabel}
               </button>
             </div>
             <input
@@ -568,36 +562,31 @@ export default function DeveloperRegistrationForm({
                 setOtp(event.target.value.replace(/\D/g, ""));
                 clearFieldError("otp");
               }}
-              placeholder="Verification Code"
+              placeholder={tx("register-developer.50cdc18b", "Verification Code")}
               className={otpHintClassName}
             />
             {fieldErrors.otp ? (
-              <p className="mt-1.5 text-xs text-red-300">{fieldErrors.otp}</p>
+              <p className="mt-1.5 text-xs text-red-700">{fieldErrors.otp}</p>
             ) : null}
           </div>
 
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-[#912059] to-[#D87AAA] hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
-          >
-            Verify OTP
-          </button>
+            className="w-full bg-[var(--wz-blue)] hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
+          ><T k="register-developer.603a2ee7" d={"Verify OTP"} /></button>
         </form>
       ) : null}
 
       {step === "details" ? (
         <form className="space-y-4 py-2" onSubmit={handleSignup}>
           <div className="flex items-center gap-3 my-1">
-            <span className="text-xs sm:text-sm font-semibold text-gray-300 tracking-wide uppercase">
-              Personal Information
-            </span>
-            <div className="flex-1 h-px bg-white/10" />
+            <span className="text-xs sm:text-sm font-semibold text-[var(--wz-mute)] tracking-wide capitalize"><T k="register-developer.ad12e422" d={"Personal Information"} /></span>
+            <div className="flex-1 h-px bg-[var(--wz-tint)]" />
           </div>
 
           <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
-                First Name <span className="text-white">*</span>
+              <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)] mb-1.5"><T k="register-developer.b6ea992a" d={"First Name"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
               </label>
               <input
                 type="text"
@@ -607,17 +596,16 @@ export default function DeveloperRegistrationForm({
                   setFormData((prev) => ({ ...prev, first_name: event.target.value }));
                   clearFieldError("first_name");
                 }}
-                placeholder="First Name"
+                placeholder={tx("register-developer.b6ea992a", "First Name")}
                 className={inputClassName}
               />
               {fieldErrors.first_name ? (
-                <p className="mt-1.5 text-xs text-red-300">{fieldErrors.first_name}</p>
+                <p className="mt-1.5 text-xs text-red-700">{fieldErrors.first_name}</p>
               ) : null}
             </div>
 
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
-                Last Name <span className="text-white">*</span>
+              <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)] mb-1.5"><T k="register-developer.863cb39f" d={"Last Name"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
               </label>
               <input
                 type="text"
@@ -627,17 +615,16 @@ export default function DeveloperRegistrationForm({
                   setFormData((prev) => ({ ...prev, last_name: event.target.value }));
                   clearFieldError("last_name");
                 }}
-                placeholder="Last Name"
+                placeholder={tx("register-developer.863cb39f", "Last Name")}
                 className={inputClassName}
               />
               {fieldErrors.last_name ? (
-                <p className="mt-1.5 text-xs text-red-300">{fieldErrors.last_name}</p>
+                <p className="mt-1.5 text-xs text-red-700">{fieldErrors.last_name}</p>
               ) : null}
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
-                Username <span className="text-white">*</span>
+              <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)] mb-1.5"><T k="register-developer.84c29015" d={"Username"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
               </label>
               <input
                 type="text"
@@ -645,41 +632,39 @@ export default function DeveloperRegistrationForm({
                 value={formData.username}
                 readOnly
                 aria-readonly
-                placeholder="Username"
+                placeholder={tx("register-developer.84c29015", "Username")}
                 className={usernameInputClassName}
               />
               {fieldErrors.username ? (
-                <p className="mt-1.5 text-xs text-red-300">{fieldErrors.username}</p>
+                <p className="mt-1.5 text-xs text-red-700">{fieldErrors.username}</p>
               ) : null}
             </div>
 
             <div className="md:col-span-2">
-              <label className="mb-1.5 block text-xs sm:text-sm font-medium text-gray-300">
-                Verified Email ID <span className="text-white">*</span>
+              <label className="mb-1.5 block text-xs sm:text-sm font-medium text-[var(--wz-mute)]"><T k="register-developer.61376163" d={"Verified Email ID"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
               </label>
               <input type="email" value={email} readOnly className={`${inputClassName} opacity-80`} />
             </div>
 
             <div className="md:col-span-2">
               <div className="mb-1.5 flex items-center justify-between gap-2">
-                <label className="block text-xs sm:text-sm font-medium text-gray-300">
-                  Password <span className="text-white">*</span>
+                <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)]"><T k="register-developer.8be3c943" d={"Password"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
                 </label>
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setShowPasswordHint((previous) => !previous)}
-                    className="flex h-6 w-6 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
-                    aria-label="Show password requirements"
+                    className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--wz-line)] bg-[var(--wz-soft)] text-[var(--wz-mute)] transition-colors hover:bg-[var(--wz-tint)] hover:text-[var(--wz-blue)]"
+                    aria-label={tx("register-developer.cdcf11f7", "Show password requirements")}
                   >
                     <CircleAlert className="h-3.5 w-3.5" />
                   </button>
                   {showPasswordHint ? (
-                    <div className="absolute right-0 top-8 z-20 w-72 rounded-xl border border-white/10 bg-[#24141f] p-3.5 text-xs text-gray-300 shadow-2xl">
-                      <p className="mb-1.5 font-medium text-gray-100">Enter a strong password with:</p>
-                      <p>At least 8 characters</p>
-                      <p>Uppercase & lowercase letters</p>
-                      <p>At least one digit & special character</p>
+                    <div className="absolute right-0 top-8 z-20 w-72 rounded-xl border border-[var(--wz-line)] bg-white p-3.5 text-xs text-[var(--wz-mute)] shadow-2xl">
+                      <p className="mb-1.5 font-medium text-[var(--wz-navy)]"><T k="register-developer.122ea213" d={"Enter a strong password with:"} /></p>
+                      <p><T k="register-developer.1fe494b2" d={"At least 8 characters"} /></p>
+                      <p><T k="register-developer.47aada2a" d={"Uppercase & lowercase letters"} /></p>
+                      <p><T k="register-developer.6e983c1c" d={"At least one digit & special character"} /></p>
                     </div>
                   ) : null}
                 </div>
@@ -693,13 +678,13 @@ export default function DeveloperRegistrationForm({
                     setFormData((prev) => ({ ...prev, password: event.target.value }));
                     clearFieldError("password");
                   }}
-                  placeholder="Password"
+                  placeholder={tx("register-developer.8be3c943", "Password")}
                   className={`${inputClassName} pr-12`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((previous) => !previous)}
-                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-gray-400 transition-colors hover:text-gray-200"
+                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-[var(--wz-mute)] transition-colors hover:text-[var(--wz-mute)]"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   title={showPassword ? "Hide password" : "Show password"}
                 >
@@ -707,7 +692,7 @@ export default function DeveloperRegistrationForm({
                 </button>
               </div>
               {fieldErrors.password ? (
-                <p className="mt-1.5 text-xs text-red-300">{fieldErrors.password}</p>
+                <p className="mt-1.5 text-xs text-red-700">{fieldErrors.password}</p>
               ) : (
                 <p className={`mt-1.5 text-xs ${activePasswordStrength.textClassName}`}>{passwordStrengthText}</p>
               )}
@@ -715,8 +700,7 @@ export default function DeveloperRegistrationForm({
           </div>
 
           <div>
-            <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
-              Verify you are human <span className="text-white">*</span>
+            <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)] mb-1.5"><T k="register-developer.f098a2b9" d={"Verify you are human"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
             </label>
             <div className="flex min-h-[72px] w-full items-center justify-start overflow-hidden sm:justify-center md:justify-start">
               <div
@@ -725,11 +709,11 @@ export default function DeveloperRegistrationForm({
               />
             </div>
             {fieldErrors.captcha ? (
-              <p className="mt-1.5 text-xs text-red-300">{fieldErrors.captcha}</p>
+              <p className="mt-1.5 text-xs text-red-700">{fieldErrors.captcha}</p>
             ) : null}
           </div>
 
-          <label className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs sm:text-sm text-gray-300">
+          <label className="flex items-start gap-3 rounded-xl border border-[var(--wz-line)] bg-[var(--wz-soft)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--wz-mute)]">
             <input
               type="checkbox"
               checked={hasAcceptedPolicies}
@@ -737,54 +721,44 @@ export default function DeveloperRegistrationForm({
                 setHasAcceptedPolicies(event.target.checked);
                 clearFieldError("policies");
               }}
-              className="mt-0.5 h-4 w-4 rounded border-white/20 bg-transparent accent-[#D87AAA]"
+              className="mt-0.5 h-4 w-4 rounded border-[var(--wz-line)] bg-transparent accent-[var(--wz-blue-light)]"
             />
-            <span>
-              I agree to the{" "}
-              <PolicyModalTrigger policy="terms" className="text-gray-200 underline transition-colors hover:text-white">
-                Terms and Conditions
-              </PolicyModalTrigger>{" "}
-              and{" "}
-              <PolicyModalTrigger policy="privacy" className="text-gray-200 underline transition-colors hover:text-white">
-                Privacy Policy
-              </PolicyModalTrigger>{" "}
-              <span className="text-white">*</span>
+            <span><T k="register-developer.fdd995f7" d={"I agree to the"} />{" "}
+              <PolicyModalTrigger policy="terms" className="text-[var(--wz-mute)] underline transition-colors hover:text-[var(--wz-blue)]"><T k="register-developer.894031ed" d={"Terms and Conditions"} /></PolicyModalTrigger>{" "}<T k="register-developer.cffa50a3" d={"and"} />{" "}
+              <PolicyModalTrigger policy="privacy" className="text-[var(--wz-mute)] underline transition-colors hover:text-[var(--wz-blue)]"><T k="register-developer.9db108ba" d={"Privacy Policy"} /></PolicyModalTrigger>{" "}
+              <span className="text-[var(--wz-navy)]">*</span>
             </span>
           </label>
           {fieldErrors.policies ? (
-            <p className="-mt-2 text-xs text-red-300">{fieldErrors.policies}</p>
+            <p className="-mt-2 text-xs text-red-700">{fieldErrors.policies}</p>
           ) : null}
 
           <button
             type="submit"
             disabled={loading === "signup"}
-            className="w-full bg-gradient-to-r from-[#912059] to-[#D87AAA] disabled:opacity-70 disabled:cursor-not-allowed hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
+            className="w-full bg-[var(--wz-blue)] disabled:opacity-70 disabled:cursor-not-allowed hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
           >
-            {loading === "signup" ? "Creating Account..." : "Create Account"}
+            {loading === "signup" ? <T k="register-developer.2b6226c6" d={"Creating Account..."} /> : <T k="register-developer.eff4fd86" d={"Create Account"} />}
           </button>
         </form>
       ) : null}
 
       {step === "success" ? (
         <div className="text-center py-6 space-y-4">
-          <CheckCircle2 className="w-14 h-14 text-emerald-400 mx-auto animate-bounce" />
-          <h3 className="text-xl font-bold text-white">Account Created!</h3>
-          <p className="text-sm text-emerald-200">{successMessage}</p>
+          <CheckCircle2 className="w-14 h-14 text-emerald-700 mx-auto animate-bounce" />
+          <h3 className="text-xl font-bold text-[var(--wz-navy)]"><T k="register-developer.c4138022" d={"Account Created!"} /></h3>
+          <p className="text-sm text-emerald-700">{successMessage}</p>
           <div className="pt-3 flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href={DEVELOPER_LOGIN_URL}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-all text-center"
-            >
-               WiiZ Application
-            </a>
+              className="px-6 py-2.5 rounded-xl bg-[var(--wz-blue)] text-white font-semibold text-sm hover:opacity-90 transition-all text-center"
+            ><T k="register-developer.ad8c104e" d={"WiiZ Application"} /></a>
             {onClose && (
               <button
                 type="button"
                 onClick={onClose}
-                className="px-6 py-2.5 rounded-xl border border-white/10 bg-white/5 text-gray-300 hover:text-white font-medium text-sm transition-all"
-              >
-                Close
-              </button>
+                className="px-6 py-2.5 rounded-xl border border-[var(--wz-line)] bg-[var(--wz-soft)] text-[var(--wz-mute)] hover:text-[var(--wz-blue)] font-medium text-sm transition-all"
+              ><T k="register-developer.bbfa773e" d={"Close"} /></button>
             )}
           </div>
         </div>

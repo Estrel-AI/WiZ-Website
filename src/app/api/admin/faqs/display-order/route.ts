@@ -1,7 +1,11 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { updateHomeFaqDisplayOrder } from "@/src/lib/admin-home-faqs";
 import type { ApiResponse, HomeFaqDisplayOrderPayload } from "@/src/types/admin-api";
 
 export async function POST(request: Request) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const body = (await request.json()) as HomeFaqDisplayOrderPayload;
 

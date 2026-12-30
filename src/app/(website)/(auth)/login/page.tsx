@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useSiteText } from "@/src/components/website/site-text";
 import PolicyModalTrigger from "@/src/components/website/policy-modal-trigger";
 import SocialAuthButtons from "@/src/components/website/social-auth-buttons";
 import { RECAPTCHA_SITE_KEY } from "@/src/config/public-env";
@@ -48,6 +49,7 @@ function getErrorMessage(error: unknown) {
 }
 
 export default function LoginPage() {
+  const tx = useSiteText();
   const searchParams = useSearchParams();
   const [view, setView] = useState<LoginView>("login");
   const [loginForm, setLoginForm] = useState<LoginForm>({ username: "", password: "" });
@@ -88,7 +90,7 @@ export default function LoginPage() {
   }, [oauthLogin, oauthLoginEmail, oauthProvider]);
 
   const inputClassName =
-    "w-full bg-[#FFFFFF05] border border-white/10 rounded-xl px-3 md:px-4 py-2 md:py-3 text-white placeholder:text-gray-400 text-sm focus:outline-none focus:border-[#ab386a] transition-colors";
+    "w-full bg-[#FFFFFF05] border border-[var(--wz-line)] rounded-xl px-3 md:px-4 py-2 md:py-3 text-[var(--wz-navy)] placeholder:text-[var(--wz-mute)] text-sm focus:outline-none focus:border-[var(--wz-blue2)] transition-colors";
 
   const resetRecaptchaWidget = () => {
     setRecaptchaToken("");
@@ -288,13 +290,11 @@ export default function LoginPage() {
 
   return (
     <main>
-      <section className="bg-[#110a10] text-white py-10 md:py-20 px-4 min-h-screen flex items-center justify-center font-sans relative overflow-hidden">
-        <div className="md:block hidden absolute top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 w-1/3 h-[50%] md:h-[88%] bg-quaternary/20 rounded-[50%] blur-[60px] pointer-events-none z-0" />
-        <div className="md:block hidden absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2 w-1/3 h-[50%] md:h-[88%] bg-quaternary/20 rounded-[50%] blur-[60px] pointer-events-none z-0" />
+      <section className="bg-white text-[var(--wz-navy)] py-10 md:py-20 px-4 min-h-screen flex items-center justify-center font-sans relative overflow-hidden">
 
-        <div className="w-full max-w-xl bg-gradient-to-b to-primary from-[#251321] border border-white/20 rounded-2xl p-4 md:p-6 lg:p-10 shadow-2xl relative z-10">
-          <h2 className="text-xl md:text-2xl mb-2">Login</h2>
-          <p className="text-sm text-gray-300 mb-6">
+        <div className="w-full max-w-xl border border-[var(--wz-line)] rounded-2xl p-4 md:p-6 lg:p-10 shadow-2xl relative z-10 bg-[var(--wz-soft)]">
+          <h2 className="text-xl md:text-2xl mb-2"><T k="login.4e5a2893" d={"Login"} /></h2>
+          <p className="text-sm text-[var(--wz-mute)] mb-6">
             {view === "login" &&
               (isBusinessLogin
                 ? "Sign in to your business account."
@@ -304,13 +304,13 @@ export default function LoginPage() {
           </p>
 
           {errorMessage ? (
-            <div className="mb-4 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+            <div className="mb-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
               {errorMessage}
             </div>
           ) : null}
 
           {successMessage ? (
-            <div className="mb-4 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+            <div className="mb-4 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
               {successMessage}
             </div>
           ) : null}
@@ -319,35 +319,30 @@ export default function LoginPage() {
             <div className="space-y-4">
               <a
                 href={getHubLoginUrl()}
-                className="block w-full rounded-xl bg-gradient-to-r from-[#912059] to-[#D87AAA] px-4 py-3 text-center text-sm font-medium text-white transition-all hover:scale-[1.02]"
-              >
-                Continue to Hub
-              </a>
+                className="block w-full rounded-xl px-4 py-3 text-center text-sm font-medium text-white transition-all hover:scale-[1.02] bg-[var(--wz-blue)]"
+              ><T k="login.c59caa94" d={"Continue to Hub"} /></a>
               <button
                 type="button"
                 onClick={() => {
                   setView("login");
                   setErrorMessage("");
                 }}
-                className="block w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-white/10"
-              >
-                Back to Login
-              </button>
+                className="block w-full rounded-xl border border-[var(--wz-line)] bg-[var(--wz-soft)] px-4 py-3 text-center text-sm font-medium text-[var(--wz-navy)] transition-colors hover:bg-[var(--wz-tint)]"
+              ><T k="login.b5cd3215" d={"Back to Login"} /></button>
             </div>
           ) : null}
 
           {view === "reset" ? (
             <form className="space-y-4 md:space-y-5 mb-3" onSubmit={handleResetPassword}>
               <div>
-                <label className="block text-sm text-gray-300 mb-2">
-                  Email Address <span className="text-white">*</span>
+                <label className="block text-sm text-[var(--wz-mute)] mb-2"><T k="login.09ba557f" d={"Email Address"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
                 </label>
                 <input
                   type="email"
                   name="email"
                   value={resetEmail}
                   onChange={(event) => setResetEmail(event.target.value)}
-                  placeholder="john@wiiz.ai"
+                  placeholder={tx("login.379e6a4c", "john@wiiz.ai")}
                   className={inputClassName}
                 />
               </div>
@@ -355,9 +350,9 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isSendingResetLink}
-                className="w-full bg-gradient-to-r from-[#912059] to-[#D87AAA] disabled:opacity-70 disabled:cursor-not-allowed hover:scale-105 text-white py-2.5 md:py-3.5 rounded-xl text-sm font-medium transition-all shadow-lg mt-2"
+                className="w-full disabled:opacity-70 disabled:cursor-not-allowed hover:scale-105 text-white py-2.5 md:py-3.5 rounded-xl text-sm font-medium transition-all shadow-lg mt-2 bg-[var(--wz-blue)]"
               >
-                {isSendingResetLink ? "Sending Reset Link..." : "Send Reset Link"}
+                {isSendingResetLink ? <T k="login.1b1f13fc" d={"Sending Reset Link..."} /> : <T k="login.987be452" d={"Send Reset Link"} />}
               </button>
 
               <button
@@ -367,18 +362,15 @@ export default function LoginPage() {
                   setErrorMessage("");
                   setSuccessMessage("");
                 }}
-                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
-              >
-                Back to Login
-              </button>
+                className="w-full rounded-xl border border-[var(--wz-line)] bg-[var(--wz-soft)] px-4 py-3 text-sm font-medium text-[var(--wz-navy)] transition-colors hover:bg-[var(--wz-tint)]"
+              ><T k="login.b5cd3215" d={"Back to Login"} /></button>
             </form>
           ) : null}
 
           {view === "login" ? (
             <form className="space-y-4 md:space-y-5 mb-3" onSubmit={handleLoginSubmit}>
               <div>
-                <label className="block text-sm text-gray-300 mb-2">
-                  Username <span className="text-white">*</span>
+                <label className="block text-sm text-[var(--wz-mute)] mb-2"><T k="login.84c29015" d={"Username"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
                 </label>
                 <input
                   type="text"
@@ -387,14 +379,13 @@ export default function LoginPage() {
                   onChange={(event) =>
                     setLoginForm((previous) => ({ ...previous, username: event.target.value }))
                   }
-                  placeholder="Enter your username"
+                  placeholder={tx("login.c2c1706d", "Enter your username")}
                   className={inputClassName}
                 />
               </div>
 
               <div>
-                <label className="block text-sm text-gray-300 mb-2">
-                  Password <span className="text-white">*</span>
+                <label className="block text-sm text-[var(--wz-mute)] mb-2"><T k="login.8be3c943" d={"Password"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
                 </label>
                 <input
                   type="password"
@@ -403,14 +394,13 @@ export default function LoginPage() {
                   onChange={(event) =>
                     setLoginForm((previous) => ({ ...previous, password: event.target.value }))
                   }
-                  placeholder="Enter your password"
+                  placeholder={tx("login.1378167d", "Enter your password")}
                   className={inputClassName}
                 />
               </div>
 
               <div>
-                <label className="block text-sm text-gray-300 mb-2">
-                  Verify you are human <span className="text-white">*</span>
+                <label className="block text-sm text-[var(--wz-mute)] mb-2"><T k="login.f098a2b9" d={"Verify you are human"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
                 </label>
                 <div className="w-full overflow-hidden">
                   <div
@@ -423,9 +413,9 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isLoggingIn}
-                className="w-full bg-gradient-to-r from-[#912059] to-[#D87AAA] disabled:opacity-70 disabled:cursor-not-allowed hover:scale-105 text-white py-2.5 md:py-3.5 rounded-xl text-sm font-medium transition-all shadow-lg mt-2"
+                className="w-full disabled:opacity-70 disabled:cursor-not-allowed hover:scale-105 text-white py-2.5 md:py-3.5 rounded-xl text-sm font-medium transition-all shadow-lg mt-2 bg-[var(--wz-blue)]"
               >
-                {isLoggingIn ? "Logging in..." : "Login"}
+                {isLoggingIn ? <T k="login.2b01abd3" d={"Logging in..."} /> : <T k="login.4e5a2893" d={"Login"} />}
               </button>
 
               <SocialAuthButtons
@@ -439,16 +429,13 @@ export default function LoginPage() {
           <div className="text-center space-y-3">
             {view === "login" ? (
               <>
-                <p className="text-xs text-gray-400">
-                  Don&apos;t have an account?{" "}
+                <p className="text-xs text-[var(--wz-mute)]"><T k="login.f838dc11" d={"Don't have an account?"} />{" "}
                   <Link
                     href={isBusinessLogin ? "/register?user_type=business" : "/register"}
-                    className="text-white hover:underline transition-all"
-                  >
-                    Create one
-                  </Link>
+                    className="text-[var(--wz-navy)] hover:underline transition-all"
+                  ><T k="login.7dbf3de2" d={"Create one"} /></Link>
                 </p>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-[var(--wz-mute)]">
                   <button
                     type="button"
                     onClick={() => {
@@ -457,29 +444,21 @@ export default function LoginPage() {
                       setSuccessMessage("");
                       resetRecaptchaWidget();
                     }}
-                    className="text-white hover:underline transition-all"
-                  >
-                    Forgot password?
-                  </button>
+                    className="text-[var(--wz-navy)] hover:underline transition-all"
+                  ><T k="login.4c29f7f0" d={"Forgot password?"} /></button>
                 </p>
               </>
             ) : null}
 
-            <p className="text-[12px] text-gray-400 px-4">
-              By continuing, you agree to our{" "}
+            <p className="text-[0.75rem] text-[var(--wz-mute)] px-4"><T k="login.fda4fac5" d={"By continuing, you agree to our"} />{" "}
               <PolicyModalTrigger
                 policy="terms"
-                className="text-gray-300 hover:text-white underline"
-              >
-                Terms and Conditions
-              </PolicyModalTrigger>{" "}
-              and{" "}
+                className="text-[var(--wz-mute)] hover:text-[var(--wz-blue)] underline"
+              ><T k="login.894031ed" d={"Terms and Conditions"} /></PolicyModalTrigger>{" "}<T k="login.cffa50a3" d={"and"} />{" "}
               <PolicyModalTrigger
                 policy="privacy"
-                className="text-gray-300 hover:text-white underline"
-              >
-                Privacy Policy
-              </PolicyModalTrigger>
+                className="text-[var(--wz-mute)] hover:text-[var(--wz-blue)] underline"
+              ><T k="login.9db108ba" d={"Privacy Policy"} /></PolicyModalTrigger>
               .
             </p>
           </div>

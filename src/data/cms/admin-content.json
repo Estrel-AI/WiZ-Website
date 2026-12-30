@@ -31,7 +31,7 @@
     },
     {
       "id": "tag-automation",
-      "name": "Automation",
+      "name": "Agentification",
       "slug": "automation"
     }
   ],
@@ -66,7 +66,7 @@
       "id": "industry-government",
       "name": "Government",
       "slug": "government",
-      "description": "Trusted automation for public sector workflows and compliance-heavy operations.",
+      "description": "Trusted Agentification for public sector workflows and compliance-heavy operations.",
       "status": "published",
       "sortOrder": 1,
       "seo": {
@@ -85,7 +85,7 @@
       "sortOrder": 2,
       "seo": {
         "metaTitle": "BFSI AI Use Cases",
-        "metaDescription": "BFSI AI use cases and workflow automation.",
+        "metaDescription": "BFSI AI use cases and workflow Agentification.",
         "metaKeywords": [],
         "canonicalUrl": ""
       }
@@ -179,7 +179,7 @@
       "description": "Explore the platform with a lightweight sandbox experience.",
       "features": [
         "1 workspace",
-        "Starter automation templates",
+        "Starter Agentification templates",
         "Community support"
       ],
       "ctaText": "Get Started",
@@ -229,7 +229,7 @@
     },
     "hero": {
       "eyebrow": "Enterprise AI Operations",
-      "heading": "Operating System for the fdgdf",
+      "heading": "The Operating System for the",
       "highlightedText": "Agentic AI Economy",
       "subheading": "Design, orchestrate, govern, and deploy enterprise AI agents from one unified platform.",
       "image": "/api/assets/dummy_image/partners-banner-img.jpg",
@@ -307,7 +307,7 @@
     ],
     "seo": {
       "metaTitle": "WiiZ Home",
-      "metaDescription": "Enterprise AI orchestration and automation platform.",
+      "metaDescription": "Enterprise AI orchestration and Agentification for Businesses, Enterprises, Regulated Entities and Governments.",
       "metaKeywords": [],
       "canonicalUrl": ""
     }

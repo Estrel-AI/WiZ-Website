@@ -48,16 +48,16 @@ export function AdminToastProvider({ children }: { children: React.ReactNode }) 
                 opacity: depth > 2 ? 0.62 : 1,
               }}
               className={cn(
-                "pointer-events-auto absolute bottom-0 right-0 flex w-full animate-[toast-slide-up_280ms_cubic-bezier(0.22,1,0.36,1)] items-start gap-2.5 overflow-hidden rounded-[14px] border border-white/10 bg-gradient-to-br from-[#36182e] via-[#281027] to-[#98235f] px-3 py-2.5 text-white shadow-[0_14px_36px_rgba(36,13,26,0.38)] backdrop-blur-xl transition-all duration-300",
+                "pointer-events-auto absolute bottom-0 right-0 flex w-full animate-[toast-slide-up_280ms_cubic-bezier(0.22,1,0.36,1)] items-start gap-2.5 overflow-hidden rounded-[14px] border border-white/10 bg-gradient-to-br from-[var(--wz-navy)] via-[var(--wz-navy)] to-[var(--wz-blue)] px-3 py-2.5 text-white shadow-[0_14px_36px_rgba(8,19,48,0.38)] backdrop-blur-xl transition-all duration-300",
                 toast.tone === "success"
                   ? "border-emerald-400/40 bg-gradient-to-br from-[#1a3b33] via-[#143e34] to-[#1b6d54] ring-1 ring-emerald-300/15"
-                  : "border-[#AD2D45]/35 ring-1 ring-[#AD2D45]/15",
+                  : "border-[var(--wz-blue2)]/35 ring-1 ring-[var(--wz-blue2)]/15",
               )}
             >
               <div
                 className={cn(
                   "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-                  toast.tone === "success" ? "bg-emerald-400/20 text-emerald-300" : "bg-[#AD2D45]/25 text-[#ff9bb5]",
+                  toast.tone === "success" ? "bg-emerald-400/20 text-emerald-300" : "bg-[var(--wz-blue2)]/25 text-[var(--wz-accent-soft)]",
                 )}
               >
                 <Icon className="h-[18px] w-[18px]" />
@@ -79,7 +79,7 @@ export function AdminToastProvider({ children }: { children: React.ReactNode }) 
               <div
                 className={cn(
                   "absolute inset-x-0 bottom-0 h-[2px] origin-left animate-[toast-progress_3500ms_linear_forwards]",
-                  toast.tone === "success" ? "bg-emerald-400" : "bg-[#AD2D45]",
+                  toast.tone === "success" ? "bg-emerald-400" : "bg-[var(--wz-blue2)]",
                 )}
               />
             </div>

@@ -159,7 +159,7 @@ export function ImageUploadField({
                 className="h-8 text-xs cursor-pointer"
               >
                 {uploading ? (
-                  <RefreshCw className="mr-1.5 h-3.5 w-3.5 animate-spin text-[#98235f]" />
+                  <RefreshCw className="mr-1.5 h-3.5 w-3.5 animate-spin text-[var(--wz-blue)]" />
                 ) : (
                   <Upload className="mr-1.5 h-3.5 w-3.5 text-slate-600" />
                 )}
@@ -186,14 +186,14 @@ export function ImageUploadField({
           className={cn(
             "group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition-all cursor-pointer",
             isDragging
-              ? "border-[#98235f] bg-[#98235f]/5 scale-[0.99]"
-              : "border-slate-200 bg-slate-50/50 hover:border-[#98235f]/40 hover:bg-slate-50",
+              ? "border-[var(--wz-blue)] bg-[var(--wz-blue)]/5 scale-[0.99]"
+              : "border-slate-200 bg-slate-50/50 hover:border-[var(--wz-blue)]/40 hover:bg-slate-50",
             uploading && "pointer-events-none opacity-60",
           )}
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-xs border border-slate-200 text-slate-500 group-hover:scale-110 group-hover:text-[#98235f] group-hover:border-[#98235f]/30 transition-transform">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-xs border border-slate-200 text-slate-500 group-hover:scale-110 group-hover:text-[var(--wz-blue)] group-hover:border-[var(--wz-blue)]/30 transition-transform">
             {uploading ? (
-              <RefreshCw className="h-6 w-6 animate-spin text-[#98235f]" />
+              <RefreshCw className="h-6 w-6 animate-spin text-[var(--wz-blue)]" />
             ) : (
               <ImageIcon className="h-6 w-6" />
             )}

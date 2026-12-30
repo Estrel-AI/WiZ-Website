@@ -51,12 +51,12 @@ function OverlayButton({
       onClick={onClick}
       className={cn(
         "group relative block w-full rounded-2xl border border-dashed border-transparent text-left transition focus:outline-none hover:border-white/30 cursor-pointer",
-        active && "ring-2 ring-[#98235f]",
+        active && "ring-2 ring-[var(--wz-blue)]",
         className,
       )}
     >
       <span className="pointer-events-none absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus:opacity-100 shadow-md">
-        <Edit3 className="h-3.5 w-3.5 text-[#E68F17]" />
+        <Edit3 className="h-3.5 w-3.5 text-[var(--wz-accent)]" />
         {label}
       </span>
       {children}
@@ -211,7 +211,7 @@ export default function AdminOurVisionHeaderPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[24px] bg-[#1C0D17] p-2 shadow-inner border border-[#2B1826]">
+        <div className="overflow-hidden rounded-[24px] bg-[var(--wz-night)] p-2 shadow-inner border border-[var(--wz-navy)]">
           <OverlayButton
             label="Edit Vision Header"
             active={isModalOpen}
@@ -219,7 +219,7 @@ export default function AdminOurVisionHeaderPage() {
             className="block w-full rounded-[20px] overflow-hidden"
           >
             {/* Section with optional background image */}
-            <div className="relative bg-[#1C0D17] px-6 py-12 font-sans text-center md:px-12 md:py-16 min-h-[220px] flex flex-col items-center justify-center">
+            <div className="relative bg-[var(--wz-night)] px-6 py-12 font-sans text-center md:px-12 md:py-16 min-h-[220px] flex flex-col items-center justify-center">
               {/* Background image layer */}
               {bgImageUrl ? (
                 <div className="absolute inset-0">
@@ -231,15 +231,15 @@ export default function AdminOurVisionHeaderPage() {
                     className="object-cover opacity-30"
                     sizes="100vw"
                   />
-                  <div className="absolute inset-0 bg-[#1C0D17]/60" />
+                  <div className="absolute inset-0 bg-[var(--wz-night)]/60" />
                 </div>
               ) : null}
 
               {/* Content */}
               <div className="relative z-10 w-full">
                 {draft.badgeText ? (
-                  <div className="mb-6 inline-block rounded-full border border-[#5E4A47] bg-[#211A2533] px-4 py-1 shadow-sm">
-                    <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#E68F17]">
+                  <div className="mb-6 inline-block rounded-full border border-[var(--wz-blue)] bg-[#211A2533] px-4 py-1 shadow-sm">
+                    <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--wz-accent)]">
                       {draft.badgeText}
                     </span>
                   </div>

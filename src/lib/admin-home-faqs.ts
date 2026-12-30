@@ -43,7 +43,7 @@ export const DEFAULT_FAQS = [
     displayOrder: 1,
   },
   {
-    question: "How is WiiZ different from traditional AI automation platforms?",
+    question: "How is WiiZ different from traditional AI workflow platforms?",
     answer:
       "WiiZ combines autonomous multi-agent reasoning, low-code workflow orchestration, dynamic tool execution, and fine-grained enterprise governance into a single unified stack.",
     displayOrder: 2,

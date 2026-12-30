@@ -1,8 +1,12 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { NextRequest } from "next/server";
 import { updatePartnerBenefitsDisplayOrder } from "@/src/lib/admin-partner-benefits";
 import type { ApiResponse, PartnerBenefitDisplayOrderPayload } from "@/src/types/admin-api";
 
 export async function POST(request: NextRequest) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const body = (await request.json()) as PartnerBenefitDisplayOrderPayload;
     if (!Array.isArray(body.items)) {

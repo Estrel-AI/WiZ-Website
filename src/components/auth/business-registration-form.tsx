@@ -1,5 +1,7 @@
 "use client";
 
+import { recordAcceptance } from "@/src/lib/record-acceptance";
+import { T, useSiteText } from "@/src/components/website/site-text";
 import PolicyModalTrigger from "@/src/components/website/policy-modal-trigger";
 import SocialAuthButtons from "@/src/components/website/social-auth-buttons";
 import { RECAPTCHA_SITE_KEY, BUSINESS_FREE_PLAN_CODE } from "@/src/config/public-env";
@@ -115,6 +117,7 @@ export default function BusinessRegistrationForm({
   initialEmail = "",
   onStepChange,
 }: BusinessRegistrationFormProps) {
+  const tx = useSiteText();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { defaults: planDefaults } = usePlanCodes();
@@ -453,6 +456,11 @@ export default function BusinessRegistrationForm({
         login_type: isOAuthSignup ? "social" : undefined,
       });
 
+      recordAcceptance({
+        event: "signup", email: officialEmail, name: `${trimmed.first_name} ${trimmed.last_name}`, organisation: trimmed.organisation_name,
+        accountType: "business", plan: planName, method: isOAuthSignup ? "social" : "email", ticked: true,
+      });
+
       setStep("success");
       const successMsg = response?.message || "Your business account has been created successfully.";
       setSuccessMessage(successMsg);
@@ -538,9 +546,9 @@ export default function BusinessRegistrationForm({
   };
 
   const inputClassName =
-    "w-full bg-[#FFFFFF05] border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder:text-gray-400 text-base sm:text-sm focus:outline-none focus:border-[#ab386a] transition-colors";
+    "w-full bg-[#FFFFFF05] border border-[var(--wz-line)] rounded-xl px-3.5 py-2.5 text-[var(--wz-navy)] placeholder:text-[var(--wz-mute)] text-base sm:text-sm focus:outline-none focus:border-[var(--wz-blue2)] transition-colors";
   const otpHintClassName =
-    "w-full bg-[#FFFFFF05] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder:text-gray-500 text-center text-xl sm:text-2xl tracking-[0.35em] font-mono focus:outline-none focus:border-[#ab386a] transition-colors";
+    "w-full bg-[#FFFFFF05] border border-[var(--wz-line)] rounded-xl px-4 py-2.5 text-[var(--wz-navy)] placeholder:text-gray-500 text-center text-xl sm:text-2xl tracking-[0.08em] font-mono focus:outline-none focus:border-[var(--wz-blue2)] transition-colors";
   const resendLabel =
     resendCountdown > 0
       ? `Resend in ${String(Math.floor(resendCountdown / 60)).padStart(2, "0")}:${String(
@@ -566,8 +574,8 @@ export default function BusinessRegistrationForm({
 
     return (
       <div>
-        <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
-          {label} {required ? <span className="text-white">*</span> : null}
+        <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)] mb-1.5">
+          {label} {required ? <span className="text-[var(--wz-navy)]">*</span> : null}
         </label>
         <div className="relative">
           <input
@@ -584,7 +592,7 @@ export default function BusinessRegistrationForm({
             <button
               type="button"
               onClick={togglePasswordVisibility}
-              className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-gray-400 transition-colors hover:text-gray-200"
+              className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-[var(--wz-mute)] transition-colors hover:text-[var(--wz-mute)]"
               aria-label={isPasswordVisible ? `Hide ${label}` : `Show ${label}`}
               title={isPasswordVisible ? "Hide password" : "Show password"}
             >
@@ -593,7 +601,7 @@ export default function BusinessRegistrationForm({
           ) : null}
         </div>
         {fieldErrors[name] ? (
-          <p className="mt-1.5 text-xs text-red-300">{fieldErrors[name]}</p>
+          <p className="mt-1.5 text-xs text-red-700">{fieldErrors[name]}</p>
         ) : null}
       </div>
     );
@@ -603,20 +611,19 @@ export default function BusinessRegistrationForm({
     <div className="w-full">
       {showPlanBadge && (
         <div className="mb-4 flex items-center justify-center">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#912059]/30 border border-[#D87AAA]/40 text-[#D87AAA] text-xs sm:text-sm font-semibold tracking-wide">
-            Selected Plan: {planName}
+          <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[var(--wz-blue)]/30 border border-[var(--wz-blue-light)]/40 text-[var(--wz-blue2)] text-xs sm:text-sm font-semibold tracking-wide"><T k="register-business.913daae7" d={"Selected Plan:"} />{" "}{planName}
           </span>
         </div>
       )}
 
       {errorMessage ? (
-        <div className="mb-4 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+        <div className="mb-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
           {errorMessage}
         </div>
       ) : null}
 
       {successMessage && step !== "success" ? (
-        <div className="mb-4 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <div className="mb-4 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
           {successMessage}
         </div>
       ) : null}
@@ -624,8 +631,7 @@ export default function BusinessRegistrationForm({
       {step === "email" ? (
         <form className="space-y-4 sm:space-y-5 py-2" onSubmit={handleEmailSubmit}>
           <div>
-            <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
-              Verify your Official Email ID <span className="text-white">*</span>
+            <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)] mb-1.5"><T k="register-business.c58d5aa8" d={"Verify your Official Email ID"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
             </label>
             <input
               type="email"
@@ -635,41 +641,32 @@ export default function BusinessRegistrationForm({
                 setEmail(event.target.value);
                 clearFieldError("email");
               }}
-              placeholder="Verify your Official Email ID"
+              placeholder={tx("register-business.c58d5aa8", "Verify your Official Email ID")}
               className={inputClassName}
             />
             {fieldErrors.email ? (
-              <p className="mt-1.5 text-xs text-red-300">{fieldErrors.email}</p>
+              <p className="mt-1.5 text-xs text-red-700">{fieldErrors.email}</p>
             ) : null}
           </div>
 
           <button
             type="submit"
             disabled={loading === "otp" || !email.trim()}
-            className="w-full bg-gradient-to-r from-[#912059] to-[#D87AAA] disabled:opacity-70 disabled:cursor-not-allowed hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
+            className="w-full bg-[var(--wz-blue)] disabled:opacity-70 disabled:cursor-not-allowed hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
           >
-            {loading === "otp" ? "Sending OTP..." : "Send OTP"}
+            {loading === "otp" ? <T k="register-business.adf8e8ba" d={"Sending OTP..."} /> : <T k="register-business.6de63473" d={"Send OTP"} />}
           </button>
 
           <SocialAuthButtons intent="signup" userType="business" variant="icons" />
 
-          <p className="text-center text-sm text-gray-400 pt-1">
-            Already have an account?{" "}
-            <a href={BUSINESS_LOGIN_URL} className="text-[#D87AAA] hover:underline font-medium">
-              Log in
-            </a>
+          <p className="text-center text-sm text-[var(--wz-mute)] pt-1"><T k="register-business.8559034a" d={"Already have an account?"} />{" "}
+            <a href={BUSINESS_LOGIN_URL} className="text-[var(--wz-blue2)] hover:underline font-medium"><T k="register-business.f7c400ed" d={"Log in"} /></a>
           </p>
 
-          <p className="text-center text-xs text-gray-500">
-            By continuing, you agree to our{" "}
-            <PolicyModalTrigger policy="terms" className="text-gray-300 underline hover:text-white">
-              Terms and Conditions
-            </PolicyModalTrigger>{" "}
-            and{" "}
-            <PolicyModalTrigger policy="privacy" className="text-gray-300 underline hover:text-white">
-              Privacy Policy
-            </PolicyModalTrigger>{" "}
-            <span className="text-white">*</span>
+          <p className="text-center text-xs text-gray-500"><T k="register-business.fda4fac5" d={"By continuing, you agree to our"} />{" "}
+            <PolicyModalTrigger policy="terms" className="text-[var(--wz-mute)] underline hover:text-[var(--wz-blue)]"><T k="register-business.894031ed" d={"Terms and Conditions"} /></PolicyModalTrigger>{" "}<T k="register-business.cffa50a3" d={"and"} />{" "}
+            <PolicyModalTrigger policy="privacy" className="text-[var(--wz-mute)] underline hover:text-[var(--wz-blue)]"><T k="register-business.9db108ba" d={"Privacy Policy"} /></PolicyModalTrigger>{" "}
+            <span className="text-[var(--wz-navy)]">*</span>
           </p>
         </form>
       ) : null}
@@ -677,24 +674,22 @@ export default function BusinessRegistrationForm({
       {step === "otp" ? (
         <form className="space-y-4 sm:space-y-5 py-2" onSubmit={handleOtpSubmit}>
           <div>
-            <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
-              Verify your Official Email ID <span className="text-white">*</span>
+            <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)] mb-1.5"><T k="register-business.c58d5aa8" d={"Verify your Official Email ID"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
             </label>
             <input type="email" value={email} readOnly className={`${inputClassName} opacity-70`} />
           </div>
 
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="block text-xs sm:text-sm font-medium text-gray-300">
-                Verification Code <span className="text-white">*</span>
+              <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)]"><T k="register-business.50cdc18b" d={"Verification Code"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
               </label>
               <button
                 type="button"
                 onClick={sendOtp}
                 disabled={loading === "otp" || resendCountdown > 0}
-                className="text-xs text-[#D87AAA] hover:underline disabled:no-underline disabled:opacity-60 disabled:cursor-not-allowed"
+                className="text-xs text-[var(--wz-blue2)] hover:underline disabled:no-underline disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {loading === "otp" ? "Sending..." : resendLabel}
+                {loading === "otp" ? <T k="register-business.c338c191" d={"Sending..."} /> : resendLabel}
               </button>
             </div>
             <input
@@ -706,20 +701,18 @@ export default function BusinessRegistrationForm({
                 setOtp(event.target.value.replace(/\D/g, ""));
                 clearFieldError("otp");
               }}
-              placeholder="Verification Code"
+              placeholder={tx("register-business.50cdc18b", "Verification Code")}
               className={otpHintClassName}
             />
             {fieldErrors.otp ? (
-              <p className="mt-1.5 text-xs text-red-300">{fieldErrors.otp}</p>
+              <p className="mt-1.5 text-xs text-red-700">{fieldErrors.otp}</p>
             ) : null}
           </div>
 
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-[#912059] to-[#D87AAA] hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
-          >
-            Verify OTP
-          </button>
+            className="w-full bg-[var(--wz-blue)] hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
+          ><T k="register-business.603a2ee7" d={"Verify OTP"} /></button>
         </form>
       ) : null}
 
@@ -727,10 +720,8 @@ export default function BusinessRegistrationForm({
         <form className="space-y-4 py-2" onSubmit={handleBusinessSignup}>
           {/* Personal Information */}
           <div className="flex items-center gap-3 my-1">
-            <span className="text-xs sm:text-sm font-semibold text-gray-300 tracking-wide uppercase">
-              Personal Information
-            </span>
-            <div className="flex-1 h-px bg-white/10" />
+            <span className="text-xs sm:text-sm font-semibold text-[var(--wz-mute)] tracking-wide capitalize"><T k="register-business.ad12e422" d={"Personal Information"} /></span>
+            <div className="flex-1 h-px bg-[var(--wz-tint)]" />
           </div>
 
           <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
@@ -743,10 +734,8 @@ export default function BusinessRegistrationForm({
 
           {/* Contact & Organization Information */}
           <div className="flex items-center gap-3 my-1 pt-1">
-            <span className="text-xs sm:text-sm font-semibold text-gray-300 tracking-wide uppercase">
-              Contact & Organization Information
-            </span>
-            <div className="flex-1 h-px bg-white/10" />
+            <span className="text-xs sm:text-sm font-semibold text-[var(--wz-mute)] tracking-wide capitalize"><T k="register-business.3f18b552" d={"Contact & Organization Information"} /></span>
+            <div className="flex-1 h-px bg-[var(--wz-tint)]" />
           </div>
 
           <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
@@ -760,10 +749,8 @@ export default function BusinessRegistrationForm({
 
           {/* Security & Identification */}
           <div className="flex items-center gap-3 my-1 pt-1">
-            <span className="text-xs sm:text-sm font-semibold text-gray-300 tracking-wide uppercase">
-              Security & Identification
-            </span>
-            <div className="flex-1 h-px bg-white/10" />
+            <span className="text-xs sm:text-sm font-semibold text-[var(--wz-mute)] tracking-wide capitalize"><T k="register-business.73d18895" d={"Security & Identification"} /></span>
+            <div className="flex-1 h-px bg-[var(--wz-tint)]" />
           </div>
 
           <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
@@ -775,8 +762,7 @@ export default function BusinessRegistrationForm({
           </div>
 
           <div>
-            <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
-              Verify you are human <span className="text-white">*</span>
+            <label className="block text-xs sm:text-sm font-medium text-[var(--wz-mute)] mb-1.5"><T k="register-business.f098a2b9" d={"Verify you are human"} />{" "}<span className="text-[var(--wz-navy)]">*</span>
             </label>
             <div className="flex min-h-[72px] w-full items-center justify-start overflow-hidden sm:justify-center md:justify-start">
               <div
@@ -785,11 +771,11 @@ export default function BusinessRegistrationForm({
               />
             </div>
             {fieldErrors.captcha ? (
-              <p className="mt-1.5 text-xs text-red-300">{fieldErrors.captcha}</p>
+              <p className="mt-1.5 text-xs text-red-700">{fieldErrors.captcha}</p>
             ) : null}
           </div>
 
-          <label className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs sm:text-sm text-gray-300">
+          <label className="flex items-start gap-3 rounded-xl border border-[var(--wz-line)] bg-[var(--wz-soft)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--wz-mute)]">
             <input
               type="checkbox"
               checked={hasAcceptedPolicies}
@@ -797,54 +783,44 @@ export default function BusinessRegistrationForm({
                 setHasAcceptedPolicies(event.target.checked);
                 clearFieldError("policies");
               }}
-              className="mt-0.5 h-4 w-4 rounded border-white/20 bg-transparent accent-[#D87AAA]"
+              className="mt-0.5 h-4 w-4 rounded border-[var(--wz-line)] bg-transparent accent-[var(--wz-blue-light)]"
             />
-            <span>
-              I agree to the{" "}
-              <PolicyModalTrigger policy="terms" className="text-gray-200 underline transition-colors hover:text-white">
-                Terms and Conditions
-              </PolicyModalTrigger>{" "}
-              and{" "}
-              <PolicyModalTrigger policy="privacy" className="text-gray-200 underline transition-colors hover:text-white">
-                Privacy Policy
-              </PolicyModalTrigger>{" "}
-              <span className="text-white">*</span>
+            <span><T k="register-business.fdd995f7" d={"I agree to the"} />{" "}
+              <PolicyModalTrigger policy="terms" className="text-[var(--wz-mute)] underline transition-colors hover:text-[var(--wz-blue)]"><T k="register-business.894031ed" d={"Terms and Conditions"} /></PolicyModalTrigger>{" "}<T k="register-business.cffa50a3" d={"and"} />{" "}
+              <PolicyModalTrigger policy="privacy" className="text-[var(--wz-mute)] underline transition-colors hover:text-[var(--wz-blue)]"><T k="register-business.9db108ba" d={"Privacy Policy"} /></PolicyModalTrigger>{" "}
+              <span className="text-[var(--wz-navy)]">*</span>
             </span>
           </label>
           {fieldErrors.policies ? (
-            <p className="-mt-2 text-xs text-red-300">{fieldErrors.policies}</p>
+            <p className="-mt-2 text-xs text-red-700">{fieldErrors.policies}</p>
           ) : null}
 
           <button
             type="submit"
             disabled={loading === "signup"}
-            className="w-full bg-gradient-to-r from-[#912059] to-[#D87AAA] disabled:opacity-70 disabled:cursor-not-allowed hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
+            className="w-full bg-[var(--wz-blue)] disabled:opacity-70 disabled:cursor-not-allowed hover:scale-[1.02] text-white py-3 rounded-xl text-sm sm:text-base font-semibold transition-all shadow-lg mt-2"
           >
-            {loading === "signup" ? "Creating Account..." : "Create Business Account"}
+            {loading === "signup" ? <T k="register-business.2b6226c6" d={"Creating Account..."} /> : <T k="register-business.2fc6dcd0" d={"Create Business Account"} />}
           </button>
         </form>
       ) : null}
 
       {step === "success" ? (
         <div className="text-center py-6 space-y-4">
-          <CheckCircle2 className="w-14 h-14 text-emerald-400 mx-auto animate-bounce" />
-          <h3 className="text-xl font-bold text-white">Business Account Created!</h3>
-          <p className="text-sm text-emerald-200">{successMessage}</p>
+          <CheckCircle2 className="w-14 h-14 text-emerald-700 mx-auto animate-bounce" />
+          <h3 className="text-xl font-bold text-[var(--wz-navy)]"><T k="register-business.c6a36580" d={"Business Account Created!"} /></h3>
+          <p className="text-sm text-emerald-700">{successMessage}</p>
           <div className="pt-3 flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href={BUSINESS_LOGIN_URL}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#912059] to-[#D87AAA] text-white font-semibold text-sm hover:opacity-90 transition-all text-center"
-            >
-              Go to Login Page
-            </a>
+              className="px-6 py-2.5 rounded-xl bg-[var(--wz-blue)] text-white font-semibold text-sm hover:opacity-90 transition-all text-center"
+            ><T k="register-business.18e47f52" d={"Go to Login Page"} /></a>
             {onClose && (
               <button
                 type="button"
                 onClick={onClose}
-                className="px-6 py-2.5 rounded-xl border border-white/10 bg-white/5 text-gray-300 hover:text-white font-medium text-sm transition-all"
-              >
-                Close
-              </button>
+                className="px-6 py-2.5 rounded-xl border border-[var(--wz-line)] bg-[var(--wz-soft)] text-[var(--wz-mute)] hover:text-[var(--wz-blue)] font-medium text-sm transition-all"
+              ><T k="register-business.bbfa773e" d={"Close"} /></button>
             )}
           </div>
         </div>

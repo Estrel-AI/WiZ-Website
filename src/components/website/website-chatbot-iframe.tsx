@@ -4,20 +4,32 @@ import { useEffect, useState } from "react";
 
 export const WEBSITE_CHATBOT_OPEN_EVENT = "wiiz:open-website-chatbot";
 
+const CHAT_AGENT_URL =
+  process.env.NEXT_PUBLIC_CHAT_AGENT_URL ||
+  "https://wbs.wiiz.it/aistudio/agent/chat/b0fba643-3fbe-4c56-851a-e05c3f9987f9";
+
 export default function WebsiteChatbotIframe() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleOpen = () => setIsOpen(true);
 
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data === "wiiz:close-website-chatbot") setIsOpen(false);
+    };
+
     window.addEventListener(WEBSITE_CHATBOT_OPEN_EVENT, handleOpen);
-    return () => window.removeEventListener(WEBSITE_CHATBOT_OPEN_EVENT, handleOpen);
+    window.addEventListener("message", handleMessage);
+    return () => {
+      window.removeEventListener(WEBSITE_CHATBOT_OPEN_EVENT, handleOpen);
+      window.removeEventListener("message", handleMessage);
+    };
   }, []);
 
   return (
     <div className="fixed bottom-4 right-4 z-[90] md:bottom-6 md:right-6">
       {isOpen ? (
-        <div className="h-[70vh] max-h-[680px] w-[calc(100vw-2rem)] max-w-[420px] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#120c12] shadow-[0_24px_60px_rgba(0,0,0,0.35)] backdrop-blur-sm">
+        <div className="h-[70vh] max-h-[680px] w-[calc(100vw-2rem)] max-w-[420px] overflow-hidden rounded-[1.5rem] border border-white/10 bg-[var(--wz-night)] shadow-[0_24px_60px_rgba(0,0,0,0.35)] backdrop-blur-sm">
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
             <p className="text-sm font-semibold text-white">Chat Agent</p>
             <button
@@ -43,7 +55,7 @@ export default function WebsiteChatbotIframe() {
 
           <div className="h-[calc(100%-61px)]">
             <iframe
-              src="https://test.wiiz.it/aistudio/agent/chat/16802a64-618d-4c64-a6a5-ab4d588d8079"
+              src={CHAT_AGENT_URL}
               width="100%"
               height="100%"
               frameBorder="0"
@@ -56,7 +68,7 @@ export default function WebsiteChatbotIframe() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#912059] to-[#D87AAA] px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(145,32,89,0.35)] transition-transform hover:scale-[1.02]"
+          className="wz-float inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(30,67,152,0.35)] transition-transform hover:scale-[1.02] bg-[var(--wz-blue)]"
           aria-label="Open chat"
         >
           <svg

@@ -18,7 +18,10 @@ export async function POST(request: Request) {
 
   const bytes = await file.arrayBuffer();
   const buffer = Buffer.from(bytes);
-  const ext = path.extname(file.name) || ".png";
+  const ext = (path.extname(file.name) || ".png").toLowerCase();
+  if (![".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".mp4", ".webm"].includes(ext) || file.size > 25 * 1024 * 1024) {
+    return NextResponse.json({ message: "Use an image or MP4/WEBM video of 25 MB or less." }, { status: 400 });
+  }
   const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`;
   const uploadDir = path.join(process.cwd(), "public", "uploads", "admin");
   const target = path.join(uploadDir, fileName);

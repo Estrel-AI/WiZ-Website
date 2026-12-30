@@ -1,8 +1,12 @@
+import { assertAdmin } from "@/src/lib/admin-api";
 import { NextResponse } from "next/server";
 import { updateFooterResourceLinksDisplayOrder } from "@/src/lib/admin-footer-resource-links";
 import type { ApiResponse, FooterResourceLinkDisplayOrderPayload } from "@/src/types/admin-api";
 
 export async function POST(request: Request) {
+  const unauthorized = await assertAdmin();
+  if (unauthorized) return unauthorized;
+
   try {
     const body = (await request.json()) as FooterResourceLinkDisplayOrderPayload;
 

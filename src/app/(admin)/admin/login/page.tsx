@@ -47,21 +47,23 @@ export default function AdminLoginPage() {
       clearAdminAuthToken();
     }
 
-    const redirectTo = searchParams.get("redirect") || "/admin";
+    // Only ever return to a page inside the CMS, never to an address typed into the link.
+    const requested = searchParams.get("redirect") || "";
+    const redirectTo = /^\/admin(\/[A-Za-z0-9_/-]*)?$/.test(requested) ? requested : "/admin";
     router.replace(redirectTo);
     router.refresh();
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#110a10] text-white">
+    <main className="relative min-h-screen overflow-hidden bg-[var(--wz-night)] text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#d87aaa22_0%,#110a10_52%)]" />
-      <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-[#912059]/20 blur-3xl" />
-      <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-[#d87aaa]/15 blur-3xl" />
+      <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-[var(--wz-blue)]/20 blur-3xl" />
+      <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-[var(--wz-blue-light)]/15 blur-3xl" />
 
       <div className="relative flex min-h-screen items-center justify-center px-4 py-10">
-        <section className="w-full max-w-md rounded-[30px] border border-white/15 bg-gradient-to-b from-[#251321] to-[#170e17] p-6 shadow-2xl shadow-black/40 backdrop-blur-xl md:p-8">
+        <section className="w-full max-w-md rounded-[30px] border border-white/15 bg-gradient-to-b from-[var(--wz-navy)] to-[var(--wz-night)] p-6 shadow-2xl shadow-black/40 backdrop-blur-xl md:p-8">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
-            <ShieldCheck className="h-7 w-7 text-[#d87aaa]" />
+            <ShieldCheck className="h-7 w-7 text-[var(--wz-blue-light)]" />
           </div>
 
           <div className="mt-5 text-center">
@@ -78,7 +80,7 @@ export default function AdminLoginPage() {
               <input
                 value={username}
                 onChange={(event) => setUsername(event.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#FFFFFF05] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[#d87aaa]"
+                className="w-full rounded-xl border border-white/10 bg-[#FFFFFF05] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--wz-blue-light)]"
               />
             </label>
 
@@ -88,7 +90,7 @@ export default function AdminLoginPage() {
                 type="password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#FFFFFF05] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[#d87aaa]"
+                className="w-full rounded-xl border border-white/10 bg-[#FFFFFF05] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--wz-blue-light)]"
               />
             </label>
 
@@ -101,7 +103,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#912059] to-[#D87AAA] px-4 py-3 font-medium text-white transition hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[var(--wz-blue)] to-[var(--wz-blue-light)] px-4 py-3 font-medium text-white transition hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Signing in..." : "Enter Admin Panel"}
             </button>

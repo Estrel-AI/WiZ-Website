@@ -22,7 +22,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
       body {
         width: 100%;
         height: 100%;
-        background: #5b1436;
+        background: #0E1E45;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -33,18 +33,18 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         width: min(420px, 100%);
         height: min(680px, 100%);
         min-height: 0;
-        background: #14070e;
+        background: #081330;
         border-radius: 16px;
-        border: 1px solid rgba(255, 143, 194, 0.24);
+        border: 1px solid rgba(252,175,23, 0.24);
         box-shadow:
-          0 0 60px rgba(255, 143, 194, 0.12),
+          0 0 60px rgba(252,175,23, 0.12),
           0 40px 100px rgba(0, 0, 0, 0.8);
         display: flex;
         flex-direction: column;
         overflow: hidden;
       }
       .topbar {
-        background: #2a1722;
+        background: #0E1E45;
         padding: 14px 18px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         flex-shrink: 0;
@@ -58,7 +58,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         width: 32px;
         height: 32px;
         border-radius: 9px;
-        background: linear-gradient(135deg, #912059, #d87aaa);
+        background: linear-gradient(135deg, #1E4398, #7FA2EE);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -74,7 +74,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
       }
       .top-sub {
         font-size: 10px;
-        color: #b9a7b0;
+        color: #7FA2EE;
         margin-top: 2px;
       }
       .top-right {
@@ -87,8 +87,8 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         display: flex;
         align-items: center;
         gap: 4px;
-        background: #25101b;
-        border: 0.5px solid rgba(255, 143, 194, 0.25);
+        background: #0E1E45;
+        border: 0.5px solid rgba(252,175,23, 0.25);
         border-radius: 20px;
         padding: 3px 8px;
       }
@@ -96,7 +96,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background: #ff8fc2;
+        background: #FFC45C;
         animation: pulse 2s ease-in-out infinite;
       }
       @keyframes pulse {
@@ -111,7 +111,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
       .ltext {
         font-size: 9px;
         font-weight: 600;
-        color: #ffb7d8;
+        color: #FFC45C;
         letter-spacing: 0.8px;
         text-transform: uppercase;
       }
@@ -159,13 +159,13 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         gap: 4px;
       }
       .lp.bl {
-        background: #271920;
-        color: #ffb7d8;
+        background: #0E1E45;
+        color: #FFC45C;
         border: 0.5px solid rgba(255, 255, 255, 0.1);
       }
       .lp.ul {
-        background: #271920;
-        color: #b9a7b0;
+        background: #0E1E45;
+        color: #7FA2EE;
         border: 0.5px solid rgba(255, 255, 255, 0.1);
       }
       .bub {
@@ -179,7 +179,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
       .bb {
         background: #fffefe;
         border: 0.5px solid rgba(255, 255, 255, 0.8);
-        color: #32242c;
+        color: #0E1E45;
         opacity: 0;
         transform: translateY(5px);
         transition:
@@ -191,10 +191,10 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         transform: translateY(0);
       }
       .ub {
-        background: #271920;
+        background: #0E1E45;
         border: 0.5px solid rgba(255, 255, 255, 0.08);
         border-radius: 13px 4px 13px 13px;
-        color: #eee1e7;
+        color: #AEB9D4;
         opacity: 0;
         transform: translateY(5px) scale(0.98);
         transition:
@@ -206,11 +206,11 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         transform: translateY(0) scale(1);
       }
       .hb {
-        color: #ff8fc2;
+        color: #FFC45C;
         font-weight: 500;
       }
       .hr {
-        color: #ff7aa8;
+        color: #FFC45C;
         font-weight: 500;
       }
       .ha {
@@ -218,14 +218,14 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         font-weight: 500;
       }
       .hg {
-        color: #d87aaa;
+        color: #7FA2EE;
         font-weight: 500;
       }
       .hm {
         font-family: "JetBrains Mono", monospace;
         font-size: 10.5px;
-        color: #ffb7d8;
-        background: #25101b;
+        color: #FFC45C;
+        background: #0E1E45;
         padding: 1px 5px;
         border-radius: 3px;
       }
@@ -239,7 +239,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background: #ff8fc2;
+        background: #FFC45C;
         animation: td 1.2s ease-in-out infinite;
       }
       .thk span:nth-child(2) {
@@ -276,12 +276,12 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         transform: translateY(0);
       }
       .chip {
-        background: #25101b;
-        border: 0.5px solid rgba(255, 143, 194, 0.24);
+        background: #0E1E45;
+        border: 0.5px solid rgba(252,175,23, 0.24);
         border-radius: 7px;
         padding: 7px 10px;
         font-size: 10.5px;
-        color: #ffb7d8;
+        color: #FFC45C;
         font-weight: 500;
         display: flex;
         align-items: center;
@@ -292,7 +292,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         width: 4px;
         height: 4px;
         border-radius: 50%;
-        background: #ff8fc2;
+        background: #FFC45C;
         flex-shrink: 0;
       }
       .mrow {
@@ -311,7 +311,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         transform: translateY(0);
       }
       .mc {
-        background: #1d0c14;
+        background: #081330;
         border: 0.5px solid rgba(255, 255, 255, 0.08);
         border-radius: 8px;
         padding: 8px 9px;
@@ -330,13 +330,13 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         font-family: "JetBrains Mono", monospace;
       }
       .mcv.r {
-        color: #ff7aa8;
+        color: #FFC45C;
       }
       .mcv.a {
         color: #fff5d6;
       }
       .mcv.g {
-        color: #d87aaa;
+        color: #7FA2EE;
       }
       .dv {
         text-align: center;
@@ -348,7 +348,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
       .ibar {
         padding: 10px 14px 14px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
-        background: #14070e;
+        background: #081330;
         flex-shrink: 0;
       }
       @media (max-width: 480px) {
@@ -381,8 +381,8 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         }
       }
       .iw {
-        background: #25101b;
-        border: 1px solid rgba(255, 143, 194, 0.2);
+        background: #0E1E45;
+        border: 1px solid rgba(252,175,23, 0.2);
         border-radius: 24px;
         padding: 9px 9px 9px 14px;
         display: flex;
@@ -391,12 +391,12 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         transition: border-color 0.2s;
       }
       .iw.act {
-        border-color: #ff8fc2;
+        border-color: #FFC45C;
       }
       .ifield {
         flex: 1;
         font-size: 12.5px;
-        color: #b9a7b0;
+        color: #7FA2EE;
         font-family: "Inter", sans-serif;
         line-height: 1.5;
         word-break: break-word;
@@ -409,7 +409,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         display: inline-block;
         width: 1.5px;
         height: 13px;
-        background: #ff8fc2;
+        background: #FFC45C;
         border-radius: 1px;
         vertical-align: middle;
         margin-left: 1px;
@@ -428,7 +428,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
         width: 30px;
         height: 30px;
         border-radius: 50%;
-        background: #912059;
+        background: #1E4398;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -458,7 +458,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
                 width="7"
                 height="7"
                 rx="1.5"
-                stroke="#FF8FC2"
+                stroke="#FFC45C"
                 stroke-width="1.3"
               />
               <rect
@@ -467,7 +467,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
                 width="7"
                 height="7"
                 rx="1.5"
-                stroke="#FF8FC2"
+                stroke="#FFC45C"
                 stroke-width="1.3"
               />
               <rect
@@ -476,10 +476,10 @@ const complianceChatbotFrame = String.raw`<!doctype html>
                 width="7"
                 height="7"
                 rx="1.5"
-                stroke="#FF8FC2"
+                stroke="#FFC45C"
                 stroke-width="1.3"
               />
-              <circle cx="14.5" cy="14.5" r="2.5" fill="#FF8FC2" />
+              <circle cx="14.5" cy="14.5" r="2.5" fill="#FFC45C" />
             </svg>
           </div>
           <div class="top-labels">
@@ -527,7 +527,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
       function pill(type) {
         const p = mk("div", "lp " + (type === "bot" ? "bl" : "ul"));
         if (type === "bot") {
-          p.innerHTML = '<svg width="8" height="8" viewBox="0 0 10 10" fill="none"><rect x="1" y="1" width="3.5" height="3.5" rx="0.8" stroke="#FF8FC2" stroke-width="1"/><rect x="5.5" y="1" width="3.5" height="3.5" rx="0.8" stroke="#FF8FC2" stroke-width="1"/><rect x="1" y="5.5" width="3.5" height="3.5" rx="0.8" stroke="#FF8FC2" stroke-width="1"/></svg> Bot';
+          p.innerHTML = '<svg width="8" height="8" viewBox="0 0 10 10" fill="none"><rect x="1" y="1" width="3.5" height="3.5" rx="0.8" stroke="#FFC45C" stroke-width="1"/><rect x="5.5" y="1" width="3.5" height="3.5" rx="0.8" stroke="#FFC45C" stroke-width="1"/><rect x="1" y="5.5" width="3.5" height="3.5" rx="0.8" stroke="#FFC45C" stroke-width="1"/></svg> Bot';
         } else p.textContent = "You";
         return p;
       }
@@ -538,7 +538,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
       const syncScroll = () => requestAnimationFrame(scrollUp);
       const INTRO = [
         'Hello! I am your <span class="hb">L1 IT Ops Correlation Assistant</span>.',
-        'I can answer questions about <span class="hb">161 incidents</span> across your infrastructure from <span class="hb">October 2025 to February 2026</span>. I correlate across <span class="hb">Assets, Alerts, KPIs</span> and <span class="hb">Hourly data</span> automatically.',
+        'I can answer questions about <span class="hb">161 incidents</span> across your infrastructure from <span class="hb">October 2025 to February 2026</span>. I correlate across <span class="hb">Assets, Alerts, KPIs</span> and <span class="hb">Hourly data</span> by agents.',
         'The right panel updates with full correlated details when I find relevant incidents. Select a suggestion or type your own.',
       ].join("<br><br>");
       const Q = "What happened on web-01 on Oct 1, 2025?";
@@ -734,7 +734,7 @@ const complianceChatbotFrame = String.raw`<!doctype html>
 
 export function ComplianceChatbotPreview() {
   return (
-    <div className="flex-1 overflow-hidden rounded-[1.25rem] border border-[#ff8fc2]/20 bg-[#4b1230] shadow-[0_24px_70px_rgba(45,5,25,0.45)] min-h-[560px] sm:min-h-[620px] lg:min-h-0">
+    <div className="flex-1 overflow-hidden rounded-[1.25rem] border border-[var(--wz-accent-soft)]/20 bg-[var(--wz-navy)] shadow-[0_24px_70px_rgba(8,19,48,0.45)] min-h-[560px] sm:min-h-[620px] lg:min-h-0">
       <iframe
         title="Consumer protection compliance chatbot preview"
         srcDoc={complianceChatbotFrame}

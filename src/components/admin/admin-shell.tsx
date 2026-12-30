@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import {
+import { Layers,
   BookOpen,
   Bot,
   ChevronDown,
@@ -12,6 +12,7 @@ import {
   Home,
   Info,
   Handshake,
+  BarChart3,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -46,10 +47,19 @@ const adminNavigation = [
   {
     title: "Content",
     items: [
-      { href: "/admin/home-page-editor", label: "Home Page Editor", icon: Home },
+      { href: "/admin/landing", label: "Landing Page", icon: Home },
+      { href: "/admin/solutions", label: "Solutions", icon: Bot },
+      { href: "/admin/brand", label: "Design and Brand", icon: Sparkles },
+      { href: "/admin/platform-content", label: "Platform Content", icon: Layers },
+      { href: "/admin/connectors", label: "Connectors", icon: Layers },
+      { href: "/admin/page-text", label: "Page Text", icon: Sparkles },
+      { href: "/admin/enquiries", label: "Enquiries", icon: Handshake },
+      { href: "/admin/analytics", label: "Click Stream", icon: BarChart3 },
+      { href: "/admin/acceptances", label: "Sign-Ups and Purchases", icon: Handshake },
+      { href: "/admin/developer", label: "Tables and APIs", icon: Layers },
+      { href: "/admin/home-page-editor", label: "Platform Page Editor", icon: Layers },
       { href: "/admin/about-page-editor", label: "About Page Editor", icon: Info },
       { href: "/admin/partner-page-editor", label: "Partner Page Editor", icon: Handshake },
-      { href: "/admin/industry", label: "AI Agents Page", icon: Bot },
       { href: "/admin/pricing-page-editor", label: "Pricing Page Editor", icon: Tag },
       { href: "/admin/blog", label: "Blog", icon: BookOpen },
       { href: "/admin/footer-management", label: "Footer Management", icon: Share2 },
@@ -193,14 +203,14 @@ function handlePrimaryNavigation() {
         <div className="flex h-full">
           <aside
             className={cn(
-              "fixed inset-y-0 left-0 z-40 flex h-screen flex-col border-r border-[#381A31] bg-[#39182e] text-slate-200 shadow-[0_12px_40px_rgba(28,13,23,0.35)] transition-all duration-300",
+              "fixed inset-y-0 left-0 z-40 flex h-screen flex-col border-r border-[var(--wz-navy)] bg-[var(--wz-navy)] text-slate-200 shadow-[0_12px_40px_rgba(8,19,48,0.35)] transition-all duration-300",
               collapsed ? "w-[84px]" : "w-[264px]",
               mobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
             )}
           >
             <div
               className={cn(
-                "relative flex items-center border-b border-[#381A31] bg-[#39182e]/60 px-4 py-3.5",
+                "relative flex items-center border-b border-[var(--wz-navy)] bg-[var(--wz-navy)]/60 px-4 py-3.5",
                 collapsed ? "justify-center" : "justify-between gap-3",
               )}
             >
@@ -220,7 +230,7 @@ function handlePrimaryNavigation() {
               </Link>
             </div>
 
-            <nav className="admin-sidebar-scroll flex-1 space-y-5 overflow-y-auto px-3 py-4 [scrollbar-width:thin] [scrollbar-color:rgba(244, 187, 107, 0.5)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#E68F17]/50 hover:[&::-webkit-scrollbar-thumb]:bg-[#E68F17]/85">
+            <nav className="admin-sidebar-scroll flex-1 space-y-5 overflow-y-auto px-3 py-4 [scrollbar-width:thin] [scrollbar-color:rgba(252,175,23, 0.5)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--wz-accent)]/50 hover:[&::-webkit-scrollbar-thumb]:bg-[var(--wz-accent)]/85">
               {adminNavigation.map((section) => (
                 <div key={section.title}>
                   {!collapsed ? (
@@ -263,7 +273,7 @@ function handlePrimaryNavigation() {
                               className={cn(
                                 "group relative flex w-full items-center gap-3 rounded-2xl border-l-[3px] px-4 py-2.5 text-sm font-medium transition-all duration-150",
                                 isIndustrySection
-                                  ? "border-l-[#99265e] bg-[#98235f]/15 text-white font-semibold"
+                                  ? "border-l-[var(--wz-blue)] bg-[var(--wz-blue)]/15 text-white font-semibold"
                                   : "border-l-transparent text-white hover:bg-white/10 hover:text-white",
                                 collapsed && "justify-center px-0",
                               )}
@@ -294,7 +304,7 @@ function handlePrimaryNavigation() {
                                       className={cn(
                                         "flex items-center rounded-xl px-4 py-2 text-sm transition-all duration-150",
                                         childActive
-                                          ? "bg-white/95 text-[#98235f] font-bold shadow-xs border-l-4 border-[#98235f]"
+                                          ? "bg-white/95 text-[var(--wz-blue)] font-bold shadow-xs border-l-4 border-[var(--wz-blue)]"
                                           : "text-white hover:bg-white/10 hover:text-slate-100",
                                       )}
                                     >
@@ -335,7 +345,7 @@ function handlePrimaryNavigation() {
                               className={cn(
                                 "group relative flex w-full items-center gap-3 rounded-2xl border-l-[3px] px-4 py-2.5 text-sm font-medium transition-all duration-150",
                                 isHomePageEditorSection
-                                  ? "border-l-[#99265e] bg-[#98235f]/15 text-white font-semibold"
+                                  ? "border-l-[var(--wz-blue)] bg-[var(--wz-blue)]/15 text-white font-semibold"
                                   : "border-l-transparent text-white hover:bg-white/10 hover:text-white",
                                 collapsed && "justify-center px-0",
                               )}
@@ -343,7 +353,7 @@ function handlePrimaryNavigation() {
                               <Icon className={cn("h-5 w-5 shrink-0 transition-colors", isHomePageEditorSection ? "text-[#fff]" : "text-white group-hover:text-pink-200")} />
                               {!collapsed ? (
                                 <>
-                                  <span className="flex-1 text-left">Home Page Editor</span>
+                                  <span className="flex-1 text-left">Platform Page Editor</span>
                                   <ChevronDown className={cn("h-4 w-4 transition-transform", isHomePageEditorSection ? "text-white" : "text-white", homeEditorMenuOpen && "rotate-180")} />
                                 </>
                               ) : null}
@@ -357,7 +367,6 @@ function handlePrimaryNavigation() {
                                     { href: "/admin/trusted-by", label: "Trusted By" },
                                     { href: "/admin/features", label: "Features", icon: Sparkles },
                                     { href: "/admin/home-use-cases", label: "Use Cases" },
-                                    { href: "/admin/home-ai-adoption", label: "AI Adoption Cards" },
                                     { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
                                     { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
                                   ].map((child) => {
@@ -370,7 +379,7 @@ function handlePrimaryNavigation() {
                                       className={cn(
                                         "flex items-center rounded-xl px-4 py-2 text-sm transition-all duration-150",
                                         childActive
-                                          ? "bg-white/95 text-[#98235f] font-bold shadow-xs border-l-4 border-[#98235f]"
+                                          ? "bg-white/95 text-[var(--wz-blue)] font-bold shadow-xs border-l-4 border-[var(--wz-blue)]"
                                           : "text-white hover:bg-white/10 hover:text-white",
                                       )}
                                     >
@@ -411,7 +420,7 @@ function handlePrimaryNavigation() {
                               className={cn(
                                 "group relative flex w-full items-center gap-3 rounded-2xl border-l-[3px] px-4 py-2.5 text-sm font-medium transition-all duration-150",
                                 isAboutPageEditorSection
-                                  ? "border-l-[#99265e] bg-[#98235f]/15 text-white font-semibold"
+                                  ? "border-l-[var(--wz-blue)] bg-[var(--wz-blue)]/15 text-white font-semibold"
                                   : "border-l-transparent text-white hover:bg-white/10 hover:text-white",
                                 collapsed && "justify-center px-0",
                               )}
@@ -443,7 +452,7 @@ function handlePrimaryNavigation() {
                                       className={cn(
                                         "flex items-center rounded-xl px-4 py-2 text-sm transition-all duration-150",
                                         childActive
-                                          ? "bg-white/95 text-[#98235f] font-bold shadow-xs border-l-4 border-[#98235f]"
+                                          ? "bg-white/95 text-[var(--wz-blue)] font-bold shadow-xs border-l-4 border-[var(--wz-blue)]"
                                           : "text-white hover:bg-white/10 hover:text-slate-100",
                                       )}
                                     >
@@ -486,7 +495,7 @@ function handlePrimaryNavigation() {
                               className={cn(
                                 "group relative flex w-full items-center gap-3 rounded-2xl border-l-[3px] px-4 py-2.5 text-sm font-medium transition-all duration-150",
                                 isPartnerPageEditorSection
-                                  ? "border-l-[#99265e] bg-[#98235f]/15 text-white font-semibold"
+                                  ? "border-l-[var(--wz-blue)] bg-[var(--wz-blue)]/15 text-white font-semibold"
                                   : "border-l-transparent text-white hover:bg-white/10 hover:text-white",
                                 collapsed && "justify-center px-0",
                               )}
@@ -517,7 +526,7 @@ function handlePrimaryNavigation() {
                                       className={cn(
                                         "flex items-center rounded-xl px-4 py-2 text-sm transition-all duration-150",
                                         childActive
-                                          ? "bg-white/95 text-[#98235f] font-bold shadow-xs border-l-4 border-[#98235f]"
+                                          ? "bg-white/95 text-[var(--wz-blue)] font-bold shadow-xs border-l-4 border-[var(--wz-blue)]"
                                           : "text-white hover:bg-white/10 hover:text-slate-100",
                                       )}
                                     >
@@ -560,7 +569,7 @@ function handlePrimaryNavigation() {
                               className={cn(
                                 "group relative flex w-full items-center gap-3 rounded-2xl border-l-[3px] px-4 py-2.5 text-sm font-medium transition-all duration-150",
                                 isPricingPageEditorSection
-                                  ? "border-l-[#99265e] bg-[#98235f]/15 text-white font-semibold"
+                                  ? "border-l-[var(--wz-blue)] bg-[var(--wz-blue)]/15 text-white font-semibold"
                                   : "border-l-transparent text-white hover:bg-white/10 hover:text-white",
                                 collapsed && "justify-center px-0",
                               )}
@@ -589,7 +598,7 @@ function handlePrimaryNavigation() {
                                       className={cn(
                                         "flex items-center rounded-xl px-4 py-2 text-sm transition-all duration-150",
                                         childActive
-                                          ? "bg-white/95 text-[#98235f] font-bold shadow-xs border-l-4 border-[#98235f]"
+                                          ? "bg-white/95 text-[var(--wz-blue)] font-bold shadow-xs border-l-4 border-[var(--wz-blue)]"
                                           : "text-white hover:bg-white/10 hover:text-slate-100",
                                       )}
                                     >
@@ -619,7 +628,7 @@ function handlePrimaryNavigation() {
                               className={cn(
                                 "group relative flex w-full items-center gap-3 rounded-2xl border-l-[3px] px-4 py-2.5 text-sm font-medium transition-all duration-150 cursor-pointer",
                                 isFooterSection
-                                  ? "border-l-[#99265e] bg-[#98235f]/15 text-white font-semibold"
+                                  ? "border-l-[var(--wz-blue)] bg-[var(--wz-blue)]/15 text-white font-semibold"
                                   : "border-l-transparent text-white hover:bg-white/10 hover:text-white",
                                 collapsed && "justify-center px-0",
                               )}
@@ -649,7 +658,7 @@ function handlePrimaryNavigation() {
                                       className={cn(
                                         "flex items-center rounded-xl px-4 py-2 text-sm transition-all duration-150",
                                         childActive
-                                          ? "bg-white/95 text-[#98235f] font-bold shadow-xs border-l-4 border-[#98235f]"
+                                          ? "bg-white/95 text-[var(--wz-blue)] font-bold shadow-xs border-l-4 border-[var(--wz-blue)]"
                                           : "text-white hover:bg-white/10 hover:text-slate-100",
                                       )}
                                     >
@@ -671,7 +680,7 @@ function handlePrimaryNavigation() {
                           className={cn(
                             "group relative flex items-center gap-3 rounded-2xl border-l-[3px] px-4 py-2.5 text-sm font-medium transition-all duration-150",
                             active
-                              ? "border-l-[#99265e] bg-[#98235f]/15 text-white font-semibold"
+                              ? "border-l-[var(--wz-blue)] bg-[var(--wz-blue)]/15 text-white font-semibold"
                               : "border-l-transparent text-white hover:bg-white/10 hover:text-white",
                             collapsed && "justify-center px-0",
                           )}
@@ -686,7 +695,7 @@ function handlePrimaryNavigation() {
               ))}
             </nav>
 
-            <div className="border-t border-[#381A31] px-3 py-3.5">
+            <div className="border-t border-[var(--wz-navy)] px-3 py-3.5">
               <button
                 type="button"
                 onClick={handleLogout}
@@ -764,7 +773,7 @@ function handlePrimaryNavigation() {
                       onToggle={(event) => setAccountMenuOpen((event.currentTarget as HTMLDetailsElement).open)}
                     >
                       <summary className="flex cursor-pointer list-none items-center gap-2.5 rounded-full px-2 py-1.5 transition hover:bg-slate-100">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#801b54] to-[#98235f] text-sm font-semibold text-white shadow-xs">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[var(--wz-blue)] to-[var(--wz-blue)] text-sm font-semibold text-white shadow-xs">
                           {userEmail.slice(0, 2).toUpperCase()}
                         </div>
                         <div className="text-sm font-medium text-slate-700">Admin</div>
